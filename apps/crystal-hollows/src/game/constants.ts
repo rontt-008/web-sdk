@@ -438,13 +438,15 @@ export const TALL_WILD = {
 	// the WILD's height from its top, fontSize cells, no wider than maxWidth of the WILD (long numbers
 	// get smaller). It doubles `at` of the way into the WILD's hit (as the bat springs), popping up
 	// popScale bigger and back over popMs. It fades in over the morph's frames fadeIn (the cave opened)
-	// and out over the way back's first fadeOut frames (before its stones close). Visual only for now:
-	// the wins are the books' (the real math will have to multiply them).
+	// and out over the way back's first fadeOut frames (before its stones close). Since 2026-11-23 the
+	// math does it all (math-sdk games/crystal_hollows): a win uses the multipliers its WILDs have, added
+	// together, and a WILD in a win doubles once, after that spin's wins (here it shows doubling as it hits).
 	// Since 2026-11-16 (the user: "when wild drops in bonus its 2x start always in bonus, and in basegame
 	// the wilds go up to 1000x like randomly"): in the bonus a new WILD starts at `start` and doubles as
 	// above; in the base game it lands with a random multiplier, x2 to x1000 with these weights (x2 about
 	// half the time, x1000 about 1 in 4,000), and keeps it: no doubling, as it is gone after its spin. The
-	// game rolls it for now; the real math will put it in the book (and these weights in the math).
+	// math rolls it with these weights (game_config.py BASE_WILD_MULTIPLIERS) and puts it on the ring in the
+	// book; these are only for the rules popup's range.
 	multiplier: {
 		start: 2,
 		// in the super bonus (bought: betModes SUPER_MODE) a new WILD starts at this instead

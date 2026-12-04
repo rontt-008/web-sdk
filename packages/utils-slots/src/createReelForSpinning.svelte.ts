@@ -48,6 +48,7 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 		reelState.symbols.forEach((reelSymbol, symbolIndex) => {
 			reelSymbol.symbolState = value as TSymbolState;
 			if (value === 'land') {
+				reelOptions.onSymbolLandStart?.({ rawSymbol: reelSymbol.rawSymbol, symbolIndex });
 				reelOptions.onSymbolLand({ rawSymbol: reelSymbol.rawSymbol, symbolIndex });
 			}
 		});
@@ -106,6 +107,9 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 			() => {
 				early.done = true;
 				targetSymbols.forEach((reelSymbol) => (reelSymbol.symbolState = 'land' as TSymbolState));
+				targetSymbols.forEach((reelSymbol, symbolIndex) =>
+					reelOptions.onSymbolLandStart?.({ rawSymbol: reelSymbol.rawSymbol, symbolIndex }),
+				);
 			},
 			Math.max(0, duration - (reelOptions.landLead?.() ?? 0)),
 		);
@@ -307,11 +311,47 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 		preSpinSlideDownLoop({ isTurboBeforeAll, preSpinPaddingRawReel });
 	};
 
+	// The spin's result symbols coming into view (onSymbolInView): watched each frame from when they
+	// are placed above the board until the reel is down; the returned stop tells any that came into
+	// view at the last moment (a skip puts them in place at once), then stops watching.
+	const watchSymbolsComingIntoView = () => {
+		const onSymbolInView = reelOptions.onSymbolInView;
+		if (!onSymbolInView || typeof requestAnimationFrame === 'undefined') return () => {};
+		const symbols = targetSymbols;
+		const height = reelOptions.symbolHeight;
+		const inView = (reelSymbol: ReelSymbol) =>
+			reelY.current + (reelSymbol.symbolIndex + 0.5) * height > -0.25 * height;
+		const pending = new Set(symbols.filter((reelSymbol) => !inView(reelSymbol)));
+		let watching = true;
+		const check = () => {
+			pending.forEach((reelSymbol) => {
+				if (!inView(reelSymbol)) return;
+				pending.delete(reelSymbol);
+				onSymbolInView({
+					rawSymbol: reelSymbol.rawSymbol,
+					symbolIndex: symbols.indexOf(reelSymbol),
+				});
+			});
+		};
+		const frame = () => {
+			if (!watching) return;
+			check();
+			if (pending.size) requestAnimationFrame(frame);
+		};
+		requestAnimationFrame(frame);
+		return () => {
+			if (!watching) return;
+			check();
+			watching = false;
+		};
+	};
+
 	const generalSpinWith = async ({ slideDown }: { slideDown: () => Promise<void> }) => {
 		const isSpinning = reelState.motion === 'spinning';
 
 		const topY = await addPadding(paddingSize);
 		await placeY(topY);
+		const stopWatching = watchSymbolsComingIntoView();
 
 		if (!isSpinning) {
 			reelState.motion = 'spinning';
@@ -344,7 +384,10 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 		reelState.scrolling = false;
 		reelState.motion = 'bouncing';
 		onSpinFinishing();
-		await removePaddingAndBounceBack();
+		const bouncingBack = removePaddingAndBounceBack();
+		// (down at the bottom of its bounce now: any result symbol a skip put in view is told now)
+		stopWatching();
+		await bouncingBack;
 		reelState.motion = 'stopped';
 		if (landedEarly) {
 			// landing already, as they hit: the game is told now, as it always is

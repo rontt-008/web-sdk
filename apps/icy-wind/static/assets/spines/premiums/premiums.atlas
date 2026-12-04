@@ -1,0 +1,23 @@
+premiums.webp
+	size: 512, 1024
+	filter: Linear, Linear
+antlers/symbol
+	bounds: 217, 473, 240, 207
+berries/symbol
+	bounds: 4, 264, 209, 211
+fx/chip
+	bounds: 236, 684, 64, 64
+fx/flake
+	bounds: 136, 684, 96, 96
+fx/flash
+	bounds: 4, 479, 128, 128
+fx/glint
+	bounds: 304, 684, 64, 64
+fx/puff
+	bounds: 4, 611, 128, 128
+fx/ring
+	bounds: 4, 4, 256, 256
+pinecone/symbol
+	bounds: 264, 248, 189, 221
+tree/symbol
+	bounds: 264, 4, 191, 240

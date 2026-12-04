@@ -1,23 +1,35 @@
 // Stands in for Stake Engine's RGS in Storybook, so the game can be played like the real thing (the PLAY
 // stories, as RuneFall's and Cat Hunt's): it keeps a balance, takes each bet at its mode's cost and answers
-// with a round from the story books: Crystal Hollows' own math's (data/base_books, data/bonus_books, written
-// by math-sdk/games/crystal_hollows/export_story_books.py: a few hundred rounds drawn by their lookup table
+// with a round from the story books: Crystal Hollows' own math's (data/<mode>_books, written by
+// math-sdk/games/crystal_hollows/export_story_books.py: a few hundred rounds drawn by their lookup table
 // weights, each carrying its share as `weight`, so pickByWeight gives losses, wins, free spins and max wins
 // as often as the real game does). Requests to the RGS endpoints are answered here; everything else goes
 // through to the network.
 import { API_AMOUNT_MULTIPLIER } from 'constants-shared/bet';
+import { currencyMeta } from 'utils-shared/amount';
 
 import config from '../game/config';
-import { MYSTERY_CHANCE } from '../game/betModes';
 import baseBooks from './data/base_books';
+import boosterBooks from './data/booster_books';
 import bonusBooks from './data/bonus_books';
+import superBooks from './data/super_bonus_books';
+import mysteryBooks from './data/mystery_bonus_books';
 import baseTopBooks from './data/base_books_top';
+import boosterTopBooks from './data/booster_books_top';
 import bonusTopBooks from './data/bonus_books_top';
+import superTopBooks from './data/super_bonus_books_top';
+import mysteryTopBooks from './data/mystery_bonus_books_top';
+import baseMaxBooks from './data/base_books_max';
+import boosterMaxBooks from './data/booster_books_max';
+import bonusMaxBooks from './data/bonus_books_max';
+import superMaxBooks from './data/super_bonus_books_max';
+import mysteryMaxBooks from './data/mystery_bonus_books_max';
 import { pickByWeight } from './pickByWeight';
 
 type BetModeName = keyof typeof config.betModes;
 type Book = {
 	weight?: number;
+	id?: number;
 	payoutMultiplier: number;
 	events: { type: string; board?: { name: string }[][] }[];
 };
@@ -32,44 +44,49 @@ const triggersFreeSpins = (book: Book) =>
 const landsRings = (book: Book) =>
 	firstBoard(book).some((reel) => reel.some((symbol) => symbol.name === 'W'));
 
-const base = baseBooks as Book[];
-const bonus = bonusBooks as Book[];
+const books = {
+	base: baseBooks as Book[],
+	booster: boosterBooks as Book[],
+	bonus: bonusBooks as Book[],
+	super_bonus: superBooks as Book[],
+	mystery_bonus: mysteryBooks as Book[],
+};
 
 // which rounds it answers with: any of the books at the real odds; only top wins (1000x the bet and up,
-// data/<mode>_books_top, all as likely, spread up to the max win); only rounds whose spin triggers the free
-// spins; only rounds whose spin lands bat rings (each a tall wild). The bonus buy always plays a bonus book.
-// The math has no books yet for the buy menu's other modes (betModes.ts), so: the booster plays the base
-// game's, those that trigger the free spins BOOSTED times as likely; the super bonus plays the bonus's
-// (the game shows its WILDs starting higher); the mystery bonus a bonus book half the time and a base
-// game round that wins nothing the other half (MYSTERY_CHANCE).
-export type MockRounds = 'real odds' | 'top wins' | 'free spins' | 'tall wild';
+// data/<mode>_books_top: 48 spread up to the max win, biggest first); only max wins (25,000x the bet,
+// data/<mode>_books_max: 12, each kind of bonus in turn, the HIDDEN BONUS's too); only rounds whose spin
+// triggers the free spins; only rounds whose spin lands bat rings (each a tall wild). The buys always play
+// their own mode's books (since 2026-11-23 the math has every mode: before, the booster, super and mystery
+// bonus were made up from the base game's and bonus's).
+export type MockRounds = 'real odds' | 'top wins' | 'max wins' | 'free spins' | 'tall wild';
+// these play their rounds in order (each mode its own, from the first again after the last), so every one
+// can be seen without repeats; the others pick by weight
+const IN_ORDER: MockRounds[] = ['top wins', 'max wins'];
 
-const BOOSTED = 4;
-const weightOf = (book: Book) => book.weight ?? 1;
-const boosted = (books: Book[]) =>
-	books.map((book) => (triggersFreeSpins(book) ? { ...book, weight: weightOf(book) * BOOSTED } : book));
-// a list whose first half of the weight is `wins` and the rest `losses`, each spread as their own weights
-const mystery = (wins: Book[], losses: Book[]) => {
-	const share = (books: Book[], part: number) => {
-		const total = books.reduce((sum, book) => sum + weightOf(book), 0);
-		return books.map((book) => ({ ...book, weight: (weightOf(book) / total) * part * 1e6 }));
-	};
-	return [...share(wins, MYSTERY_CHANCE), ...share(losses, 1 - MYSTERY_CHANCE)];
-};
-const blanks = base.filter((book) => book.payoutMultiplier === 0 && !triggersFreeSpins(book));
-const buys = (baseBooks: Book[], bonusBooks: Book[]) => ({
-	base: baseBooks,
-	booster: boosted(baseBooks),
-	bonus: bonusBooks,
-	super: bonusBooks,
-	mystery: mystery(bonusBooks, blanks),
+const spins = (filter: (book: Book) => boolean) => ({
+	...books,
+	base: books.base.filter(filter),
+	booster: books.booster.filter(filter),
 });
 
 const ROUNDS: Record<MockRounds, Partial<Record<BetModeName, Book[]>>> = {
-	'real odds': buys(base, bonus),
-	'top wins': buys(baseTopBooks as Book[], bonusTopBooks as Book[]),
-	'free spins': buys(base.filter(triggersFreeSpins), bonus),
-	'tall wild': buys(base.filter(landsRings), bonus),
+	'real odds': books,
+	'top wins': {
+		base: baseTopBooks as Book[],
+		booster: boosterTopBooks as Book[],
+		bonus: bonusTopBooks as Book[],
+		super_bonus: superTopBooks as Book[],
+		mystery_bonus: mysteryTopBooks as Book[],
+	},
+	'max wins': {
+		base: baseMaxBooks as Book[],
+		booster: boosterMaxBooks as Book[],
+		bonus: bonusMaxBooks as Book[],
+		super_bonus: superMaxBooks as Book[],
+		mystery_bonus: mysteryMaxBooks as Book[],
+	},
+	'free spins': spins(triggersFreeSpins),
+	'tall wild': spins(landsRings),
 };
 
 // bet sizes offered, in dollars (the bet menu shows a handful of them)
@@ -78,17 +95,32 @@ const BET_LEVELS = [
 	7, 8, 9, 10, 12, 14, 16, 18, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100,
 ];
 
-type Rgs = { balance: number; roundID: number; unpaid: number; rounds: MockRounds };
+// next: for the rounds played in order, each mode's next one
+type Rgs = {
+	balance: number;
+	roundID: number;
+	unpaid: number;
+	rounds: MockRounds;
+	next: Partial<Record<BetModeName, number>>;
+};
 
 // amounts are kept in the API's integer units (1000000 is 1 dollar)
 const createRgs = (balance: number, rounds: MockRounds): Rgs => ({
-	balance: Math.round(balance * API_AMOUNT_MULTIPLIER),
+	balance: toApi(balance),
 	roundID: 0,
 	unpaid: 0,
 	rounds,
+	next: {},
 });
 
-const balanceObject = (rgs: Rgs) => ({ amount: rgs.balance, currency: 'USD' });
+// the balance's currency: USD, or the story url's &currency=, e.g. &currency=XSC or &currency=BTC, to
+// see the game in any of Stake Engine's currencies
+const currency = () => new URL(window.location.href).searchParams.get('currency')?.toUpperCase() || 'USD';
+// one without decimals (JPY, KRW, IDR...) gets its bet levels and balance 100x, as a real RGS would
+// (¥10 to ¥10,000)
+const levelScale = () => (currencyMeta(currency()).decimals === 0 ? 100 : 1);
+const toApi = (amount: number) => Math.round(amount * levelScale() * API_AMOUNT_MULTIPLIER);
+const balanceObject = (rgs: Rgs) => ({ amount: rgs.balance, currency: currency() });
 
 // what a round's win is waiting for: the game ends the round to get paid
 const payOut = (rgs: Rgs) => {
@@ -101,11 +133,11 @@ const HANDLERS: Record<string, (rgs: Rgs, body: Record<string, any>) => object> 
 		balance: balanceObject(rgs),
 		config: {
 			gameID: config.gameID,
-			minBet: BET_LEVELS[0] * API_AMOUNT_MULTIPLIER,
-			maxBet: BET_LEVELS[BET_LEVELS.length - 1] * API_AMOUNT_MULTIPLIER,
-			stepBet: 0.1 * API_AMOUNT_MULTIPLIER,
-			defaultBetLevel: API_AMOUNT_MULTIPLIER,
-			betLevels: BET_LEVELS.map((level) => Math.round(level * API_AMOUNT_MULTIPLIER)),
+			minBet: toApi(BET_LEVELS[0]),
+			maxBet: toApi(BET_LEVELS[BET_LEVELS.length - 1]),
+			stepBet: toApi(0.1),
+			defaultBetLevel: toApi(1),
+			betLevels: BET_LEVELS.map(toApi),
 			betModes: {},
 			jurisdiction: {
 				socialCasino: false,
@@ -141,7 +173,18 @@ const HANDLERS: Record<string, (rgs: Rgs, body: Record<string, any>) => object> 
 		if (cost > rgs.balance) return { error: 'ERR_IPB', message: 'Insufficient balance' };
 		rgs.balance -= cost;
 
-		const book = books[pickByWeight(books.map((book) => ({ weight: book.weight ?? 1 })))];
+		let book: Book;
+		if (IN_ORDER.includes(rgs.rounds)) {
+			const index = (rgs.next[name] ?? 0) % books.length;
+			rgs.next[name] = index + 1;
+			book = books[index];
+			// which one it is (the browser console), to tell rounds apart when reporting one
+			console.info(
+				`mock rgs: ${rgs.rounds} ${name} ${index + 1}/${books.length}: book ${book.id}, ${book.payoutMultiplier}x`,
+			);
+		} else {
+			book = books[pickByWeight(books.map((book) => ({ weight: book.weight ?? 1 })))];
+		}
 		rgs.unpaid = Math.round(book.payoutMultiplier * amount);
 		rgs.roundID += 1;
 

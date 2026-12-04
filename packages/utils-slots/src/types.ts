@@ -79,6 +79,15 @@ export type SpinningReelCreateOptions<
 	// the reel has stopped. Without it (or when the reel skips its slide, e.g. stopped in turbo), they
 	// land once the reel has bounced back and stopped.
 	landLead?: () => number;
+	// Called for each of the reel's symbols the moment its land starts: with landLead, while the reel
+	// is still coming down (as they go to 'land'); otherwise once it has stopped, just before
+	// onSymbolLand. For sounds that should come with what is seen rather than after the bounce back.
+	onSymbolLandStart?: (args: { rawSymbol: TRawSymbol; symbolIndex: number }) => void;
+	// Called once for each of the spin's result symbols as it first comes into view on its way down:
+	// the moment its lowest quarter is past the board's top edge (y 0). On a reel creeping in its
+	// last symbols (an anticipation) that is long before they land. Every result row is told, the
+	// padding rows' too (the one below the board passes through it): the game picks the rows it shows.
+	onSymbolInView?: (args: { rawSymbol: TRawSymbol; symbolIndex: number }) => void;
 };
 
 export type CascadingReelCreateOptions<

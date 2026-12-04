@@ -9,13 +9,16 @@
 		BONUS_COST,
 		SUPER_COST,
 		MYSTERY_COST,
-		MYSTERY_CHANCE,
+		MYSTERY_SHARES,
+		HIDDEN_BONUS,
+		SUPER_SPINS,
 		BONUS_WILD_START,
 		SUPER_WILD_START,
 	} from '../game/betModes';
 
 	// The game rules (the menu's info button), which hold the pay table too (uiTheme's hidePayTable): the
-	// symbol wins, the bat wild and free spins, the paylines, the bonus buy, RTP, the controls and the
+	// symbol wins, the bat wild and free spins, the HIDDEN BONUS (its own section since 2026-11-23, when
+	// the start screen's card began to advertise it), the paylines, the bonus buy, RTP, the controls and the
 	// disclaimer. Laid out as Cat Hunt's (apps/my-game GameInfo): soft cards on the black panel, the
 	// premiums in one row and the letters in the next with their wins under them (as the pay table picture
 	// the user sent, 2026-11-16), 5 of a kind picked out in the crystals' icy blue.
@@ -30,6 +33,7 @@
 				buyIt: 'start it',
 				costs: 'is played for',
 				cost: 'Played for',
+				pays: 'wins',
 			}
 		: {
 				bet: 'bet',
@@ -39,6 +43,7 @@
 				buyIt: 'buy it',
 				costs: 'costs',
 				cost: 'Cost',
+				pays: 'pays',
 			};
 	// the replay card's names for the round's numbers (Engine's words in social mode)
 	const replayWords = stateReplayDerived.words();
@@ -75,9 +80,10 @@
 	const getPays = (symbol: PayingSymbol) =>
 		config.symbols[symbol].paytable.map((entry) => Object.entries(entry)[0] as [string, number]);
 
-	// FREE SPINS for 3, 4 or 5 FS symbols, and the spins more of them add during FREE SPINS: the math's
-	// (math-sdk/games/crystal_hollows game_config.py freespin_triggers)
-	const FREE_SPINS_AWARDED: Record<number, number> = { 3: 5, 4: 7, 5: 10 };
+	// FREE SPINS for 3 or 4 FS symbols (5 start the HIDDEN BONUS: betModes HIDDEN_BONUS), and the spins
+	// more of them add during FREE SPINS: the math's (math-sdk/games/crystal_hollows game_config.py
+	// freespin_triggers)
+	const FREE_SPINS_AWARDED: Record<number, number> = { 3: 5, 4: 7 };
 	const FREE_SPINS_ADDED: Record<number, number> = { 2: 3, 3: 5, 4: 8, 5: 12 };
 
 	const paylines = Object.values(config.paylines);
@@ -100,10 +106,10 @@
 		{ name: 'Base game', mode: config.betModes.base },
 		{ name: 'Booster', mode: config.betModes.booster },
 		{ name: 'Bonus', mode: config.betModes.bonus },
-		{ name: 'Super bonus', mode: config.betModes.super },
-		{ name: 'Mystery bonus', mode: config.betModes.mystery },
+		{ name: 'Super bonus', mode: config.betModes.super_bonus },
+		{ name: 'Mystery bonus', mode: config.betModes.mystery_bonus },
 	];
-	const MYSTERY_PERCENT = Math.round(MYSTERY_CHANCE * 100);
+	const share = (value: number) => `${Math.round(value * 100)}%`;
 	const maxWin = Math.max(...MODES.map(({ mode }) => mode.max_win));
 	const WILD_START = TALL_WILD.multiplier.start;
 	const BASE_MULTIPLIERS = Object.keys(TALL_WILD.multiplier.base).map(Number);
@@ -163,8 +169,8 @@
 			<div class="feature-text">
 				<h3>Free spins</h3>
 				<p>
-					3, 4 or 5 FS symbols anywhere on the reels start FREE SPINS. FS symbols have no line wins
-					of their own.
+					3 or 4 FS symbols anywhere on the reels start FREE SPINS; all {HIDDEN_BONUS.scatters} start
+					the rare HIDDEN BONUS (below). FS symbols have no line wins of their own.
 				</p>
 				<div class="chips">
 					{#each Object.entries(FREE_SPINS_AWARDED) as [scatters, spins]}
@@ -173,10 +179,27 @@
 							<span>FREE SPINS</span>
 						</span>
 					{/each}
+					<span class="chip">
+						<strong>{HIDDEN_BONUS.scatters} &rarr; {HIDDEN_BONUS.spins} spins</strong>
+						<span>HIDDEN BONUS, {HIDDEN_BONUS.bats} bats</span>
+					</span>
 				</div>
 			</div>
 		</div>
 	</div>
+
+	<section>
+		<h2>Hidden bonus</h2>
+		<div class="card text">
+			<p>
+				Land all {HIDDEN_BONUS.scatters} FS symbols on one spin to start the rare HIDDEN BONUS:
+				{HIDDEN_BONUS.spins} free spins that start with {HIDDEN_BONUS.bats} bats instead of one. Its
+				bats work as in FREE SPINS: each one's WILD starts at x{BONUS_WILD_START}, stays for the
+				rest of the round and doubles when it wins. A MYSTERY BONUS also opens the HIDDEN BONUS
+				{share(MYSTERY_SHARES.hidden)} of the time.
+			</p>
+		</div>
+	</section>
 
 	<section>
 		<h2>Wild multiplier</h2>
@@ -185,8 +208,10 @@
 				Every WILD carries a multiplier, shown on the WILD. A win with a WILD in it is multiplied by
 				its multiplier; when a win has several WILDs, their multipliers are added together. In the
 				base game, each WILD lands with a random multiplier from {BASE_MIN}x up to {BASE_MAX}x. In
-				FREE SPINS, every new WILD starts at {WILD_START}x, and each time it is part of a win its
-				multiplier doubles once that spin, however many {words.paylines} it wins on.
+				FREE SPINS and the HIDDEN BONUS, every new WILD starts at {WILD_START}x; in SUPER FREE
+				SPINS, at {SUPER_WILD_START}x. A spin's wins use the multipliers its WILDs have as it lands;
+				then every WILD that was part of a win doubles its multiplier, once a spin, however many {words.paylines}
+				it won on.
 			</p>
 		</div>
 	</section>
@@ -195,12 +220,13 @@
 		<h2>During free spins</h2>
 		<div class="card text">
 			<p>
-				FREE SPINS start with one bat, which flies in on the first spin. During FREE SPINS, more FS
+				FREE SPINS start with one bat (the HIDDEN BONUS with {HIDDEN_BONUS.bats}), which flies in on
+				the first spin. During FREE SPINS, more FS
 				symbols add more spins: {retriggers}. Every bat stays for the rest of FREE SPINS: when its
 				spin is done, its WILD turns back into the bat, which flies to a new reel as the next spin's
-				reels drop, lands on one of its symbols (never an FS symbol, and never on a reel where a new
-				bat lands or another bat goes) and grows into a WILD there. A bat with no reel left to go to
-				flies away. Each bat keeps its WILD's multiplier from spin to spin, so it keeps doubling with
+				reels drop, lands on one of its symbols (never on a reel that shows an FS symbol, where a new
+				bat lands or where another bat goes) and grows into a WILD there. A bat with no reel left to go
+				to flies away. Each bat keeps its WILD's multiplier from spin to spin, so it keeps doubling with
 				every spin it wins in.
 			</p>
 		</div>
@@ -212,8 +238,8 @@
 			All {paylines.length}
 			{words.paylines} are always played. Wins count from left to right on adjacent reels, starting from
 			the leftmost reel. WILDs stand in for the symbol after them, so a line counts all the way through.
-			WILDs at the start of a line win as WILDs when the line is only WILDs, or when the next symbol
-			is an FS symbol. Wins on different {words.paylines} are added together.
+			A line that starts with WILDs {words.pays} the better of the WILDs' own win and the win of the
+			symbol after them. Wins on different {words.paylines} are added together.
 		</p>
 		<div class="paylines">
 			{#each paylines as line, index}
@@ -241,15 +267,18 @@
 			</p>
 			<p>
 				BONUS: go straight to FREE SPINS for {BONUS_COST}x the {words.bet}: the round starts with a
-				spin that lands 3 or more FS symbols.
+				spin that lands 3 or 4 FS symbols.
 			</p>
 			<p>
-				SUPER BONUS: go straight to SUPER FREE SPINS for {SUPER_COST}x the {words.bet}: every bat
-				WILD starts at x{SUPER_WILD_START} instead of x{BONUS_WILD_START}.
+				SUPER BONUS: go straight to SUPER FREE SPINS for {SUPER_COST}x the {words.bet}: the round
+				starts with a spin that lands 4 FS symbols ({SUPER_SPINS} free spins), and every bat WILD starts
+				at x{SUPER_WILD_START} instead of x{BONUS_WILD_START}. SUPER FREE SPINS from a MYSTERY BONUS
+				are the same.
 			</p>
 			<p>
-				MYSTERY BONUS: a {MYSTERY_PERCENT}% chance of FREE SPINS for {MYSTERY_COST}x the
-				{words.bet}. If the mystery opens, the FREE SPINS start; if not, the round ends.
+				MYSTERY BONUS: always a bonus for {MYSTERY_COST}x the {words.bet}, but which one: FREE SPINS
+				({share(MYSTERY_SHARES.freeSpins)}), SUPER FREE SPINS ({share(MYSTERY_SHARES.superFreeSpins)})
+				or the rare HIDDEN BONUS ({share(MYSTERY_SHARES.hidden)}).
 			</p>
 		</div>
 	</section>
@@ -289,9 +318,18 @@
 				</dd>
 			</div>
 			<div>
+				<dt>WINS</dt>
+				<dd>
+					While a spin's winning lines are being shown one by one, press anywhere on the game, the
+					SPIN button or the space bar to show the rest of them faster.
+				</dd>
+			</div>
+			<div>
 				<dt>{words.bet.toUpperCase()} UP and DOWN</dt>
 				<dd>
-					The &minus; and + buttons either side of the {words.bet} raise or lower it one level at a time.
+					The &minus; and + buttons either side of the {words.bet} lower or raise it one level at a time.
+					On tall screens (a phone held upright), the up and down arrows beside the
+					{words.bet} do the same.
 				</dd>
 			</div>
 			<div>
@@ -334,7 +372,17 @@
 				<dd>
 					The round button with the red bonus logo opens the bonus menu. Pick the bonus and check
 					what it {words.costs}, then press CONFIRM to {words.buyIt}, or CANCEL to go back. The
-					button is greyed out while a round plays.
+					BOOSTER is switched on the same way, with ACTIVATE and CONFIRM; while it is on, this
+					button shows an X: press it to switch the BOOSTER off. The button is greyed out while a
+					round plays.
+				</dd>
+			</div>
+			<div>
+				<dt>ARROW</dt>
+				<dd>
+					On tall screens (a phone held upright), the controls slide down out of the way during FREE
+					SPINS, and the {words.bet}'s place shows the spins played and left; the arrow button
+					brings the controls back up, or slides them down again.
 				</dd>
 			</div>
 			<div>

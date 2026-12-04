@@ -4,10 +4,12 @@
 	import { Container, SpineProvider, SpineTrack } from 'pixi-svelte';
 	import { FadeContainer, LoadingBar } from 'components-pixi';
 	import { MainContainer } from 'components-layout';
+	import { stateUrlDerived } from 'state-shared';
 
 	import { getContext } from '../game/context';
 	import config from '../game/config';
 	import { LOGO_ART } from '../game/constants';
+	import { HIDDEN_BONUS } from '../game/betModes';
 	import { LOGO_TEXT_COLORS, type LogoTextColors } from '../game/textStyles';
 	import { loadingBarTheme } from '../game/uiTheme';
 	import InfoCard, { INFO_CARD_ART } from './InfoCard.svelte';
@@ -59,7 +61,8 @@
 
 	// what the cards show (InfoCardFeature): the bat wilds; the max win (2026-11-14, the user: "in the
 	// middle advertise the 25k max win and the right one to advertise the 5 scatter"; config's max_win,
-	// so it follows the math); five free spins symbols
+	// so it follows the math); five free spins symbols, for the HIDDEN BONUS (2026-11-23, the user: "say
+	// hidden bonus instead of mythical")
 	const MAX_WIN = `${config.betModes.base.max_win.toLocaleString('en-US')}X`;
 	const FEATURES: {
 		picture: InfoCardPicture;
@@ -77,13 +80,17 @@
 			picture: { word: MAX_WIN },
 			title: 'MAX WIN',
 			colors: LOGO_TEXT_COLORS.pink,
-			caption: [`WIN UP TO ${MAX_WIN}`, 'YOUR BET'],
+			// (YOUR PLAY AMOUNT in social mode: no "bet" there, Engine guideline 77)
+			caption: [
+				`WIN UP TO ${MAX_WIN}`,
+				stateUrlDerived.socialWords() ? 'YOUR PLAY AMOUNT' : 'YOUR BET',
+			],
 		},
 		{
-			picture: { sprite: 'symbolFreeSpins', count: 5 },
-			title: '5 SCATTERS',
+			picture: { sprite: 'symbolFreeSpins', count: HIDDEN_BONUS.scatters },
+			title: `${HIDDEN_BONUS.scatters} SCATTERS`,
 			colors: LOGO_TEXT_COLORS.blue,
-			caption: ['LAND 5 FS SYMBOLS', 'FOR THE MYTHIC BONUS'],
+			caption: [`LAND ${HIDDEN_BONUS.scatters} FS SYMBOLS`, 'FOR THE HIDDEN BONUS'],
 		},
 	];
 

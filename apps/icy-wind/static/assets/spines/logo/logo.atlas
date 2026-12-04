@@ -1,0 +1,21 @@
+logo.webp
+	size: 1024, 1024
+	filter: MipMapLinearLinear, Linear
+logo/letter_A
+	bounds: 412, 654, 169, 180
+logo/letter_C
+	bounds: 4, 452, 220, 241
+logo/letter_D
+	bounds: 228, 452, 180, 229
+logo/letter_L
+	bounds: 758, 452, 136, 188
+logo/letter_N
+	bounds: 228, 685, 177, 178
+logo/letter_O
+	bounds: 758, 644, 168, 183
+logo/letter_P
+	bounds: 594, 452, 160, 190
+logo/letter_S
+	bounds: 412, 452, 178, 198
+logo/plaque
+	bounds: 4, 4, 887, 444

@@ -28,8 +28,13 @@
 		height: UI_BASE_SIZE,
 	};
 
-	const openModal = () => (stateModal.modal = { name: 'buyBonus' });
-	const disableActiveBetMode = () => (stateBet.activeBetModeKey = 'BASE');
+	// (in braces: an arrow returning the assignment makes Svelte warn, assignment_value_stale)
+	const openModal = () => {
+		stateModal.modal = { name: 'buyBonus' };
+	};
+	const disableActiveBetMode = () => {
+		stateBet.activeBetModeKey = 'BASE';
+	};
 	// themed, it opens the buy menu, where a bet mode that is switched on (like a booster) is switched
 	// off from its card, unless the theme makes it an off button meanwhile (offButton); the default
 	// button says DISABLE and switches it off itself

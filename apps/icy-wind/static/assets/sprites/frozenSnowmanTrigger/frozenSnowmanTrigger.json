@@ -1,0 +1,1257 @@
+{
+ "frames": {
+  "frozenSnowmanTrigger_00": {
+   "frame": {
+    "x": 1135,
+    "y": 2129,
+    "w": 222,
+    "h": 215
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 43,
+    "y": 52,
+    "w": 222,
+    "h": 215
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_01": {
+   "frame": {
+    "x": 930,
+    "y": 2348,
+    "w": 224,
+    "h": 213
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 42,
+    "y": 54,
+    "w": 224,
+    "h": 213
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_02": {
+   "frame": {
+    "x": 1394,
+    "y": 2348,
+    "w": 228,
+    "h": 207
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 40,
+    "y": 57,
+    "w": 228,
+    "h": 207
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_03": {
+   "frame": {
+    "x": 1624,
+    "y": 2348,
+    "w": 232,
+    "h": 202
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 38,
+    "y": 60,
+    "w": 232,
+    "h": 202
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_04": {
+   "frame": {
+    "x": 2,
+    "y": 2565,
+    "w": 234,
+    "h": 198
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 37,
+    "y": 62,
+    "w": 234,
+    "h": 198
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_05": {
+   "frame": {
+    "x": 1156,
+    "y": 2348,
+    "w": 236,
+    "h": 213
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 36,
+    "y": 54,
+    "w": 236,
+    "h": 213
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_06": {
+   "frame": {
+    "x": 1132,
+    "y": 1837,
+    "w": 265,
+    "h": 264
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 21,
+    "y": 28,
+    "w": 265,
+    "h": 264
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_07": {
+   "frame": {
+    "x": 281,
+    "y": 1837,
+    "w": 276,
+    "h": 288
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 15,
+    "y": 13,
+    "w": 276,
+    "h": 288
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_08": {
+   "frame": {
+    "x": 2,
+    "y": 1837,
+    "w": 277,
+    "h": 290
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 15,
+    "y": 10,
+    "w": 277,
+    "h": 290
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_09": {
+   "frame": {
+    "x": 847,
+    "y": 1837,
+    "w": 283,
+    "h": 280
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 12,
+    "y": 14,
+    "w": 283,
+    "h": 280
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_10": {
+   "frame": {
+    "x": 1523,
+    "y": 1535,
+    "w": 289,
+    "h": 292
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 9,
+    "y": 8,
+    "w": 289,
+    "h": 292
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_11": {
+   "frame": {
+    "x": 1226,
+    "y": 1232,
+    "w": 298,
+    "h": 300
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 5,
+    "y": 4,
+    "w": 298,
+    "h": 300
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_12": {
+   "frame": {
+    "x": 1538,
+    "y": 927,
+    "w": 300,
+    "h": 302
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 4,
+    "y": 3,
+    "w": 300,
+    "h": 302
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_13": {
+   "frame": {
+    "x": 2,
+    "y": 1232,
+    "w": 302,
+    "h": 301
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 3,
+    "y": 3,
+    "w": 302,
+    "h": 301
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_14": {
+   "frame": {
+    "x": 306,
+    "y": 1232,
+    "w": 302,
+    "h": 301
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 3,
+    "y": 3,
+    "w": 302,
+    "h": 301
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_15": {
+   "frame": {
+    "x": 1526,
+    "y": 1232,
+    "w": 304,
+    "h": 300
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 2,
+    "y": 3,
+    "w": 304,
+    "h": 300
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_16": {
+   "frame": {
+    "x": 2,
+    "y": 1535,
+    "w": 305,
+    "h": 300
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 2,
+    "y": 3,
+    "w": 305,
+    "h": 300
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_17": {
+   "frame": {
+    "x": 615,
+    "y": 1535,
+    "w": 304,
+    "h": 298
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 2,
+    "y": 4,
+    "w": 304,
+    "h": 298
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_18": {
+   "frame": {
+    "x": 921,
+    "y": 1535,
+    "w": 304,
+    "h": 298
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 2,
+    "y": 4,
+    "w": 304,
+    "h": 298
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_19": {
+   "frame": {
+    "x": 309,
+    "y": 1535,
+    "w": 304,
+    "h": 300
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 2,
+    "y": 3,
+    "w": 304,
+    "h": 300
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_20": {
+   "frame": {
+    "x": 610,
+    "y": 1232,
+    "w": 304,
+    "h": 301
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 2,
+    "y": 3,
+    "w": 304,
+    "h": 301
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_21": {
+   "frame": {
+    "x": 2,
+    "y": 927,
+    "w": 304,
+    "h": 303
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 2,
+    "y": 2,
+    "w": 304,
+    "h": 303
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_22": {
+   "frame": {
+    "x": 923,
+    "y": 620,
+    "w": 302,
+    "h": 304
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 3,
+    "y": 2,
+    "w": 302,
+    "h": 304
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_23": {
+   "frame": {
+    "x": 1528,
+    "y": 312,
+    "w": 302,
+    "h": 305
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 3,
+    "y": 2,
+    "w": 302,
+    "h": 305
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_24": {
+   "frame": {
+    "x": 2,
+    "y": 620,
+    "w": 301,
+    "h": 305
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 4,
+    "y": 2,
+    "w": 301,
+    "h": 305
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_25": {
+   "frame": {
+    "x": 1228,
+    "y": 2,
+    "w": 300,
+    "h": 306
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 4,
+    "y": 2,
+    "w": 300,
+    "h": 306
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_26": {
+   "frame": {
+    "x": 1530,
+    "y": 2,
+    "w": 300,
+    "h": 306
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 4,
+    "y": 2,
+    "w": 300,
+    "h": 306
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_27": {
+   "frame": {
+    "x": 2,
+    "y": 312,
+    "w": 302,
+    "h": 306
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 3,
+    "y": 2,
+    "w": 302,
+    "h": 306
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_28": {
+   "frame": {
+    "x": 306,
+    "y": 312,
+    "w": 302,
+    "h": 306
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 3,
+    "y": 2,
+    "w": 302,
+    "h": 306
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_29": {
+   "frame": {
+    "x": 610,
+    "y": 312,
+    "w": 304,
+    "h": 306
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 2,
+    "y": 2,
+    "w": 304,
+    "h": 306
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_30": {
+   "frame": {
+    "x": 305,
+    "y": 620,
+    "w": 306,
+    "h": 305
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 1,
+    "y": 2,
+    "w": 306,
+    "h": 305
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_31": {
+   "frame": {
+    "x": 1227,
+    "y": 620,
+    "w": 306,
+    "h": 304
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 1,
+    "y": 2,
+    "w": 306,
+    "h": 304
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_32": {
+   "frame": {
+    "x": 1535,
+    "y": 620,
+    "w": 306,
+    "h": 304
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 1,
+    "y": 2,
+    "w": 306,
+    "h": 304
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_33": {
+   "frame": {
+    "x": 308,
+    "y": 927,
+    "w": 308,
+    "h": 303
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 2,
+    "w": 308,
+    "h": 303
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_34": {
+   "frame": {
+    "x": 916,
+    "y": 1232,
+    "w": 308,
+    "h": 301
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 3,
+    "w": 308,
+    "h": 301
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_35": {
+   "frame": {
+    "x": 618,
+    "y": 927,
+    "w": 308,
+    "h": 303
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 2,
+    "w": 308,
+    "h": 303
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_36": {
+   "frame": {
+    "x": 928,
+    "y": 927,
+    "w": 308,
+    "h": 303
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 2,
+    "w": 308,
+    "h": 303
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_37": {
+   "frame": {
+    "x": 613,
+    "y": 620,
+    "w": 308,
+    "h": 305
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 1,
+    "w": 308,
+    "h": 305
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_38": {
+   "frame": {
+    "x": 916,
+    "y": 312,
+    "w": 308,
+    "h": 306
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 1,
+    "w": 308,
+    "h": 306
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_39": {
+   "frame": {
+    "x": 2,
+    "y": 2,
+    "w": 306,
+    "h": 308
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 1,
+    "y": 0,
+    "w": 306,
+    "h": 308
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_40": {
+   "frame": {
+    "x": 310,
+    "y": 2,
+    "w": 306,
+    "h": 308
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 1,
+    "y": 0,
+    "w": 306,
+    "h": 308
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_41": {
+   "frame": {
+    "x": 618,
+    "y": 2,
+    "w": 304,
+    "h": 308
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 2,
+    "y": 1,
+    "w": 304,
+    "h": 308
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_42": {
+   "frame": {
+    "x": 924,
+    "y": 2,
+    "w": 302,
+    "h": 308
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 3,
+    "y": 2,
+    "w": 302,
+    "h": 308
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_43": {
+   "frame": {
+    "x": 1226,
+    "y": 312,
+    "w": 300,
+    "h": 306
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 4,
+    "y": 5,
+    "w": 300,
+    "h": 306
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_44": {
+   "frame": {
+    "x": 1238,
+    "y": 927,
+    "w": 298,
+    "h": 303
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 5,
+    "y": 8,
+    "w": 298,
+    "h": 303
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_45": {
+   "frame": {
+    "x": 1227,
+    "y": 1535,
+    "w": 294,
+    "h": 297
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 7,
+    "y": 11,
+    "w": 294,
+    "h": 297
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_46": {
+   "frame": {
+    "x": 559,
+    "y": 1837,
+    "w": 286,
+    "h": 287
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 11,
+    "y": 16,
+    "w": 286,
+    "h": 287
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_47": {
+   "frame": {
+    "x": 1399,
+    "y": 1837,
+    "w": 269,
+    "h": 263
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 17,
+    "y": 28,
+    "w": 269,
+    "h": 263
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_48": {
+   "frame": {
+    "x": 1670,
+    "y": 1837,
+    "w": 280,
+    "h": 223
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 12,
+    "y": 49,
+    "w": 280,
+    "h": 223
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_49": {
+   "frame": {
+    "x": 293,
+    "y": 2129,
+    "w": 288,
+    "h": 216
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 9,
+    "y": 52,
+    "w": 288,
+    "h": 216
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_50": {
+   "frame": {
+    "x": 1359,
+    "y": 2129,
+    "w": 291,
+    "h": 215
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 9,
+    "y": 52,
+    "w": 291,
+    "h": 215
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_51": {
+   "frame": {
+    "x": 583,
+    "y": 2129,
+    "w": 291,
+    "h": 216
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 10,
+    "y": 52,
+    "w": 291,
+    "h": 216
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_52": {
+   "frame": {
+    "x": 2,
+    "y": 2129,
+    "w": 289,
+    "h": 217
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 12,
+    "y": 52,
+    "w": 289,
+    "h": 217
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_53": {
+   "frame": {
+    "x": 876,
+    "y": 2129,
+    "w": 257,
+    "h": 216
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 43,
+    "y": 52,
+    "w": 257,
+    "h": 216
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_54": {
+   "frame": {
+    "x": 1652,
+    "y": 2129,
+    "w": 256,
+    "h": 215
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 43,
+    "y": 52,
+    "w": 256,
+    "h": 215
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_55": {
+   "frame": {
+    "x": 2,
+    "y": 2348,
+    "w": 254,
+    "h": 215
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 43,
+    "y": 52,
+    "w": 254,
+    "h": 215
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_56": {
+   "frame": {
+    "x": 258,
+    "y": 2348,
+    "w": 222,
+    "h": 215
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 43,
+    "y": 52,
+    "w": 222,
+    "h": 215
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_57": {
+   "frame": {
+    "x": 482,
+    "y": 2348,
+    "w": 222,
+    "h": 215
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 43,
+    "y": 52,
+    "w": 222,
+    "h": 215
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  },
+  "frozenSnowmanTrigger_58": {
+   "frame": {
+    "x": 706,
+    "y": 2348,
+    "w": 222,
+    "h": 215
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 43,
+    "y": 52,
+    "w": 222,
+    "h": 215
+   },
+   "sourceSize": {
+    "w": 308,
+    "h": 318
+   }
+  }
+ },
+ "animations": {
+  "frozenSnowmanTrigger": [
+   "frozenSnowmanTrigger_00",
+   "frozenSnowmanTrigger_01",
+   "frozenSnowmanTrigger_02",
+   "frozenSnowmanTrigger_03",
+   "frozenSnowmanTrigger_04",
+   "frozenSnowmanTrigger_05",
+   "frozenSnowmanTrigger_06",
+   "frozenSnowmanTrigger_07",
+   "frozenSnowmanTrigger_08",
+   "frozenSnowmanTrigger_09",
+   "frozenSnowmanTrigger_10",
+   "frozenSnowmanTrigger_11",
+   "frozenSnowmanTrigger_12",
+   "frozenSnowmanTrigger_13",
+   "frozenSnowmanTrigger_14",
+   "frozenSnowmanTrigger_15",
+   "frozenSnowmanTrigger_16",
+   "frozenSnowmanTrigger_17",
+   "frozenSnowmanTrigger_18",
+   "frozenSnowmanTrigger_19",
+   "frozenSnowmanTrigger_20",
+   "frozenSnowmanTrigger_21",
+   "frozenSnowmanTrigger_22",
+   "frozenSnowmanTrigger_23",
+   "frozenSnowmanTrigger_24",
+   "frozenSnowmanTrigger_25",
+   "frozenSnowmanTrigger_26",
+   "frozenSnowmanTrigger_27",
+   "frozenSnowmanTrigger_28",
+   "frozenSnowmanTrigger_29",
+   "frozenSnowmanTrigger_30",
+   "frozenSnowmanTrigger_31",
+   "frozenSnowmanTrigger_32",
+   "frozenSnowmanTrigger_33",
+   "frozenSnowmanTrigger_34",
+   "frozenSnowmanTrigger_35",
+   "frozenSnowmanTrigger_36",
+   "frozenSnowmanTrigger_37",
+   "frozenSnowmanTrigger_38",
+   "frozenSnowmanTrigger_39",
+   "frozenSnowmanTrigger_40",
+   "frozenSnowmanTrigger_41",
+   "frozenSnowmanTrigger_42",
+   "frozenSnowmanTrigger_43",
+   "frozenSnowmanTrigger_44",
+   "frozenSnowmanTrigger_45",
+   "frozenSnowmanTrigger_46",
+   "frozenSnowmanTrigger_47",
+   "frozenSnowmanTrigger_48",
+   "frozenSnowmanTrigger_49",
+   "frozenSnowmanTrigger_50",
+   "frozenSnowmanTrigger_51",
+   "frozenSnowmanTrigger_52",
+   "frozenSnowmanTrigger_53",
+   "frozenSnowmanTrigger_54",
+   "frozenSnowmanTrigger_55",
+   "frozenSnowmanTrigger_56",
+   "frozenSnowmanTrigger_57",
+   "frozenSnowmanTrigger_58"
+  ]
+ },
+ "meta": {
+  "app": "art-source/frozen-snowman.py",
+  "image": "frozenSnowmanTrigger.webp",
+  "format": "RGBA8888",
+  "size": {
+   "w": 2048,
+   "h": 2765
+  },
+  "scale": "1"
+ }
+}

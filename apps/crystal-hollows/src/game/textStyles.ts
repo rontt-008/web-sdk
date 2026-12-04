@@ -151,7 +151,12 @@ export const logoTextLayers = (
 	rock = 1,
 ): LogoTextLayer[] => {
 	const { outline, depth, rim } = LOOKS[look];
-	const text = { fontFamily: FONT.family, fontWeight: FONT.weight, fontSize, align: 'center' as const };
+	const text = {
+		fontFamily: FONT.family,
+		fontWeight: FONT.weight,
+		fontSize,
+		align: 'center' as const,
+	};
 	const stroke = { color: LOGO_OUTLINE, width: fontSize * outline, join: 'round' as const };
 	const top = fontSize * CAPS_DOWN;
 	const face = top + fontSize * rim;
@@ -184,3 +189,7 @@ export const fitLogoFontSize = (
 	const longest = Math.max(...text.split('\n').map((line) => line.length));
 	return Math.min(fontSize, maxWidth / (longest * FONT.width + LOOKS[look].outline + 0.05));
 };
+
+// for the HTML version of the lettering (RockText, the buy bonus menu): its outline colour, the looks'
+// sizes, and where a colour stop falls on the line
+export { LOGO_OUTLINE, LOOKS as LOGO_TEXT_LOOKS, onCaps as logoTextStopOffset };

@@ -2,7 +2,7 @@ export default {
 	providerName: 'sample_provider',
 	gameName: 'crystal_hollows',
 	gameID: '0_0_lines',
-	rtp: 0.967,
+	rtp: 0.9665,
 	numReels: 5,
 	numRows: [4, 4, 4, 4, 4],
 	betModes: {
@@ -10,40 +10,43 @@ export default {
 			cost: 1.0,
 			feature: true,
 			buyBonus: false,
-			rtp: 0.967,
+			rtp: 0.9665,
 			max_win: 25000.0,
 		},
 		// the buy menu's (betModes.ts; the user, 2026-11-17: "make these have only the booster and normal
-		// bonus buy, super bonus buy and gamble bonus buy"). Placeholders till the math has them: the
-		// booster as RuneFall's (the base game's spins for 3x the bet, the free spins far more often), the
-		// super bonus twice the bonus (its WILDs start at twice the multiplier), the mystery bonus half of
-		// it (a 50% chance of the bonus, so the same return; it was the gamble till the user renamed it).
+		// bonus buy, super bonus buy and gamble bonus buy"), as the math has them (math-sdk
+		// games/crystal_hollows game_config.py, 2026-11-23; every mode 96.65%): the booster the base game's
+		// spins for 3x the bet, the free spins about 6.7x as often (1 in 45 spins, not 300); the super bonus
+		// its WILDs starting at x4; the mystery bonus (500x since 2026-11-23; it was the gamble) always a
+		// bonus: the free spins (50%), the super free spins (40%) or the HIDDEN BONUS (10%: 7 free spins
+		// starting with 2 bats; also from 5 FS on a base game or booster spin, rarely).
 		booster: {
 			cost: 3.0,
 			feature: true,
 			buyBonus: false,
-			rtp: 0.967,
+			rtp: 0.9665,
 			max_win: 25000.0,
 		},
 		bonus: {
 			cost: 100.0,
 			feature: false,
 			buyBonus: true,
-			rtp: 0.967,
+			rtp: 0.9665,
 			max_win: 25000.0,
 		},
-		super: {
+		// (super_bonus and mystery_bonus: named as the math's modes since 2026-11-23, Engine guideline 225)
+		super_bonus: {
 			cost: 200.0,
 			feature: false,
 			buyBonus: true,
-			rtp: 0.967,
+			rtp: 0.9665,
 			max_win: 25000.0,
 		},
-		mystery: {
-			cost: 50.0,
+		mystery_bonus: {
+			cost: 500.0,
 			feature: false,
 			buyBonus: true,
-			rtp: 0.967,
+			rtp: 0.9665,
 			max_win: 25000.0,
 		},
 	},
@@ -68,8 +71,7 @@ export default {
 	// Line wins as multiples of the bet, 5 of a kind first (2026-11-16, after a picture the user sent of a
 	// 1024 ways game's pay table: four premiums at 3 / 2 / 1.6 / 1.4x for 5 and the four letters level at
 	// 1 / 0.5 / 0.1x). The same steps, 5 times over, as these are for one of 14 lines rather than all 1024
-	// ways; the WILD pays as the best premium (as in Cat Hunt). Until the math is written, the books' wins
-	// are still the sample's.
+	// ways; the WILD pays as the best premium (as in Cat Hunt). The math has the same pay table.
 	symbols: {
 		W: {
 			paytable: [{ '5': 15 }, { '4': 10 }, { '3': 5 }],

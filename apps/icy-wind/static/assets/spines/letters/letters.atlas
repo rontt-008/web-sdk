@@ -1,0 +1,23 @@
+letters.webp
+	size: 512, 1024
+	filter: Linear, Linear
+a/symbol
+	bounds: 4, 264, 200, 209
+fx/chip
+	bounds: 136, 477, 64, 64
+fx/flake
+	bounds: 378, 579, 96, 96
+fx/flash
+	bounds: 378, 447, 128, 128
+fx/glint
+	bounds: 136, 545, 64, 64
+fx/puff
+	bounds: 4, 477, 128, 128
+fx/ring
+	bounds: 4, 4, 256, 256
+j/symbol
+	bounds: 264, 231, 171, 212
+k/symbol
+	bounds: 208, 447, 166, 199
+q/symbol
+	bounds: 264, 4, 200, 223

@@ -24,11 +24,32 @@ type BookEventFinalWin = {
 	amount: number;
 };
 
+// which free spins a trigger starts (the math's find_bonus_kind): FREE SPINS, SUPER FREE SPINS (the
+// super bonus, or a mystery bonus that opens it) or the HIDDEN BONUS (5 FS: its free spins start with 2 bats)
+export type BonusKind = 'normal' | 'super' | 'hidden';
+
 type BookEventFreeSpinTrigger = {
 	index: number;
 	type: 'freeSpinTrigger';
 	totalFs: number;
 	positions: Position[];
+	bonus?: BonusKind;
+};
+
+// During free spins, 2 to 5 FS symbols add 3, 5, 8 or 12 spins (the math's freespin_triggers for the
+// freegame); totalFs is the new total, the extra spins included
+type BookEventFreeSpinRetrigger = {
+	index: number;
+	type: 'freeSpinRetrigger';
+	totalFs: number;
+	positions: Position[];
+};
+
+// the round's win has reached the max win (25,000x the bet): its spins stop there
+type BookEventWincap = {
+	index: number;
+	type: 'wincap';
+	amount: number;
 };
 
 type BookEventUpdateFreeSpin = {
@@ -90,6 +111,8 @@ export type BookEvent =
 	| BookEventWinInfo
 	| BookEventSetTotalWin
 	| BookEventFreeSpinTrigger
+	| BookEventFreeSpinRetrigger
+	| BookEventWincap
 	| BookEventUpdateFreeSpin
 	| BookEventCreateBonusSnapshot
 	| BookEventFinalWin

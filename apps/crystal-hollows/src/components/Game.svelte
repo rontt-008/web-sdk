@@ -31,6 +31,9 @@
 	import FreeSpinCounter from './FreeSpinCounter.svelte';
 	import FreeSpinOutro from './FreeSpinOutro.svelte';
 	import GameInfo from './GameInfo.svelte';
+	import BonusStone from './BonusStone.svelte';
+	import ConfirmStone from './ConfirmStone.svelte';
+	import BonusShatter from './BonusShatter.svelte';
 
 	const context = getContext();
 
@@ -117,6 +120,19 @@
 <Modals theme={uiHtmlTheme} hideReplayCard={context.stateLayout.showLoadingScreen}>
 	{#snippet version()}
 		<GameVersion version="0.0.0" />
+	{/snippet}
+	<!-- the bonuses hang as stone cards from a rock ledge, as RuneFall's slates from a branch and Lazy
+		 Evening's towels from a washing line -->
+	{#snippet bonusCard({ levels, levelRow })}
+		<BonusStone {levels} {levelRow} />
+	{/snippet}
+	<!-- buying one, or switching one on, is confirmed on its card, bigger -->
+	{#snippet bonusConfirm({ betModeData, confirm, cancel })}
+		<ConfirmStone {betModeData} onconfirm={confirm} oncancel={cancel} />
+	{/snippet}
+	<!-- a bonus once bought: its card cracks and shatters into rocks, then the bonus starts -->
+	{#snippet bonusBought({ betModeData, start })}
+		<BonusShatter {betModeData} onstart={start} />
 	{/snippet}
 	<!-- no pay table: the rules hold the symbol wins and paylines too (see uiTheme's hidePayTable) -->
 	{#snippet gameRules()}

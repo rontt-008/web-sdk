@@ -12,7 +12,7 @@ import { tallWildsSettled, tallWildsBack } from './tallWilds.svelte';
 import { flyStickyBats, planStickyBats, stickyBatsLeave } from './stickyBats.svelte';
 import { nudgeBoardOnSpin } from './boardNudge.svelte';
 import { winsShowing } from './winsHurry.svelte';
-import type { BookEvent, BookEventOfType, BookEventContext } from './typesBookEvent';
+import type { BookEvent, BookEventOfType, BookEventContext, BonusKind } from './typesBookEvent';
 import type { Position } from './types';
 import config from './config';
 
@@ -40,7 +40,14 @@ const winLevelSoundsStop = () => {
 	eventEmitter.broadcastAsync({ type: 'uiShow' });
 };
 
-const WIN_LINE_SOUNDS = ['sfx_win_line_1', 'sfx_win_line_2', 'sfx_win_line_3', 'sfx_win_line_4'] as const;
+// the free spins sign's name for each kind of free spins (the trigger's `bonus`)
+const BONUS_LABELS: Record<BonusKind, string> = {
+	normal: 'FREE SPINS',
+	super: 'SUPER FREE SPINS',
+	hidden: 'HIDDEN BONUS',
+};
+
+const WIN_LINE_SOUNDS =['sfx_win_line_1', 'sfx_win_line_2', 'sfx_win_line_3', 'sfx_win_line_4'] as const;
 
 const animateSymbols = async ({ positions }: { positions: Position[] }) => {
 	eventEmitter.broadcast({ type: 'boardShow' });
@@ -115,6 +122,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		await eventEmitter.broadcastAsync({
 			type: 'freeSpinIntroUpdate',
 			totalFreeSpins: bookEvent.totalFs,
+			label: BONUS_LABELS[bookEvent.bonus ?? 'normal'],
 		});
 		stateGame.gameType = 'freegame';
 		eventEmitter.broadcast({ type: 'freeSpinIntroHide' });
@@ -130,6 +138,20 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		await eventEmitter.broadcastAsync({ type: 'drawerButtonShow' });
 		eventEmitter.broadcast({ type: 'drawerFold' });
 	},
+	// 2 or more FS symbols in a free spin add spins (how many is the math's: totalFs is the new total): the
+	// rocks activate as they do for the trigger, and the counter's total goes up
+	freeSpinRetrigger: async (bookEvent: BookEventOfType<'freeSpinRetrigger'>) => {
+		eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_scatter_win_v2' });
+		await animateSymbols({ positions: bookEvent.positions });
+		eventEmitter.broadcast({
+			type: 'freeSpinCounterUpdate',
+			current: stateUi.freeSpinCounterCurrent,
+			total: bookEvent.totalFs,
+		});
+		stateUi.freeSpinCounterTotal = bookEvent.totalFs;
+	},
+	// the max win is reached: the math ends the round's spins there (its setWin/freeSpinEnd show the win)
+	wincap: async () => {},
 	updateFreeSpin: async (bookEvent: BookEventOfType<'updateFreeSpin'>) => {
 		// the last free spin is done: its tall wilds turn back into the ring first (tallWilds)
 		await tallWildsBack();

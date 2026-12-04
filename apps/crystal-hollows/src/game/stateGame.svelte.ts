@@ -2,6 +2,8 @@ import _ from 'lodash';
 import type { Tween } from 'svelte/motion';
 
 import { stateBet, stateBetDerived } from 'state-shared';
+import { PORTRAIT_UI_HEIGHT } from 'components-ui-pixi';
+import { REM } from 'pixi-svelte';
 import { createEnhanceBoard, createReelForCascading } from 'utils-slots';
 import { createGetWinLevelDataByWinLevelAlias } from 'utils-shared/winLevel';
 
@@ -152,7 +154,8 @@ const FRAME_REACH = {
 // Where the board goes. On desktop it is grown (the user, 2026-11-12: "make the board bigger so it almost
 // touches the top") so its frame reaches from FRAME_SPAN.top (of the main layout's height: its rocks
 // just under the top of the screen) to FRAME_SPAN.bottom (where it reached before, clear of the panel
-// bar's spin disc): ~9% bigger. Elsewhere it is its own size, its middle at BOARD_Y_RATIO of the height.
+// bar's spin disc): ~9% bigger. Elsewhere it is its own size, its middle at BOARD_Y_RATIO of the height;
+// on phones held upright raised (and, if it has to, made smaller) to stay clear of the UI (portraitFit).
 // Everything on it (BoardContainer) is drawn at its scale; what is placed by it outside (the frame, the
 // anticipation columns, the bat, the free spins counter) takes its scale into account.
 const BOARD_Y_RATIO = { desktop: 0.47, tablet: 0.5, landscape: 0.5, portrait: 0.5 };
@@ -160,16 +163,44 @@ const FRAME_SPAN: Partial<Record<keyof typeof BOARD_Y_RATIO, { top: number; bott
 	desktop: { top: 0.01, bottom: 0.829 },
 };
 
+// Held upright, LayoutPortraitBar draws the clock and game name over the top of the screen (UiGameName:
+// lines REM * 2 tall, in screen px) and its UI against the bottom, PORTRAIT_UI_HEIGHT of the standard
+// layout tall. On a phone wider than 9:16 (most, once the browser's bars take some of the height: the
+// user, 2026-12-01: "on some mobile phones some of the board is covered") the UI's top comes up past
+// the middle of the board, so the board goes up until its frame ends PORTRAIT_GAP above the UI; if the
+// room under the clock is too small for it at its own size, it gets smaller to fit. On taller phones
+// it stays in the middle.
+const PORTRAIT_HEADER = REM * 2.25;
+const PORTRAIT_GAP = SYMBOL_SIZE * 0.08;
+const portraitFit = () => {
+	const canvas = stateLayoutDerived.canvasSizes();
+	const main = stateLayoutDerived.mainLayout();
+	// screen px -> the main layout's units (main.y is the screen's middle)
+	const toMain = (canvasY: number) => main.height / 2 + (canvasY - main.y) / main.scale;
+	const top = toMain(PORTRAIT_HEADER) + PORTRAIT_GAP;
+	const bottom =
+		toMain(canvas.height - PORTRAIT_UI_HEIGHT * stateLayoutDerived.mainLayoutStandard().scale) -
+		PORTRAIT_GAP;
+	const scale = Math.min(1, (bottom - top) / (FRAME_REACH.above + FRAME_REACH.below));
+	return {
+		scale,
+		y: Math.min(main.height * BOARD_Y_RATIO.portrait, bottom - FRAME_REACH.below * scale),
+	};
+};
+
 const boardLayout = () => {
 	const main = stateLayoutDerived.mainLayout();
 	const type = stateLayoutDerived.layoutType();
 	const span = FRAME_SPAN[type];
+	const portrait = type === 'portrait' ? portraitFit() : null;
 	const scale = span
 		? ((span.bottom - span.top) * main.height) / (FRAME_REACH.above + FRAME_REACH.below)
-		: 1;
+		: (portrait?.scale ?? 1);
 	return {
 		x: main.width * 0.5,
-		y: span ? span.top * main.height + FRAME_REACH.above * scale : main.height * BOARD_Y_RATIO[type],
+		y: span
+			? span.top * main.height + FRAME_REACH.above * scale
+			: (portrait?.y ?? main.height * BOARD_Y_RATIO[type]),
 		scale,
 		anchor: { x: 0.5, y: 0.5 },
 		pivot: { x: BOARD_SIZES.width / 2, y: BOARD_SIZES.height / 2 },
