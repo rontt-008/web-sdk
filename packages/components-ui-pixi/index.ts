@@ -7,6 +7,13 @@ import LayoutDesktopCorners from './src/components/LayoutDesktopCorners.svelte';
 // a chunky panel right across the bottom with the win and the bet in wells and a spin disc, for a
 // theme's `layouts` (its look: UiTheme.shadow and UiTheme.panelBar)
 import LayoutDesktopPanel from './src/components/LayoutDesktopPanel.svelte';
+// the user's Bet Panel design's control bar: a buy bonus key and a slab of raised keys, the bet as a
+// slider, for a theme's `layouts` (its look: UiTheme.keys)
+import LayoutDesktopKeys from './src/components/LayoutDesktopKeys.svelte';
+// the same keys and slab for phones: upright (LayoutPortraitBar's rows and space) and sideways
+// (LayoutLandscapeBar's places), for a theme's `layouts`
+import LayoutPortraitKeys from './src/components/LayoutPortraitKeys.svelte';
+import LayoutLandscapeKeys from './src/components/LayoutLandscapeKeys.svelte';
 // for tall screens: a panel of amounts, the spin row and a pill of menu and sound, for a theme's
 // `layouts`
 import LayoutPortraitBar from './src/components/LayoutPortraitBar.svelte';
@@ -33,6 +40,8 @@ export { PORTRAIT_UI_HEIGHT, PORTRAIT_PANEL_FOLD } from './src/constants';
 export { getDesktopBarBounds } from './src/desktopBar';
 // where LayoutDesktopPanel's bar is, for games to place things on or around it
 export { getDesktopPanelBounds } from './src/desktopPanel';
+// where LayoutDesktopKeys' bar is, for games to place things on or around it
+export { getDesktopKeysBounds } from './src/desktopKeys';
 // where LayoutLandscapeBar's bar and spin buttons are, for games to fit their board around them
 export { getLandscapeBarBounds } from './src/landscapeBar';
 
@@ -46,6 +55,9 @@ export {
 	LayoutDesktopBar,
 	LayoutDesktopCorners,
 	LayoutDesktopPanel,
+	LayoutDesktopKeys,
+	LayoutPortraitKeys,
+	LayoutLandscapeKeys,
 	LayoutPortraitBar,
 	LayoutLandscapeBar,
 };

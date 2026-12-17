@@ -93,10 +93,98 @@
 			? { ...style, stroke: { color: theme.label.panel, width, join: 'round' as const } }
 			: style;
 	const ALIGN_ANCHOR_X = { left: 0, center: 0.5, right: 1 };
+
+	// plain in the keys' look (UiTheme.keys): the design's sizes in px, its labels spaced 0.08em, its
+	// values casting a hard shadow 3 px down at 32 px. A text drawn centred on a box as tall as its size
+	// sits as the design's (line-height 1) does; a baseline is about this share of the size below that
+	const KEYS_LETTER_SPACING = 0.08;
+	const KEYS_VALUE_SHADOW = 3 / 32;
+	const KEYS_BASELINE = 0.35;
+	// between the label and the value in a row
+	const KEYS_ROW_GAP = 8;
+	// the sizes, and the theme's font and colours
+	const keysText = $derived(theme?.keys && props.plain?.keys);
+	const keysLabelStyle = $derived(
+		theme?.keys && keysText
+			? {
+					fontFamily: theme.keys.font.family,
+					fontWeight: theme.keys.font.weight,
+					fontSize: keysText.label,
+					letterSpacing: keysText.label * KEYS_LETTER_SPACING,
+					fill: theme.keys.label,
+				}
+			: undefined,
+	);
+	const keysValueStyle = $derived(
+		theme?.keys && keysText
+			? {
+					fontFamily: theme.keys.font.family,
+					fontWeight: theme.keys.font.weight,
+					fontSize: keysText.value,
+					fill: props.valueColor ?? theme.keys.value,
+					dropShadow: {
+						color: 0x000000,
+						alpha: 1,
+						angle: Math.PI / 2,
+						blur: 0,
+						distance: keysText.value * KEYS_VALUE_SHADOW,
+					},
+				}
+			: undefined,
+	);
+	const keysLabelWidth = $derived(keysLabelStyle ? textWidth(props.label, keysLabelStyle) : 0);
+	const keysLabelScale = $derived(
+		props.plain ? Math.min(1, props.plain.width / Math.max(1, keysLabelWidth)) : 1,
+	);
+	const keysValueScale = $derived(
+		props.plain && keysValueStyle
+			? Math.min(
+					1,
+					(props.plain.keys?.row
+						? props.plain.width - keysLabelWidth - KEYS_ROW_GAP
+						: props.plain.width) / Math.max(1, textWidth(props.value, keysValueStyle)),
+				)
+			: 1,
+	);
 </script>
 
 {#if theme}
-	{#if props.plain}
+	{#if props.plain && keysText && keysLabelStyle && keysValueStyle}
+		{@const anchorX = ALIGN_ANCHOR_X[props.plain.align]}
+		{#if keysText.row}
+			<!-- the label at the left, the value at the right, on the value's baseline -->
+			<Text
+				anchor={{ x: 0, y: 0.5 }}
+				x={-props.plain.width * anchorX}
+				y={(keysText.value - keysText.label) * KEYS_BASELINE}
+				text={props.label}
+				style={keysLabelStyle}
+			/>
+			<Text
+				anchor={{ x: 1, y: 0.5 }}
+				x={props.plain.width * (1 - anchorX)}
+				scale={keysValueScale}
+				text={props.value}
+				style={keysValueStyle}
+			/>
+		{:else}
+			{@const top = -(keysText.label + keysText.gap + keysText.value) * 0.5}
+			<Text
+				anchor={{ x: anchorX, y: 0.5 }}
+				y={top + keysText.label * 0.5}
+				scale={keysLabelScale}
+				text={props.label}
+				style={keysLabelStyle}
+			/>
+			<Text
+				anchor={{ x: anchorX, y: 0.5 }}
+				y={top + keysText.label + keysText.gap + keysText.value * 0.5}
+				scale={keysValueScale}
+				text={props.value}
+				style={keysValueStyle}
+			/>
+		{/if}
+	{:else if props.plain}
 		{@const anchorX = ALIGN_ANCHOR_X[props.plain.align]}
 		<Text
 			anchor={{ x: anchorX, y: 1 }}

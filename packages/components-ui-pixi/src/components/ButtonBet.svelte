@@ -4,20 +4,25 @@
 
 	import { Container, Text } from 'pixi-svelte';
 	import { UI_FONT_FAMILY } from 'constants-shared/fonts';
-	import { Button, type ButtonProps } from 'components-pixi';
+	import { Button } from 'components-pixi';
 	import { OnHotkey } from 'components-shared';
 	import { stateBet, stateBetDerived, stateModal, stateUi } from 'state-shared';
 
 	import UiSprite from './UiSprite.svelte';
 	import UiThemeButtonFace from './UiThemeButtonFace.svelte';
 	import UiThemeSpinFace from './UiThemeSpinFace.svelte';
+	import UiKey from './UiKey.svelte';
+	import UiKeyIcon from './UiKeyIcon.svelte';
 	import ButtonBetProvider from './ButtonBetProvider.svelte';
 	import { UI_BASE_FONT_SIZE, UI_BASE_SIZE } from '../constants';
 	import { i18nDerived } from '../i18n/i18nDerived';
 	import { getUiTheme } from '../theme';
 	import { getContext } from '../context';
+	import { KEY_EDGES, KEY_LOOKS } from '../keys';
+	import type { UiBigButtonOptions } from '../types';
 
-	const props: Partial<Omit<ButtonProps, 'children'>> = $props();
+	// `asKey`: the theme's raised spin key (UiTheme.keys)
+	const { key: asKey, ...props }: UiBigButtonOptions = $props();
 	const context = getContext();
 	// only a new spin needs the balance: stopping the reels (or autoplay) always works
 	const disabled = $derived(
@@ -35,6 +40,8 @@
 	// the rimmed face's sync icon turns a full circle, overshooting a little, as each spin starts
 	// (from the button, the space bar or auto play)
 	const SPIN_TURN = { duration: 800, easing: backOut };
+	// the key's sync arrows: the design's 78 px on its 148 px key
+	const KEY_ICON_SIZE = 78 / 148;
 	const iconRotation = new Tween(0, SPIN_TURN);
 	let wasIdle = context.stateXstateDerived.isIdle();
 	$effect(() => {
@@ -69,7 +76,36 @@
 <ButtonBetProvider>
 	{#snippet children({ key, onpress })}
 		<OnHotkey hotkey="Space" disabled={hotkeyDisabled} {onpress} />
-		{#if theme?.spin.rim}
+		{#if theme?.keys && asKey}
+			{@const keys = theme.keys}
+			{@const size = sizes.width * theme.spin.scale}
+			<!-- the sync arrows stay while the reels spin, as on the rimmed face -->
+			<Button {...props} {sizes} {onpress} {disabled}>
+				{#snippet children({ center, hovered, pressed })}
+					<UiKey
+						{...center}
+						look={KEY_LOOKS.spin}
+						{size}
+						face={keys.accent}
+						edges={KEY_EDGES.spin}
+						slotColor={keys.slot}
+						dropColor={keys.drop}
+						{hovered}
+						{pressed}
+						disabled={disabled || ['spin_disabled', 'stop_disabled'].includes(key)}
+					>
+						<UiKeyIcon
+							icon="spin"
+							size={size * KEY_ICON_SIZE}
+							color={keys.accentIcon}
+							background={keys.accent}
+							rotation={iconRotation.current}
+						/>
+					</UiKey>
+					{@render notEnoughBalanceText(center)}
+				{/snippet}
+			</Button>
+		{:else if theme?.spin.rim}
 			{@const rim = theme.spin.rim}
 			{@const faceDisabled = disabled || ['spin_disabled', 'stop_disabled'].includes(key)}
 			<Button {...props} {sizes} {onpress} {disabled}>

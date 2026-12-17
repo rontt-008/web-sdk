@@ -59,6 +59,9 @@ export function createReelForCascading<TRawSymbol extends object, TSymbolState e
 
 	// interruptible
 	const interruptible = createInterruptible();
+	// (the wait of a reel that may not be stopped early, an anticipated one: only skip cuts it short)
+	const anticipationInterruptible = createInterruptible();
+	let skipped = false;
 
 	// reactive states
 	const reelState = $state({
@@ -131,15 +134,47 @@ export function createReelForCascading<TRawSymbol extends object, TSymbolState e
 		});
 	};
 
+	// A symbol of the new set coming into view as it falls in (onSymbolInView): watched each frame until
+	// its lowest quarter is past the board's top edge (y 0); the returned stop tells it then if it is in
+	// view by now (it has arrived), and stops watching.
+	const watchComingIntoView = (reelSymbol: ReelSymbol) => {
+		const onSymbolInView = reelOptions.onSymbolInView;
+		if (!onSymbolInView || typeof requestAnimationFrame === 'undefined') return () => {};
+		const inView = () => reelSymbol.symbolY.current > -0.25 * reelOptions.symbolHeight;
+		let told = false;
+		const check = () => {
+			if (told || !inView()) return;
+			told = true;
+			onSymbolInView({
+				rawSymbol: reelSymbol.rawSymbol,
+				symbolIndex: reelSymbol.symbolIndexOfBoard + 1,
+			});
+		};
+		let watching = true;
+		const frame = () => {
+			if (!watching) return;
+			check();
+			if (!told) requestAnimationFrame(frame);
+		};
+		requestAnimationFrame(frame);
+		return () => {
+			if (!watching) return;
+			check();
+			watching = false;
+		};
+	};
+
 	const fallIn = async () => {
 		const fallInDelayMultiplier = paddingSize / reelLength - 1;
 		const waitToStartFallingIn = async () =>
 			await waitForTimeout(reelState.spinOptions().reelFallInDelay * fallInDelayMultiplier);
 
 		// Q: When to skip the waitToStartFallingIn?
-		// A: When stop button is clicked(isTurbo) and is noStop is false
-		if (noStop) {
-			await waitToStartFallingIn();
+		// A: When stop button is clicked(isTurbo) and is noStop is false, or always once skip is called
+		if (skipped) {
+			// skip
+		} else if (noStop) {
+			await anticipationInterruptible.add(waitToStartFallingIn);
 		} else if (stateBet.isTurbo) {
 			// skip
 		} else {
@@ -163,18 +198,30 @@ export function createReelForCascading<TRawSymbol extends object, TSymbolState e
 
 			// (landLead: it goes to 'land' that long before it arrives, unless it has arrived already)
 			let arrived = false;
+			let landStarted = false;
+			const startLand = () => {
+				reelSymbol.symbolState = 'land' as TSymbolState;
+				if (landStarted) return;
+				landStarted = true;
+				reelOptions.onSymbolLandStart?.({
+					rawSymbol: reelSymbol.rawSymbol,
+					symbolIndex: reelSymbol.symbolIndexOfBoard + 1,
+				});
+			};
 			if (landLead > 0) {
 				waitForTimeout(delay + Math.max(0, landDuration - landLead)).then(() => {
-					if (!arrived) reelSymbol.symbolState = 'land' as TSymbolState;
+					if (!arrived) startLand();
 				});
 			}
+			const stopWatching = watchComingIntoView(reelSymbol);
 			await reelSymbol.symbolY.set(newSymbolY - bounceDistance, {
 				duration: landDuration,
 				delay,
 				easing: reelState.spinOptions().symbolFallInEasing,
 			});
 			arrived = true;
-			reelSymbol.symbolState = 'land' as TSymbolState;
+			stopWatching();
+			startLand();
 			reelOptions.onSymbolLand({
 				rawSymbol: reelSymbol.rawSymbol,
 				symbolIndex: reelSymbol.symbolIndexOfBoard + 1,
@@ -220,6 +267,7 @@ export function createReelForCascading<TRawSymbol extends object, TSymbolState e
 	}) => {
 		reelState.spinType = prepareToSpinOptions.spinType;
 
+		skipped = false;
 		noStop = prepareToSpinOptions.noStop;
 		targetSymbols = prepareToSpinOptions.symbols;
 		onSpinFinishing = prepareToSpinOptions.onSpinFinishing;
@@ -250,6 +298,13 @@ export function createReelForCascading<TRawSymbol extends object, TSymbolState e
 		interruptible.interrupt();
 	};
 
+	// Drops the reel's new set in at once: as stop, and an anticipated reel too (stop leaves it waiting)
+	const skip = () => {
+		skipped = true;
+		interruptible.interrupt();
+		anticipationInterruptible.interrupt();
+	};
+
 	const readyToSpinEffect = () => {
 		$effect(() => {
 			if (reelState.motion === 'hanging') {
@@ -271,8 +326,7 @@ export function createReelForCascading<TRawSymbol extends object, TSymbolState e
 		prepareToSpin,
 		spin,
 		stop,
-		// there is no anticipation to cut short, so skip is the same as stop
-		skip: stop,
+		skip,
 		setSymbolsWithRawSymbols,
 		readyToSpinEffect,
 	};

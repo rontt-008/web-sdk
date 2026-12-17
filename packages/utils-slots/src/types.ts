@@ -98,6 +98,13 @@ export type CascadingReelCreateOptions<
 	// goes to 'land' this long (ms) before it reaches its place as it falls in, so it hits as it
 	// arrives. onSymbolLand is still called as it arrives.
 	landLead?: () => number;
+	// Called for each symbol the moment its land starts: with landLead, while it is still falling in
+	// (as it goes to 'land'); otherwise as it arrives, just before onSymbolLand.
+	onSymbolLandStart?: (args: { rawSymbol: TRawSymbol; symbolIndex: number }) => void;
+	// Called once for each symbol of the new set as it first comes into view falling in: the moment its
+	// lowest quarter is past the board's top edge (y 0). The padding rows' too (the one below the board
+	// falls through it): the game picks the rows it shows.
+	onSymbolInView?: (args: { rawSymbol: TRawSymbol; symbolIndex: number }) => void;
 };
 
 export type SpinningReel<TRawSymbol extends object, TSymbolState extends string> = ReturnType<

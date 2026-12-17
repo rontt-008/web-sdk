@@ -35,6 +35,10 @@ export const i18nDerived = {
 	balance: () => stateI18nDerived.translate('BALANCE'),
 	buyBonus: () => (social() ? 'GET BONUS' :stateI18nDerived.translate('BUY BONUS')),
 	volatility: () => stateI18nDerived.translate('VOLATILITY'),
+	// a bonus's price, beside it on its card ('cost' is a restricted word in social mode)
+	cost: () => (social() ? 'PLAY FOR' : stateI18nDerived.translate('COST')),
+	// what a mode switched on adds to every spin, over its price in its confirm dialog
+	perSpin: () => stateI18nDerived.translate('PER SPIN'),
 	notEnoughBalance: () => stateI18nDerived.translate('NOT ENOUGH BALANCE'),
 	disable: () => stateI18nDerived.translate('DISABLE'),
 	payTable: () => (social() ? 'WIN TABLE' : stateI18nDerived.translate('PAYTABLE')),

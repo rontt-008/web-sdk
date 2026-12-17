@@ -1,0 +1,117 @@
+ice-block.webp
+	size: 2048, 512
+	filter: Linear, Linear
+fx_chip_a
+	bounds: 728, 270, 22, 18
+fx_chip_b
+	bounds: 1553, 265, 17, 20
+fx_chip_c
+	bounds: 1572, 265, 16, 14
+fx_flash
+	bounds: 678, 2, 200, 200
+fx_glint
+	bounds: 1038, 257, 33, 33
+fx_ring
+	bounds: 2, 2, 256, 256
+light_A1
+	bounds: 880, 199, 65, 76
+light_A2
+	bounds: 678, 204, 84, 64
+light_B1
+	bounds: 188, 260, 58, 44
+light_B2
+	bounds: 478, 213, 111, 58
+light_C1
+	bounds: 1899, 99, 79, 90
+light_C2
+	bounds: 1073, 198, 68, 79
+light_D
+	bounds: 1899, 191, 91, 83
+light_E
+	bounds: 1496, 265, 55, 41
+light_bl
+	bounds: 423, 213, 53, 59
+light_bot_l
+	bounds: 1899, 276, 64, 29
+light_bot_m
+	bounds: 1073, 279, 128, 27
+light_br
+	bounds: 947, 268, 86, 39
+light_left_l
+	bounds: 591, 213, 62, 58
+light_left_u
+	bounds: 1038, 199, 33, 56
+light_right
+	bounds: 1992, 231, 53, 53
+light_sliver
+	bounds: 1684, 198, 10, 17
+light_tl
+	bounds: 1992, 157, 52, 72
+light_top_l
+	bounds: 821, 269, 52, 35
+light_top_m
+	bounds: 1212, 277, 47, 24
+light_top_r
+	bounds: 478, 273, 65, 32
+light_tr
+	bounds: 1992, 2, 55, 76
+seal_1
+	bounds: 1698, 2, 186, 153
+seal_2
+	bounds: 1698, 157, 199, 153
+seal_3
+	bounds: 1488, 2, 208, 172
+seal_4
+	bounds: 1277, 2, 209, 185
+seal_5
+	bounds: 880, 2, 191, 195
+seal_6
+	bounds: 1073, 2, 202, 194
+seal_7
+	bounds: 260, 2, 205, 209
+seal_8
+	bounds: 467, 2, 209, 209
+seal_9
+	bounds: 1277, 189, 217, 137
+shard_A1
+	bounds: 1143, 198, 67, 79
+shard_A2
+	bounds: 947, 199, 89, 67
+shard_B1
+	bounds: 61, 260, 63, 48
+shard_B2
+	bounds: 764, 204, 114, 63
+shard_C1
+	bounds: 1899, 2, 82, 95
+shard_C2
+	bounds: 1592, 176, 72, 86
+shard_D
+	bounds: 1496, 176, 94, 87
+shard_E
+	bounds: 126, 260, 60, 45
+shard_bl
+	bounds: 328, 213, 53, 62
+shard_bot_l
+	bounds: 545, 273, 69, 32
+shard_bot_m
+	bounds: 328, 277, 129, 30
+shard_br
+	bounds: 1592, 264, 90, 43
+shard_left_l
+	bounds: 260, 213, 66, 63
+shard_left_u
+	bounds: 383, 213, 38, 60
+shard_right
+	bounds: 2, 260, 57, 58
+shard_sliver
+	bounds: 1684, 176, 12, 20
+shard_tl
+	bounds: 1992, 80, 56, 75
+shard_top_l
+	bounds: 764, 269, 55, 39
+shard_top_m
+	bounds: 875, 277, 53, 27
+shard_top_r
+	bounds: 655, 270, 71, 35
+shard_tr
+	bounds: 1212, 198, 58, 77

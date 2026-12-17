@@ -13,6 +13,7 @@
 	import VolatilityMeter from './VolatilityMeter.svelte';
 	import BaseScrollable from './BaseScrollable.svelte';
 	import BaseButtonWrap from './BaseButtonWrap.svelte';
+	import BonusConfirmWide from './BonusConfirmWide.svelte';
 	import { stateBonus, stateBonusDerived } from '../stateBonus.svelte';
 	import { i18nDerived } from '../i18n/i18nDerived';
 	import type { EmitterEventModal } from '../types';
@@ -26,6 +27,10 @@
 		// the game's own dialog instead of the default one, in the same popup: it gets the bonus and
 		// what its CONFIRM and CANCEL buttons do
 		bonusConfirm?: Snippet<[{ betModeData: BetModeData; confirm: () => void; cancel: () => void }]>;
+		// 'wide': the chunky dialog that goes with the wide cards (BonusConfirmWide), its own close key
+		layout?: 'tall' | 'wide';
+		// each bonus's colour by its mode, as on its wide card
+		colors?: Record<string, string>;
 	};
 
 	const props: Props = $props();
@@ -78,9 +83,23 @@
 
 {#if stateModal.modal?.name === 'buyBonusConfirm'}
 	{@const betModeData = stateBonusDerived.selectedBetModeData()}
-	<Popup zIndex={zIndex.dialog} onclose={() => (stateModal.modal = { name: 'buyBonus' })}>
+	<Popup
+		zIndex={zIndex.dialog}
+		closeButton={!!props.bonusConfirm || props.layout !== 'wide'}
+		onclose={() => {
+			stateModal.modal = { name: 'buyBonus' };
+		}}
+	>
 		{#if props.bonusConfirm}
 			{@render props.bonusConfirm({ betModeData, confirm: confirmAndClose, cancel })}
+		{:else if props.layout === 'wide'}
+			<BonusConfirmWide
+				{betModeData}
+				bonusArt={props.bonusArt}
+				color={props.colors?.[betModeData.mode]}
+				confirm={confirmAndClose}
+				{cancel}
+			/>
 		{:else}
 			<BaseContent maxWidth="500px">
 				<BaseTitle>

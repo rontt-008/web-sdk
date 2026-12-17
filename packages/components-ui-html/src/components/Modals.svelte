@@ -34,6 +34,17 @@
 		bonusConfirm?: Snippet<[{ betModeData: BetModeData; confirm: () => void; cancel: () => void }]>;
 		// bet modes the buy bonus menu leaves out, e.g. ones the game switches on elsewhere
 		hiddenBetModes?: string[];
+		// the buy bonus menu's cards in one row that slides sideways (arrows, the wheel, dragging,
+		// swiping), as tall as fits, instead of rows shrunk to fit: for big cards or many bonuses
+		bonusSlider?: boolean;
+		// the buy bonus menu's cards always this many a row (e.g. 3 for six bonuses as 3 over 3),
+		// instead of as many as fits them biggest
+		bonusColumns?: number;
+		// the default buy bonus card's shape: 'tall' (the picture between the name and the price) or
+		// 'wide' (the picture on the left under the name, volatility bolts, words, price and button
+		// on the right), and each bonus's own colour on the wide card, by bet mode
+		bonusCardLayout?: 'tall' | 'wide';
+		bonusColors?: Record<string, string>;
 		// the game's pay table (symbols, paylines) and rules (features, RTP); placeholders when left out
 		payTable?: Snippet;
 		gameRules?: Snippet;
@@ -54,12 +65,19 @@
 		bonusArt={props.bonusArt}
 		bonusCard={props.bonusCard}
 		hiddenBetModes={props.hiddenBetModes}
+		slider={props.bonusSlider}
+		columns={props.bonusColumns}
+		cardLayout={props.bonusCardLayout}
+		colors={props.bonusColors}
+		dockLayout={(props.theme ?? UI_HTML_THEME_CLEAN).dock.layout}
 	/>
 	<ModalBuyBonusConfirm
 		bonusArt={props.bonusArt}
 		bonusBought={props.bonusBought}
 		cancelButton={props.cancelButton}
 		bonusConfirm={props.bonusConfirm}
+		layout={props.bonusCardLayout}
+		colors={props.bonusColors}
 	/>
 	<ModalAutoSpin />
 	<ModalAutoSpinMessage />

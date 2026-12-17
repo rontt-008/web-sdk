@@ -13,7 +13,11 @@
 	const theme = getUiTheme();
 	// a win in the theme's own colour for it (see UiTheme.panelBar)
 	const valueColor = $derived(
-		stateBet.winBookEventAmount > 0 ? theme?.panelBar?.win : undefined,
+		stateBet.winBookEventAmount > 0
+			? props.plain?.keys
+				? theme?.keys?.win
+				: theme?.panelBar?.win
+			: undefined,
 	);
 	const winBookEventAmountTween = new Tween(stateBet.winBookEventAmount);
 	const label = $derived(i18nDerived.win());

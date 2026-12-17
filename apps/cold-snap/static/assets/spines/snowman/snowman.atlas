@@ -1,0 +1,53 @@
+snowman.webp
+	size: 1024, 512
+	filter: MipMapLinearLinear, Linear
+body
+	bounds: 8, 8, 428, 447
+leg_R
+	bounds: 750, 8, 100, 182
+leg_L
+	bounds: 614, 224, 102, 177
+fx_bang
+	bounds: 858, 274, 65, 170
+arm_L
+	bounds: 858, 8, 80, 134
+fx_puff
+	bounds: 614, 8, 128, 128
+nose_shadow
+	bounds: 444, 286, 133, 128
+arm_R_shadow
+	bounds: 750, 276, 86, 123
+arm_R
+	bounds: 858, 150, 80, 116
+fx_streak
+	bounds: 585, 286, 18, 116
+fx_line
+	bounds: 946, 294, 24, 88
+mouth_gasp
+	bounds: 946, 8, 64, 76
+eyes
+	bounds: 614, 144, 126, 72
+mouth_grin
+	bounds: 750, 198, 100, 70
+eyes_happy
+	bounds: 444, 8, 162, 68
+fx_flake
+	bounds: 946, 92, 64, 64
+fx_glint
+	bounds: 946, 164, 64, 64
+carrot
+	bounds: 444, 148, 138, 61
+carrot_clean
+	bounds: 444, 217, 138, 61
+eyes_shut
+	bounds: 444, 84, 162, 56
+fx_drop
+	bounds: 946, 236, 34, 50
+mouth_smile
+	bounds: 614, 409, 78, 36
+mouth_wavy
+	bounds: 750, 407, 74, 36
+mouth_sad
+	bounds: 444, 422, 77, 30
+mouth_neutral
+	bounds: 529, 422, 60, 22

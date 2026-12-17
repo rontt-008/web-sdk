@@ -1,0 +1,29 @@
+bird.webp
+	size: 1024, 512
+	filter: MipMapLinearLinear, Linear
+fly_body
+	bounds: 580, 8, 260, 206
+fly_foot_L
+	bounds: 8, 317, 57, 40
+fly_foot_R
+	bounds: 944, 315, 61, 46
+fly_tail
+	bounds: 309, 253, 165, 72
+fly_wing_L
+	bounds: 309, 8, 263, 237
+fly_wing_R
+	bounds: 580, 222, 178, 110
+stand_body
+	bounds: 8, 8, 293, 301
+stand_eyelid_half
+	bounds: 944, 240, 50, 67
+stand_eyelid_shut
+	bounds: 482, 253, 50, 67
+stand_leg_L
+	bounds: 858, 240, 78, 86
+stand_leg_R
+	bounds: 766, 240, 84, 87
+stand_tail
+	bounds: 848, 138, 158, 94
+stand_wing
+	bounds: 848, 8, 164, 122
