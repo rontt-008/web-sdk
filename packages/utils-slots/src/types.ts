@@ -79,6 +79,12 @@ export type SpinningReelCreateOptions<
 	// the reel has stopped. Without it (or when the reel skips its slide, e.g. stopped in turbo), they
 	// land once the reel has bounced back and stopped.
 	landLead?: () => number;
+	// For reels whose symbols aren't all as tall (Megaways: a reel shows a few big ones or many small
+	// ones, LSD Bunny): how tall each is (pixel), symbolHeight then being only the usual one, which the
+	// paddings, the lift and the bounce go by. All of them move at the same speed, big or small. As such
+	// reels' pre-spin laps don't all end together, their spin goes on from right where each is, rather
+	// than from the end of its lap. Without it every symbol is symbolHeight tall.
+	getSymbolHeight?: (rawSymbol: TRawSymbol) => number;
 };
 
 export type CascadingReelCreateOptions<

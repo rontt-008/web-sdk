@@ -1,0 +1,11 @@
+bunny.webp
+	size: 1024, 1024
+	filter: MipMapLinearLinear, Linear
+bunny
+	bounds: 4, 4, 568, 922
+eye_L
+	bounds: 576, 4, 146, 146
+eye_R
+	bounds: 726, 4, 142, 142
+arm
+	bounds: 872, 4, 137, 191
