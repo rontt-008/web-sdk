@@ -1,4 +1,6 @@
 import EnablePixiExtension from './src/components/EnablePixiExtension.svelte';
+// draws the canvas at least at a given resolution, for smooth edges on 1x screens (opt in, inside <App>)
+import CanvasResolution from './src/components/CanvasResolution.svelte';
 import FadeContainer from './src/components/FadeContainer.svelte';
 import LoadingProgress from './src/components/LoadingProgress.svelte';
 import LoadingBar from './src/components/LoadingBar.svelte';
@@ -10,6 +12,7 @@ import Amount, { type Props as AmountProps } from './src/components/Amount.svelt
 
 export {
 	EnablePixiExtension,
+	CanvasResolution,
 	FadeContainer,
 	LoadingProgress,
 	LoadingBar,

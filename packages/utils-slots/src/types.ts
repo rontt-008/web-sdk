@@ -85,6 +85,15 @@ export type SpinningReelCreateOptions<
 	// reels' pre-spin laps don't all end together, their spin goes on from right where each is, rather
 	// than from the end of its lap. Without it every symbol is symbolHeight tall.
 	getSymbolHeight?: (rawSymbol: TRawSymbol) => number;
+	// Called for each of the reel's symbols the moment its land starts: with landLead, while the reel
+	// is still coming down (as they go to 'land'); otherwise once it has stopped, just before
+	// onSymbolLand. For sounds that should come with what is seen rather than after the bounce back.
+	onSymbolLandStart?: (args: { rawSymbol: TRawSymbol; symbolIndex: number }) => void;
+	// Called once for each of the spin's result symbols as it first comes into view on its way down:
+	// the moment its lowest quarter is past the board's top edge (y 0). On a reel creeping in its
+	// last symbols (an anticipation) that is long before they land. Every result row is told, the
+	// padding rows' too (the one below the board passes through it): the game picks the rows it shows.
+	onSymbolInView?: (args: { rawSymbol: TRawSymbol; symbolIndex: number }) => void;
 };
 
 export type CascadingReelCreateOptions<
@@ -95,6 +104,13 @@ export type CascadingReelCreateOptions<
 	// goes to 'land' this long (ms) before it reaches its place as it falls in, so it hits as it
 	// arrives. onSymbolLand is still called as it arrives.
 	landLead?: () => number;
+	// Called for each symbol the moment its land starts: with landLead, while it is still falling in
+	// (as it goes to 'land'); otherwise as it arrives, just before onSymbolLand.
+	onSymbolLandStart?: (args: { rawSymbol: TRawSymbol; symbolIndex: number }) => void;
+	// Called once for each symbol of the new set as it first comes into view falling in: the moment its
+	// lowest quarter is past the board's top edge (y 0). The padding rows' too (the one below the board
+	// falls through it): the game picks the rows it shows.
+	onSymbolInView?: (args: { rawSymbol: TRawSymbol; symbolIndex: number }) => void;
 };
 
 export type SpinningReel<TRawSymbol extends object, TSymbolState extends string> = ReturnType<

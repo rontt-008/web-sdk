@@ -1,0 +1,732 @@
+{
+ "frames": {
+  "frozenSnowmanDrop_00": {
+   "frame": {
+    "x": 964,
+    "y": 532,
+    "w": 220,
+    "h": 218
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 59,
+    "y": 23,
+    "w": 220,
+    "h": 218
+   },
+   "sourceSize": {
+    "w": 338,
+    "h": 304
+   }
+  },
+  "frozenSnowmanDrop_01": {
+   "frame": {
+    "x": 742,
+    "y": 532,
+    "w": 220,
+    "h": 219
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 59,
+    "y": 27,
+    "w": 220,
+    "h": 219
+   },
+   "sourceSize": {
+    "w": 338,
+    "h": 304
+   }
+  },
+  "frozenSnowmanDrop_02": {
+   "frame": {
+    "x": 522,
+    "y": 532,
+    "w": 218,
+    "h": 220
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 60,
+    "y": 32,
+    "w": 218,
+    "h": 220
+   },
+   "sourceSize": {
+    "w": 338,
+    "h": 304
+   }
+  },
+  "frozenSnowmanDrop_03": {
+   "frame": {
+    "x": 302,
+    "y": 532,
+    "w": 218,
+    "h": 223
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 60,
+    "y": 37,
+    "w": 218,
+    "h": 223
+   },
+   "sourceSize": {
+    "w": 338,
+    "h": 304
+   }
+  },
+  "frozenSnowmanDrop_04": {
+   "frame": {
+    "x": 1196,
+    "y": 289,
+    "w": 265,
+    "h": 229
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 37,
+    "y": 59,
+    "w": 265,
+    "h": 229
+   },
+   "sourceSize": {
+    "w": 338,
+    "h": 304
+   }
+  },
+  "frozenSnowmanDrop_05": {
+   "frame": {
+    "x": 2,
+    "y": 289,
+    "w": 267,
+    "h": 241
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 36,
+    "y": 51,
+    "w": 267,
+    "h": 241
+   },
+   "sourceSize": {
+    "w": 338,
+    "h": 304
+   }
+  },
+  "frozenSnowmanDrop_06": {
+   "frame": {
+    "x": 291,
+    "y": 2,
+    "w": 272,
+    "h": 283
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 30,
+    "y": 13,
+    "w": 272,
+    "h": 283
+   },
+   "sourceSize": {
+    "w": 338,
+    "h": 304
+   }
+  },
+  "frozenSnowmanDrop_07": {
+   "frame": {
+    "x": 2,
+    "y": 2,
+    "w": 287,
+    "h": 285
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 23,
+    "y": 14,
+    "w": 287,
+    "h": 285
+   },
+   "sourceSize": {
+    "w": 338,
+    "h": 304
+   }
+  },
+  "frozenSnowmanDrop_08": {
+   "frame": {
+    "x": 565,
+    "y": 2,
+    "w": 302,
+    "h": 282
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 18,
+    "y": 20,
+    "w": 302,
+    "h": 282
+   },
+   "sourceSize": {
+    "w": 338,
+    "h": 304
+   }
+  },
+  "frozenSnowmanDrop_09": {
+   "frame": {
+    "x": 869,
+    "y": 2,
+    "w": 320,
+    "h": 281
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 9,
+    "y": 23,
+    "w": 320,
+    "h": 281
+   },
+   "sourceSize": {
+    "w": 338,
+    "h": 304
+   }
+  },
+  "frozenSnowmanDrop_10": {
+   "frame": {
+    "x": 1191,
+    "y": 2,
+    "w": 332,
+    "h": 279
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 3,
+    "y": 25,
+    "w": 332,
+    "h": 279
+   },
+   "sourceSize": {
+    "w": 338,
+    "h": 304
+   }
+  },
+  "frozenSnowmanDrop_11": {
+   "frame": {
+    "x": 1525,
+    "y": 2,
+    "w": 338,
+    "h": 274
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 28,
+    "w": 338,
+    "h": 274
+   },
+   "sourceSize": {
+    "w": 338,
+    "h": 304
+   }
+  },
+  "frozenSnowmanDrop_12": {
+   "frame": {
+    "x": 1463,
+    "y": 289,
+    "w": 300,
+    "h": 229
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 16,
+    "y": 41,
+    "w": 300,
+    "h": 229
+   },
+   "sourceSize": {
+    "w": 338,
+    "h": 304
+   }
+  },
+  "frozenSnowmanDrop_13": {
+   "frame": {
+    "x": 1186,
+    "y": 532,
+    "w": 301,
+    "h": 218
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 18,
+    "y": 51,
+    "w": 301,
+    "h": 218
+   },
+   "sourceSize": {
+    "w": 338,
+    "h": 304
+   }
+  },
+  "frozenSnowmanDrop_14": {
+   "frame": {
+    "x": 579,
+    "y": 289,
+    "w": 302,
+    "h": 235
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 20,
+    "y": 35,
+    "w": 302,
+    "h": 235
+   },
+   "sourceSize": {
+    "w": 338,
+    "h": 304
+   }
+  },
+  "frozenSnowmanDrop_15": {
+   "frame": {
+    "x": 271,
+    "y": 289,
+    "w": 306,
+    "h": 239
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 18,
+    "y": 30,
+    "w": 306,
+    "h": 239
+   },
+   "sourceSize": {
+    "w": 338,
+    "h": 304
+   }
+  },
+  "frozenSnowmanDrop_16": {
+   "frame": {
+    "x": 883,
+    "y": 289,
+    "w": 311,
+    "h": 231
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 15,
+    "y": 36,
+    "w": 311,
+    "h": 231
+   },
+   "sourceSize": {
+    "w": 338,
+    "h": 304
+   }
+  },
+  "frozenSnowmanDrop_17": {
+   "frame": {
+    "x": 2,
+    "y": 532,
+    "w": 298,
+    "h": 227
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 13,
+    "y": 39,
+    "w": 298,
+    "h": 227
+   },
+   "sourceSize": {
+    "w": 338,
+    "h": 304
+   }
+  },
+  "frozenSnowmanDrop_18": {
+   "frame": {
+    "x": 226,
+    "y": 761,
+    "w": 290,
+    "h": 215
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 23,
+    "y": 48,
+    "w": 290,
+    "h": 215
+   },
+   "sourceSize": {
+    "w": 338,
+    "h": 304
+   }
+  },
+  "frozenSnowmanDrop_19": {
+   "frame": {
+    "x": 1185,
+    "y": 979,
+    "w": 287,
+    "h": 211
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 25,
+    "y": 49,
+    "w": 287,
+    "h": 211
+   },
+   "sourceSize": {
+    "w": 338,
+    "h": 304
+   }
+  },
+  "frozenSnowmanDrop_20": {
+   "frame": {
+    "x": 898,
+    "y": 979,
+    "w": 285,
+    "h": 214
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 26,
+    "y": 46,
+    "w": 285,
+    "h": 214
+   },
+   "sourceSize": {
+    "w": 338,
+    "h": 304
+   }
+  },
+  "frozenSnowmanDrop_21": {
+   "frame": {
+    "x": 518,
+    "y": 761,
+    "w": 230,
+    "h": 215
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 58,
+    "y": 45,
+    "w": 230,
+    "h": 215
+   },
+   "sourceSize": {
+    "w": 338,
+    "h": 304
+   }
+  },
+  "frozenSnowmanDrop_22": {
+   "frame": {
+    "x": 750,
+    "y": 761,
+    "w": 222,
+    "h": 215
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 58,
+    "y": 45,
+    "w": 222,
+    "h": 215
+   },
+   "sourceSize": {
+    "w": 338,
+    "h": 304
+   }
+  },
+  "frozenSnowmanDrop_23": {
+   "frame": {
+    "x": 974,
+    "y": 761,
+    "w": 222,
+    "h": 215
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 58,
+    "y": 45,
+    "w": 222,
+    "h": 215
+   },
+   "sourceSize": {
+    "w": 338,
+    "h": 304
+   }
+  },
+  "frozenSnowmanDrop_24": {
+   "frame": {
+    "x": 1198,
+    "y": 761,
+    "w": 222,
+    "h": 215
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 58,
+    "y": 45,
+    "w": 222,
+    "h": 215
+   },
+   "sourceSize": {
+    "w": 338,
+    "h": 304
+   }
+  },
+  "frozenSnowmanDrop_25": {
+   "frame": {
+    "x": 1422,
+    "y": 761,
+    "w": 222,
+    "h": 215
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 58,
+    "y": 45,
+    "w": 222,
+    "h": 215
+   },
+   "sourceSize": {
+    "w": 338,
+    "h": 304
+   }
+  },
+  "frozenSnowmanDrop_26": {
+   "frame": {
+    "x": 1646,
+    "y": 761,
+    "w": 222,
+    "h": 215
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 58,
+    "y": 45,
+    "w": 222,
+    "h": 215
+   },
+   "sourceSize": {
+    "w": 338,
+    "h": 304
+   }
+  },
+  "frozenSnowmanDrop_27": {
+   "frame": {
+    "x": 2,
+    "y": 761,
+    "w": 222,
+    "h": 216
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 58,
+    "y": 45,
+    "w": 222,
+    "h": 216
+   },
+   "sourceSize": {
+    "w": 338,
+    "h": 304
+   }
+  },
+  "frozenSnowmanDrop_28": {
+   "frame": {
+    "x": 1489,
+    "y": 532,
+    "w": 222,
+    "h": 218
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 58,
+    "y": 45,
+    "w": 222,
+    "h": 218
+   },
+   "sourceSize": {
+    "w": 338,
+    "h": 304
+   }
+  },
+  "frozenSnowmanDrop_29": {
+   "frame": {
+    "x": 1713,
+    "y": 532,
+    "w": 222,
+    "h": 217
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 58,
+    "y": 45,
+    "w": 222,
+    "h": 217
+   },
+   "sourceSize": {
+    "w": 338,
+    "h": 304
+   }
+  },
+  "frozenSnowmanDrop_30": {
+   "frame": {
+    "x": 2,
+    "y": 979,
+    "w": 222,
+    "h": 215
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 58,
+    "y": 45,
+    "w": 222,
+    "h": 215
+   },
+   "sourceSize": {
+    "w": 338,
+    "h": 304
+   }
+  },
+  "frozenSnowmanDrop_31": {
+   "frame": {
+    "x": 226,
+    "y": 979,
+    "w": 222,
+    "h": 215
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 58,
+    "y": 45,
+    "w": 222,
+    "h": 215
+   },
+   "sourceSize": {
+    "w": 338,
+    "h": 304
+   }
+  },
+  "frozenSnowmanDrop_32": {
+   "frame": {
+    "x": 450,
+    "y": 979,
+    "w": 222,
+    "h": 215
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 58,
+    "y": 45,
+    "w": 222,
+    "h": 215
+   },
+   "sourceSize": {
+    "w": 338,
+    "h": 304
+   }
+  },
+  "frozenSnowmanDrop_33": {
+   "frame": {
+    "x": 674,
+    "y": 979,
+    "w": 222,
+    "h": 215
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 58,
+    "y": 45,
+    "w": 222,
+    "h": 215
+   },
+   "sourceSize": {
+    "w": 338,
+    "h": 304
+   }
+  }
+ },
+ "animations": {
+  "frozenSnowmanDrop": [
+   "frozenSnowmanDrop_00",
+   "frozenSnowmanDrop_01",
+   "frozenSnowmanDrop_02",
+   "frozenSnowmanDrop_03",
+   "frozenSnowmanDrop_04",
+   "frozenSnowmanDrop_05",
+   "frozenSnowmanDrop_06",
+   "frozenSnowmanDrop_07",
+   "frozenSnowmanDrop_08",
+   "frozenSnowmanDrop_09",
+   "frozenSnowmanDrop_10",
+   "frozenSnowmanDrop_11",
+   "frozenSnowmanDrop_12",
+   "frozenSnowmanDrop_13",
+   "frozenSnowmanDrop_14",
+   "frozenSnowmanDrop_15",
+   "frozenSnowmanDrop_16",
+   "frozenSnowmanDrop_17",
+   "frozenSnowmanDrop_18",
+   "frozenSnowmanDrop_19",
+   "frozenSnowmanDrop_20",
+   "frozenSnowmanDrop_21",
+   "frozenSnowmanDrop_22",
+   "frozenSnowmanDrop_23",
+   "frozenSnowmanDrop_24",
+   "frozenSnowmanDrop_25",
+   "frozenSnowmanDrop_26",
+   "frozenSnowmanDrop_27",
+   "frozenSnowmanDrop_28",
+   "frozenSnowmanDrop_29",
+   "frozenSnowmanDrop_30",
+   "frozenSnowmanDrop_31",
+   "frozenSnowmanDrop_32",
+   "frozenSnowmanDrop_33"
+  ]
+ },
+ "meta": {
+  "app": "art-source/frozen-snowman.py",
+  "image": "frozenSnowmanDrop.webp",
+  "format": "RGBA8888",
+  "size": {
+   "w": 2048,
+   "h": 1196
+  },
+  "scale": "1"
+ }
+}

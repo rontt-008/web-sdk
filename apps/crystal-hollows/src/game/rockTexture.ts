@@ -147,18 +147,22 @@ const greyCanvas = (values: Float32Array) => {
 let bases: { shade: HTMLCanvasElement; light: HTMLCanvasElement } | undefined;
 const patterns = new Map<string, FillPattern>();
 
+const baseCanvases = () => {
+	maps ??= makeMaps();
+	bases ??= { shade: greyCanvas(maps.shade), light: greyCanvas(maps.light) };
+	return bases;
+};
+
 const pattern = (which: 'shade' | 'light', tile: number) => {
 	const key = `${which}/${tile}`;
 	let fill = patterns.get(key);
 	if (!fill) {
-		maps ??= makeMaps();
-		bases ??= { shade: greyCanvas(maps.shade), light: greyCanvas(maps.light) };
 		const canvas = document.createElement('canvas');
 		canvas.width = tile;
 		canvas.height = tile;
 		const context = canvas.getContext('2d')!;
 		context.imageSmoothingQuality = 'high';
-		context.drawImage(bases[which], 0, 0, tile, tile);
+		context.drawImage(baseCanvases()[which], 0, 0, tile, tile);
 		fill = new FillPattern(Texture.from(canvas), 'repeat');
 		patterns.set(key, fill);
 	}
@@ -174,4 +178,18 @@ export const rockFills = (fontSize: number) => {
 		Math.max(TILE.min, Math.round((fontSize * TILE.perFontSize) / TILE.step) * TILE.step),
 	);
 	return { shade: pattern('shade', tile), light: pattern('light', tile) };
+};
+
+// The same rock for the HTML menus' lettering (RockText: the buy bonus menu's stone cards): the two
+// tiles as images, set once on the page as the CSS variables --rock-shade and --rock-light (url()s),
+// drawn TILE.perFontSize em across (--rock-tile) over the letters as the canvas text has them.
+let cssTilesSet = false;
+export const setRockCssTiles = () => {
+	if (cssTilesSet || typeof document === 'undefined') return;
+	cssTilesSet = true;
+	const { shade, light } = baseCanvases();
+	const root = document.documentElement.style;
+	root.setProperty('--rock-shade', `url(${shade.toDataURL()})`);
+	root.setProperty('--rock-light', `url(${light.toDataURL()})`);
+	root.setProperty('--rock-tile', `${TILE.perFontSize}em`);
 };

@@ -1,0 +1,853 @@
+{
+	"frames": {
+		"stoneFont/!": {
+			"frame": {
+				"x": 0,
+				"y": 692,
+				"w": 95,
+				"h": 220
+			},
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": {
+				"x": 0,
+				"y": 0,
+				"w": 95,
+				"h": 220
+			},
+			"sourceSize": {
+				"w": 95,
+				"h": 220
+			}
+		},
+		"stoneFont/%": {
+			"frame": {
+				"x": 993,
+				"y": 468,
+				"w": 207,
+				"h": 222
+			},
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": {
+				"x": 0,
+				"y": 0,
+				"w": 207,
+				"h": 222
+			},
+			"sourceSize": {
+				"w": 207,
+				"h": 222
+			}
+		},
+		"stoneFont/,": {
+			"frame": {
+				"x": 921,
+				"y": 692,
+				"w": 87,
+				"h": 113
+			},
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": {
+				"x": 0,
+				"y": 0,
+				"w": 87,
+				"h": 113
+			},
+			"sourceSize": {
+				"w": 87,
+				"h": 113
+			}
+		},
+		"stoneFont/.": {
+			"frame": {
+				"x": 1008,
+				"y": 692,
+				"w": 88,
+				"h": 92
+			},
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": {
+				"x": 0,
+				"y": 0,
+				"w": 88,
+				"h": 92
+			},
+			"sourceSize": {
+				"w": 88,
+				"h": 92
+			}
+		},
+		"stoneFont/0": {
+			"frame": {
+				"x": 1200,
+				"y": 468,
+				"w": 189,
+				"h": 221
+			},
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": {
+				"x": 0,
+				"y": 0,
+				"w": 189,
+				"h": 221
+			},
+			"sourceSize": {
+				"w": 189,
+				"h": 221
+			}
+		},
+		"stoneFont/1": {
+			"frame": {
+				"x": 0,
+				"y": 468,
+				"w": 116,
+				"h": 224
+			},
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": {
+				"x": 0,
+				"y": 0,
+				"w": 116,
+				"h": 224
+			},
+			"sourceSize": {
+				"w": 116,
+				"h": 224
+			}
+		},
+		"stoneFont/2": {
+			"frame": {
+				"x": 95,
+				"y": 692,
+				"w": 159,
+				"h": 219
+			},
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": {
+				"x": 0,
+				"y": 0,
+				"w": 159,
+				"h": 219
+			},
+			"sourceSize": {
+				"w": 159,
+				"h": 219
+			}
+		},
+		"stoneFont/3": {
+			"frame": {
+				"x": 1712,
+				"y": 468,
+				"w": 153,
+				"h": 220
+			},
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": {
+				"x": 0,
+				"y": 0,
+				"w": 153,
+				"h": 220
+			},
+			"sourceSize": {
+				"w": 153,
+				"h": 220
+			}
+		},
+		"stoneFont/4": {
+			"frame": {
+				"x": 1865,
+				"y": 468,
+				"w": 172,
+				"h": 220
+			},
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": {
+				"x": 0,
+				"y": 0,
+				"w": 172,
+				"h": 220
+			},
+			"sourceSize": {
+				"w": 172,
+				"h": 220
+			}
+		},
+		"stoneFont/5": {
+			"frame": {
+				"x": 449,
+				"y": 692,
+				"w": 154,
+				"h": 218
+			},
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": {
+				"x": 0,
+				"y": 0,
+				"w": 154,
+				"h": 218
+			},
+			"sourceSize": {
+				"w": 154,
+				"h": 218
+			}
+		},
+		"stoneFont/6": {
+			"frame": {
+				"x": 666,
+				"y": 468,
+				"w": 159,
+				"h": 222
+			},
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": {
+				"x": 0,
+				"y": 0,
+				"w": 159,
+				"h": 222
+			},
+			"sourceSize": {
+				"w": 159,
+				"h": 222
+			}
+		},
+		"stoneFont/7": {
+			"frame": {
+				"x": 603,
+				"y": 692,
+				"w": 165,
+				"h": 216
+			},
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": {
+				"x": 0,
+				"y": 0,
+				"w": 165,
+				"h": 216
+			},
+			"sourceSize": {
+				"w": 165,
+				"h": 216
+			}
+		},
+		"stoneFont/8": {
+			"frame": {
+				"x": 825,
+				"y": 468,
+				"w": 168,
+				"h": 222
+			},
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": {
+				"x": 0,
+				"y": 0,
+				"w": 168,
+				"h": 222
+			},
+			"sourceSize": {
+				"w": 168,
+				"h": 222
+			}
+		},
+		"stoneFont/9": {
+			"frame": {
+				"x": 1572,
+				"y": 238,
+				"w": 172,
+				"h": 225
+			},
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": {
+				"x": 0,
+				"y": 0,
+				"w": 172,
+				"h": 225
+			},
+			"sourceSize": {
+				"w": 172,
+				"h": 225
+			}
+		},
+		"stoneFont/?": {
+			"frame": {
+				"x": 1389,
+				"y": 468,
+				"w": 153,
+				"h": 221
+			},
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": {
+				"x": 0,
+				"y": 0,
+				"w": 153,
+				"h": 221
+			},
+			"sourceSize": {
+				"w": 153,
+				"h": 221
+			}
+		},
+		"stoneFont/A": {
+			"frame": {
+				"x": 168,
+				"y": 0,
+				"w": 238,
+				"h": 237
+			},
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": {
+				"x": 0,
+				"y": 0,
+				"w": 238,
+				"h": 237
+			},
+			"sourceSize": {
+				"w": 238,
+				"h": 237
+			}
+		},
+		"stoneFont/B": {
+			"frame": {
+				"x": 406,
+				"y": 0,
+				"w": 197,
+				"h": 235
+			},
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": {
+				"x": 0,
+				"y": 0,
+				"w": 197,
+				"h": 235
+			},
+			"sourceSize": {
+				"w": 197,
+				"h": 235
+			}
+		},
+		"stoneFont/C": {
+			"frame": {
+				"x": 1626,
+				"y": 0,
+				"w": 187,
+				"h": 232
+			},
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": {
+				"x": 0,
+				"y": 0,
+				"w": 187,
+				"h": 232
+			},
+			"sourceSize": {
+				"w": 187,
+				"h": 232
+			}
+		},
+		"stoneFont/D": {
+			"frame": {
+				"x": 0,
+				"y": 238,
+				"w": 198,
+				"h": 230
+			},
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": {
+				"x": 0,
+				"y": 0,
+				"w": 198,
+				"h": 230
+			},
+			"sourceSize": {
+				"w": 198,
+				"h": 230
+			}
+		},
+		"stoneFont/E": {
+			"frame": {
+				"x": 711,
+				"y": 0,
+				"w": 173,
+				"h": 233
+			},
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": {
+				"x": 0,
+				"y": 0,
+				"w": 173,
+				"h": 233
+			},
+			"sourceSize": {
+				"w": 173,
+				"h": 233
+			}
+		},
+		"stoneFont/F": {
+			"frame": {
+				"x": 884,
+				"y": 0,
+				"w": 172,
+				"h": 233
+			},
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": {
+				"x": 0,
+				"y": 0,
+				"w": 172,
+				"h": 233
+			},
+			"sourceSize": {
+				"w": 172,
+				"h": 233
+			}
+		},
+		"stoneFont/G": {
+			"frame": {
+				"x": 1056,
+				"y": 0,
+				"w": 199,
+				"h": 233
+			},
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": {
+				"x": 0,
+				"y": 0,
+				"w": 199,
+				"h": 233
+			},
+			"sourceSize": {
+				"w": 199,
+				"h": 233
+			}
+		},
+		"stoneFont/H": {
+			"frame": {
+				"x": 1255,
+				"y": 0,
+				"w": 198,
+				"h": 233
+			},
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": {
+				"x": 0,
+				"y": 0,
+				"w": 198,
+				"h": 233
+			},
+			"sourceSize": {
+				"w": 198,
+				"h": 233
+			}
+		},
+		"stoneFont/I": {
+			"frame": {
+				"x": 603,
+				"y": 0,
+				"w": 108,
+				"h": 235
+			},
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": {
+				"x": 0,
+				"y": 0,
+				"w": 108,
+				"h": 235
+			},
+			"sourceSize": {
+				"w": 108,
+				"h": 235
+			}
+		},
+		"stoneFont/J": {
+			"frame": {
+				"x": 0,
+				"y": 0,
+				"w": 168,
+				"h": 238
+			},
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": {
+				"x": 0,
+				"y": 0,
+				"w": 168,
+				"h": 238
+			},
+			"sourceSize": {
+				"w": 168,
+				"h": 238
+			}
+		},
+		"stoneFont/K": {
+			"frame": {
+				"x": 1453,
+				"y": 0,
+				"w": 173,
+				"h": 233
+			},
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": {
+				"x": 0,
+				"y": 0,
+				"w": 173,
+				"h": 233
+			},
+			"sourceSize": {
+				"w": 173,
+				"h": 233
+			}
+		},
+		"stoneFont/L": {
+			"frame": {
+				"x": 895,
+				"y": 238,
+				"w": 123,
+				"h": 225
+			},
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": {
+				"x": 0,
+				"y": 0,
+				"w": 123,
+				"h": 225
+			},
+			"sourceSize": {
+				"w": 123,
+				"h": 225
+			}
+		},
+		"stoneFont/M": {
+			"frame": {
+				"x": 198,
+				"y": 238,
+				"w": 172,
+				"h": 228
+			},
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": {
+				"x": 0,
+				"y": 0,
+				"w": 172,
+				"h": 228
+			},
+			"sourceSize": {
+				"w": 172,
+				"h": 228
+			}
+		},
+		"stoneFont/N": {
+			"frame": {
+				"x": 1018,
+				"y": 238,
+				"w": 207,
+				"h": 225
+			},
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": {
+				"x": 0,
+				"y": 0,
+				"w": 207,
+				"h": 225
+			},
+			"sourceSize": {
+				"w": 207,
+				"h": 225
+			}
+		},
+		"stoneFont/O": {
+			"frame": {
+				"x": 1744,
+				"y": 238,
+				"w": 192,
+				"h": 224
+			},
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": {
+				"x": 0,
+				"y": 0,
+				"w": 192,
+				"h": 224
+			},
+			"sourceSize": {
+				"w": 192,
+				"h": 224
+			}
+		},
+		"stoneFont/P": {
+			"frame": {
+				"x": 370,
+				"y": 238,
+				"w": 176,
+				"h": 228
+			},
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": {
+				"x": 0,
+				"y": 0,
+				"w": 176,
+				"h": 228
+			},
+			"sourceSize": {
+				"w": 176,
+				"h": 228
+			}
+		},
+		"stoneFont/Q": {
+			"frame": {
+				"x": 1813,
+				"y": 0,
+				"w": 202,
+				"h": 232
+			},
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": {
+				"x": 0,
+				"y": 0,
+				"w": 202,
+				"h": 232
+			},
+			"sourceSize": {
+				"w": 202,
+				"h": 232
+			}
+		},
+		"stoneFont/R": {
+			"frame": {
+				"x": 546,
+				"y": 238,
+				"w": 177,
+				"h": 228
+			},
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": {
+				"x": 0,
+				"y": 0,
+				"w": 177,
+				"h": 228
+			},
+			"sourceSize": {
+				"w": 177,
+				"h": 228
+			}
+		},
+		"stoneFont/S": {
+			"frame": {
+				"x": 1225,
+				"y": 238,
+				"w": 170,
+				"h": 225
+			},
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": {
+				"x": 0,
+				"y": 0,
+				"w": 170,
+				"h": 225
+			},
+			"sourceSize": {
+				"w": 170,
+				"h": 225
+			}
+		},
+		"stoneFont/T": {
+			"frame": {
+				"x": 723,
+				"y": 238,
+				"w": 172,
+				"h": 226
+			},
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": {
+				"x": 0,
+				"y": 0,
+				"w": 172,
+				"h": 226
+			},
+			"sourceSize": {
+				"w": 172,
+				"h": 226
+			}
+		},
+		"stoneFont/U": {
+			"frame": {
+				"x": 116,
+				"y": 468,
+				"w": 178,
+				"h": 222
+			},
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": {
+				"x": 0,
+				"y": 0,
+				"w": 178,
+				"h": 222
+			},
+			"sourceSize": {
+				"w": 178,
+				"h": 222
+			}
+		},
+		"stoneFont/V": {
+			"frame": {
+				"x": 1395,
+				"y": 238,
+				"w": 177,
+				"h": 225
+			},
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": {
+				"x": 0,
+				"y": 0,
+				"w": 177,
+				"h": 225
+			},
+			"sourceSize": {
+				"w": 177,
+				"h": 225
+			}
+		},
+		"stoneFont/W": {
+			"frame": {
+				"x": 294,
+				"y": 468,
+				"w": 209,
+				"h": 222
+			},
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": {
+				"x": 0,
+				"y": 0,
+				"w": 209,
+				"h": 222
+			},
+			"sourceSize": {
+				"w": 209,
+				"h": 222
+			}
+		},
+		"stoneFont/X": {
+			"frame": {
+				"x": 254,
+				"y": 692,
+				"w": 195,
+				"h": 218
+			},
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": {
+				"x": 0,
+				"y": 0,
+				"w": 195,
+				"h": 218
+			},
+			"sourceSize": {
+				"w": 195,
+				"h": 218
+			}
+		},
+		"stoneFont/Y": {
+			"frame": {
+				"x": 503,
+				"y": 468,
+				"w": 163,
+				"h": 222
+			},
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": {
+				"x": 0,
+				"y": 0,
+				"w": 163,
+				"h": 222
+			},
+			"sourceSize": {
+				"w": 163,
+				"h": 222
+			}
+		},
+		"stoneFont/Z": {
+			"frame": {
+				"x": 1542,
+				"y": 468,
+				"w": 170,
+				"h": 220
+			},
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": {
+				"x": 0,
+				"y": 0,
+				"w": 170,
+				"h": 220
+			},
+			"sourceSize": {
+				"w": 170,
+				"h": 220
+			}
+		},
+		"stoneFont/\u00d7": {
+			"frame": {
+				"x": 768,
+				"y": 692,
+				"w": 153,
+				"h": 155
+			},
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": {
+				"x": 0,
+				"y": 0,
+				"w": 153,
+				"h": 155
+			},
+			"sourceSize": {
+				"w": 153,
+				"h": 155
+			}
+		}
+	},
+	"meta": {
+		"image": "stone-font.webp",
+		"format": "RGBA8888",
+		"size": {
+			"w": 2048,
+			"h": 912
+		},
+		"scale": "1"
+	}
+}

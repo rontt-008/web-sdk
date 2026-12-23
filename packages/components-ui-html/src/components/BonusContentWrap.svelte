@@ -3,6 +3,11 @@
 
 	type Props = {
 		cardCount: number;
+		// the cards in one row that slides sideways (arrows, the wheel, dragging, swiping) instead of
+		// rows scaled to fit; as tall as fits
+		slider?: boolean;
+		// always this many cards a row (e.g. 3 for 3 over 3), instead of the count that fits them biggest
+		columns?: number;
 		heading: Snippet;
 		dock: Snippet;
 		bonusCardsActivate: Snippet;
@@ -25,6 +30,8 @@
 	};
 
 	let sizes = $state({ card: { width: 0, height: 0 }, gap: 0, padding: 0 });
+	// how much bigger than their own size a slider's cards may grow on a big screen
+	const SLIDER_GROW = 1.5;
 
 	const measure = () => {
 		if (!cards) return;
@@ -49,18 +56,30 @@
 	});
 
 	// The number of columns that lets the cards be biggest in the space, preferring more columns
-	// (fewer rows) when it makes no difference, and the scale that fits them.
+	// (fewer rows) when it makes no difference (or the columns asked for), and the scale that fits
+	// them. A slider: one row, as tall as fits (its width slides).
 	const layout = $derived.by(() => {
 		const count = Math.max(1, props.cardCount);
 		const { card, gap, padding } = sizes;
 
-		let best = { columns: count, scale: 0, width: 0 };
-		for (let columns = count; columns >= 1; columns--) {
+		if (props.slider) {
+			const width = count * card.width + (count - 1) * gap + 2 * padding;
+			const height = card.height + 2 * padding;
+			// no taller than fits; bigger than its own size only while the whole row still fits its
+			// window (then nothing slides), and at most SLIDER_GROW times
+			const grow = Math.min(SLIDER_GROW, Math.max(1, windowWidth / width || 1));
+			return { columns: count, scale: Math.min(grow, areaHeight / height || 1), width, height };
+		}
+
+		let best = { columns: count, scale: 0, width: 0, height: 0 };
+		const most = props.columns ? Math.min(count, Math.max(1, props.columns)) : count;
+		const fewest = props.columns ? most : 1;
+		for (let columns = most; columns >= fewest; columns--) {
 			const rows = Math.ceil(count / columns);
 			const width = columns * card.width + (columns - 1) * gap + 2 * padding;
 			const height = rows * card.height + (rows - 1) * gap + 2 * padding;
 			const scale = Math.min(1, areaWidth / width, areaHeight / height);
-			if (scale > best.scale + 0.001) best = { columns, scale, width };
+			if (scale > best.scale + 0.001) best = { columns, scale, width, height };
 		}
 		return best;
 	});
@@ -97,7 +116,93 @@
 		void [layout.columns, layout.width, sizes.gap, sizes.card.width];
 		tick().then(markRows);
 	});
+
+	// The slider: the window the row slides in, whether there is more of it to either side (its arrow
+	// shows and that edge fades), and a step of one card (as scaled).
+	let slideWindow = $state<HTMLDivElement>();
+	let windowWidth = $state(0);
+	let more = $state({ left: false, right: false });
+	const step = $derived((sizes.card.width + sizes.gap) * layout.scale);
+	const updateMore = () => {
+		if (!slideWindow) return;
+		const { scrollLeft, scrollWidth, clientWidth } = slideWindow;
+		more = { left: scrollLeft > 1, right: scrollLeft + clientWidth < scrollWidth - 1 };
+	};
+	$effect(() => {
+		void [layout.width, layout.scale, windowWidth];
+		tick().then(updateMore);
+	});
+	// an arrow moves it as many cards as show, less one (at least one)
+	const slide = (direction: number) => {
+		if (!slideWindow || !step) return;
+		const cards = Math.max(1, Math.floor(slideWindow.clientWidth / step) - 1);
+		slideWindow.scrollBy({ left: direction * cards * step, behavior: 'smooth' });
+	};
+	// the wheel slides it, and a mouse drags it (a press that moved is not a click on a card); fingers
+	// swipe it as any scrolling box
+	$effect(() => {
+		const element = slideWindow;
+		if (!element) return;
+		let drag: { x: number; left: number; moved: boolean } | null = null;
+		let dragged = false;
+		const wheel = (event: WheelEvent) => {
+			if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+			if (element.scrollWidth <= element.clientWidth) return;
+			event.preventDefault();
+			element.scrollLeft += event.deltaY;
+		};
+		const down = (event: PointerEvent) => {
+			if (event.pointerType !== 'mouse' || event.button !== 0) return;
+			drag = { x: event.clientX, left: element.scrollLeft, moved: false };
+			dragged = false;
+		};
+		const move = (event: PointerEvent) => {
+			if (!drag) return;
+			const dx = event.clientX - drag.x;
+			if (!drag.moved && Math.abs(dx) < 6) return;
+			if (!drag.moved) element.setPointerCapture(event.pointerId);
+			drag.moved = true;
+			element.scrollLeft = drag.left - dx;
+		};
+		const up = () => {
+			dragged = !!drag?.moved;
+			drag = null;
+		};
+		const click = (event: MouseEvent) => {
+			if (!dragged) return;
+			dragged = false;
+			event.preventDefault();
+			event.stopPropagation();
+		};
+		element.addEventListener('wheel', wheel, { passive: false });
+		element.addEventListener('pointerdown', down);
+		element.addEventListener('pointermove', move);
+		element.addEventListener('pointerup', up);
+		element.addEventListener('pointercancel', up);
+		element.addEventListener('click', click, true);
+		return () => {
+			element.removeEventListener('wheel', wheel);
+			element.removeEventListener('pointerdown', down);
+			element.removeEventListener('pointermove', move);
+			element.removeEventListener('pointerup', up);
+			element.removeEventListener('pointercancel', up);
+			element.removeEventListener('click', click, true);
+		};
+	});
 </script>
+
+{#snippet arrow(direction: number)}
+	<button
+		class="slide-arrow"
+		class:hidden={!(direction < 0 ? more.left : more.right)}
+		aria-label={direction < 0 ? 'previous' : 'next'}
+		onclick={() => slide(direction)}
+	>
+		<svg viewBox="0 0 16 16" aria-hidden="true">
+			<path d={direction < 0 ? 'M10 3 5 8l5 5' : 'M6 3l5 5-5 5'} />
+		</svg>
+	</button>
+{/snippet}
 
 <div class="bonus-layout">
 	<!-- beside the close button, which keeps the cards below clear of it -->
@@ -105,7 +210,7 @@
 		{@render props.heading()}
 	</h2>
 
-	<div class="cards-area" bind:clientWidth={areaWidth} bind:clientHeight={areaHeight}>
+	{#snippet cardsContent()}
 		<div class="bonus-content" bind:this={content} style:transform="scale({layout.scale})">
 			<!-- the width for the chosen columns, even when wider than the screen: the scale shrinks it -->
 			<div
@@ -117,6 +222,37 @@
 				{@render props.bonusCardsBuy()}
 			</div>
 		</div>
+	{/snippet}
+
+	<div
+		class="cards-area"
+		class:slider={props.slider}
+		bind:clientWidth={areaWidth}
+		bind:clientHeight={areaHeight}
+	>
+		{#if props.slider}
+			{@render arrow(-1)}
+			<!-- the row as scaled, in a window it slides in; its edges fade where there is more -->
+			<div
+				class="slide-window"
+				class:more-left={more.left}
+				class:more-right={more.right}
+				bind:this={slideWindow}
+				bind:clientWidth={windowWidth}
+				onscroll={updateMore}
+			>
+				<div
+					class="slide-track"
+					style:width="{Math.ceil(layout.width * layout.scale) + 1}px"
+					style:height="{Math.ceil(layout.height * layout.scale)}px"
+				>
+					{@render cardsContent()}
+				</div>
+			</div>
+			{@render arrow(1)}
+		{:else}
+			{@render cardsContent()}
+		{/if}
 	</div>
 
 	<div class="dock">
@@ -165,6 +301,107 @@
 
 	.bonus-content {
 		transform-origin: center center;
+	}
+
+	/* the slider: arrows either side of the window the row slides in */
+	.cards-area.slider {
+		gap: 0.5rem;
+	}
+
+	.slide-window {
+		flex: 1;
+		min-width: 0;
+		align-self: stretch;
+		display: flex;
+		align-items: center;
+		overflow-x: auto;
+		overflow-y: hidden;
+		overscroll-behavior-x: contain;
+		scrollbar-width: none;
+		pointer-events: auto;
+		/* the edges with more beyond them fade out */
+		--fade-left: 0rem;
+		--fade-right: 0rem;
+		mask-image: linear-gradient(
+			to right,
+			transparent 0,
+			black var(--fade-left),
+			black calc(100% - var(--fade-right)),
+			transparent 100%
+		);
+
+		&::-webkit-scrollbar {
+			display: none;
+		}
+
+		&.more-left {
+			--fade-left: 2.5rem;
+		}
+
+		&.more-right {
+			--fade-right: 2.5rem;
+		}
+	}
+
+	/* as wide as the row is when scaled, so the window scrolls the whole of it; in the middle when it
+	   all fits */
+	.slide-track {
+		flex: none;
+		position: relative;
+		margin: 0 auto;
+
+		.bonus-content {
+			position: absolute;
+			left: 0;
+			top: 0;
+			transform-origin: top left;
+		}
+	}
+
+	.slide-arrow {
+		flex: none;
+		cursor: pointer;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 0;
+		color: var(--ui-control-text, white);
+		background: var(--ui-control-bg, transparent);
+		border: var(--ui-control-border, none);
+		border-radius: 50%;
+		width: 2.75rem;
+		height: 2.75rem;
+		pointer-events: auto;
+		transition:
+			transform 120ms ease,
+			background 120ms ease,
+			opacity 160ms ease;
+
+		&:hover {
+			background: var(--ui-control-bg-hovered, transparent);
+			transform: scale(1.06);
+		}
+
+		&:active {
+			transform: scale(0.95);
+		}
+
+		/* keeps its room, so the row doesn't jump as it shows */
+		&.hidden {
+			opacity: 0;
+			pointer-events: none;
+		}
+
+		svg {
+			display: block;
+			width: 1.2rem;
+			height: 1.2rem;
+			fill: none;
+			stroke: currentColor;
+			stroke-width: 2.6;
+			stroke-linecap: round;
+			stroke-linejoin: round;
+		}
 	}
 
 	.bonus-cards {

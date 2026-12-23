@@ -18,8 +18,9 @@ import type { RawSymbol } from './types';
 // is flying (no dash: 2026-11-13, the user: "they fly randomly and then goes 120kmh to the spot"),
 // covering it as a ring that landed there would, and does the whole tall wild from there. When the
 // bonus ends the bats rise and fade away.
-// For now the game picks the reels and cells: the wins are the books' (sample math), which know nothing
-// of the sticky bats. With real math, the books will say where each bat lands.
+// The math says where each bat lands (its stickyBats event before each free spin: math-sdk
+// games/crystal_hollows), and its wins count the bats' reels as WILDs; for a round without one (a
+// hand-made test round) the game picks the reels and cells itself, the same way.
 
 type Point = { x: number; y: number }; // in cells: x a reel (its middle), y a row (its middle)
 
@@ -252,7 +253,12 @@ export const flyStickyBats = (board: RawSymbol[][]) => {
 		moving();
 		return;
 	}
-	const taken = new Set(_.range(board.length).filter((reel) => board[reel].some((symbol) => symbol.name === 'W')));
+	// (not to a reel a ring lands on, or that shows an FS: as the math)
+	const taken = new Set(
+		_.range(board.length).filter((reel) =>
+			board[reel].some((symbol) => symbol.name === 'W' || symbol.name === 'S'),
+		),
+	);
 	for (const bat of _.shuffle(stateStickyBats.bats)) {
 		const free = _.range(BOARD_DIMENSIONS.x).filter((reel) => !taken.has(reel));
 		const to = _.sample(free.filter((reel) => reel !== bat.reel)) ?? free.find((reel) => reel === bat.reel);

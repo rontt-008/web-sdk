@@ -69,6 +69,36 @@ export type UiTheme = {
 		// the win's amount while there is a win (otherwise `label.value`)
 		win?: number;
 	};
+	// raised keys in dark slots (the user's Bet Panel design, 2026-12-15): LayoutDesktopKeys' look, and
+	// the look of any button a layout asks for as a key (UiButtonOptions.key; see keys.ts)
+	keys?: {
+		// the dark slot round each key's face, and the hard drop straight down under it
+		slot: number;
+		drop: number;
+		// most keys' face and icon, and the icon of a muted sound
+		face: number;
+		icon: number;
+		iconOff: number;
+		// the accent keys' face and icon: spin, +, buy bonus, auto spin while it runs
+		accent: number;
+		accentIcon: number;
+		// turbo's face while it is on
+		turbo: number;
+		// the art on the buy bonus key: the key of a sprite the game loads, square, drawn as it is over the
+		// whole face (without it, the buy bonus icon in `accentIcon`)
+		buyBonusArt?: string;
+		// LayoutDesktopKeys' slab: its fill, its edge, the hard drop under it and its recessed wells
+		panel: number;
+		edge: number;
+		lip: number;
+		well: number;
+		// its text (the design's Lilita One, which has one weight), the labels' and values' colours and
+		// a win's
+		font: { family: string; weight: '400' | '500' | '600' | '700' | '800' | '900' };
+		label: number;
+		value: number;
+		win: number;
+	};
 	// replace the default layout for some screen types
 	layouts?: Partial<Record<UiLayoutType, Component<LayoutUiProps>>>;
 	// the proportions of the desktop bar (LayoutDesktopBar), for a more compact one

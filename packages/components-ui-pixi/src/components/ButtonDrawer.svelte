@@ -9,12 +9,16 @@
 	import UiIcon from './UiIcon.svelte';
 	import UiSprite from './UiSprite.svelte';
 	import UiThemeButtonFace from './UiThemeButtonFace.svelte';
+	import UiKey from './UiKey.svelte';
 	import { UI_BASE_FONT_SIZE, UI_BASE_SIZE } from '../constants';
 	import { getContext } from '../context';
 	import { getUiTheme } from '../theme';
 	import { Tween } from 'svelte/motion';
+	import { KEY_EDGES, KEY_LOOKS } from '../keys';
 
-	const props: Partial<Omit<ButtonProps, 'children'>> = $props();
+	// `key`: the theme's raised key (UiTheme.keys), shaped as the buy bonus key it stands in for
+	const { key: asKey, ...props }: Partial<Omit<ButtonProps, 'children'>> & { key?: boolean } =
+		$props();
 	const context = getContext();
 	const theme = getUiTheme();
 	// themed, it is a round button like the buy bonus button: the same size, fill and ring
@@ -64,7 +68,29 @@
 	});
 </script>
 
-{#if theme}
+{#if theme?.keys && asKey}
+	{@const keys = theme.keys}
+	<Button {...props} {sizes} {onpress} {disabled}>
+		{#snippet children({ center, hovered, pressed })}
+			<UiKey
+				{...center}
+				look={KEY_LOOKS.buyBonus}
+				size={sizes.width}
+				face={keys.face}
+				edges={KEY_EDGES.plain}
+				slotColor={keys.slot}
+				dropColor={keys.drop}
+				{hovered}
+				{pressed}
+			>
+				<!-- the arrow points down to put the buttons away, up to bring them back -->
+				<Container rotation={rotationTween.current}>
+					<UiIcon icon="arrowDownLong" size={sizes.width * 0.45} color={keys.icon} />
+				</Container>
+			</UiKey>
+		{/snippet}
+	</Button>
+{:else if theme}
 	{@const colors = theme.buyBonus ?? theme.button}
 	<Button {...props} {sizes} {onpress} {disabled}>
 		{#snippet children({ center, hovered, pressed })}

@@ -14,6 +14,15 @@
 		bonusArt?: Snippet<[BetModeData]>;
 		bonusCard?: Snippet<[{ levels: BetModeData[]; levelRow: boolean }]>;
 		hiddenBetModes?: string[];
+		// the cards in one sliding row (BonusContentWrap's slider)
+		slider?: boolean;
+		// always this many cards a row (BonusContentWrap's columns)
+		columns?: number;
+		// the default card's shape and the wide card's colours (BonusCards' layout and colors)
+		cardLayout?: 'tall' | 'wide';
+		colors?: Record<string, string>;
+		// the balance and bet dock's layout (the theme's dock.layout)
+		dockLayout?: 'stacked' | 'wells';
 	};
 
 	const props: Props = $props();
@@ -38,13 +47,15 @@
 
 {#if stateModal.modal?.name === 'buyBonus'}
 	<Popup zIndex={zIndex.modal} onclose={() => (stateModal.modal = null)}>
-		<BonusContentWrap cardCount={activateGroups.length + buyGroups.length}>
+		<BonusContentWrap cardCount={activateGroups.length + buyGroups.length} slider={props.slider}
+			columns={props.columns}
+		>
 			{#snippet heading()}
 				<HeadingText>{i18nDerived.buyBonus()}</HeadingText>
 			{/snippet}
 
 			{#snippet dock()}
-				<BuyBonusDock />
+				<BuyBonusDock wells={props.dockLayout === 'wells'} />
 			{/snippet}
 
 			{#snippet bonusCardsActivate()}
@@ -53,6 +64,8 @@
 					{levelRow}
 					bonusArt={props.bonusArt}
 					bonusCard={props.bonusCard}
+					layout={props.cardLayout}
+					colors={props.colors}
 				/>
 			{/snippet}
 
@@ -62,6 +75,8 @@
 					{levelRow}
 					bonusArt={props.bonusArt}
 					bonusCard={props.bonusCard}
+					layout={props.cardLayout}
+					colors={props.colors}
 				/>
 			{/snippet}
 		</BonusContentWrap>

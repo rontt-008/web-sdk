@@ -129,15 +129,9 @@
 		}
 	};
 
-	// a currency code Intl can format, e.g. USD, JPY or XSC
-	const isCurrency = (code: string) => {
-		try {
-			new Intl.NumberFormat('en', { style: 'currency', currency: code });
-			return true;
-		} catch {
-			return false;
-		}
-	};
+	// an Engine currency code: 3 to 5 letters, e.g. USD, XSC, USDT or TRUMP (utils-shared/amount shows
+	// it as Engine's table says, or the code itself after the amount)
+	const isCurrency = (code: string) => /^[a-z]{3,5}$/i.test(code);
 
 	const handleReplay = async () => {
 		// the replayed bet; without a valid amount in the url, 1.00, so the replay's amounts still read

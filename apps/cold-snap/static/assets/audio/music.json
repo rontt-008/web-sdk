@@ -1,0 +1,16 @@
+{
+	"sprite": {
+		"bgm_bigwin": [0, 18461.542, true],
+		"bgm_freespin": [20000, 87272.721, true],
+		"bgm_main": [109000, 144000, true]
+	},
+	"src": [
+		"./assets/audio/music.ogg",
+		"./assets/audio/music.m4a"
+	],
+	"config": {
+		"bgm_bigwin": { "volume": 1 },
+		"bgm_freespin": { "volume": 1 },
+		"bgm_main": { "volume": 1 }
+	}
+}

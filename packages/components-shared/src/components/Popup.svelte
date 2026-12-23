@@ -10,6 +10,9 @@
 		children: Snippet;
 		zIndex: number;
 		persistent?: boolean;
+		// false: no close button in the corner, for content that has its own (it still closes on a
+		// press outside it and on Escape)
+		closeButton?: boolean;
 		onclose: () => void;
 	};
 
@@ -51,7 +54,7 @@
 			style="--zIndex: {zIndexInternal.clickToCloseLayer}"
 		></div>
 
-		{#if !props.persistent}
+		{#if !props.persistent && props.closeButton !== false}
 			<div class="close-button-wrap" style="--zIndex: {zIndexInternal.closeButton}">
 				<!-- the × drawn rather than typed, so it sits in the middle of the button in any font -->
 				<button class="close-button" data-test="close-button" aria-label="close" onclick={closeModal}>
@@ -95,8 +98,9 @@
 		bottom: 0;
 		right: 0;
 		background: var(--ui-backdrop, rgba(0, 0, 0, 0.5));
-		backdrop-filter: blur(30px);
-		-webkit-backdrop-filter: blur(30px);
+		/* components-ui-html's theme can make it lighter (backdropBlur) */
+		backdrop-filter: blur(var(--ui-backdrop-blur, 30px));
+		-webkit-backdrop-filter: blur(var(--ui-backdrop-blur, 30px));
 	}
 
 	.top-layer {

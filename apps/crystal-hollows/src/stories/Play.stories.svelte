@@ -45,11 +45,22 @@ Changing the balance restarts it. -->
 	{/snippet}
 </Story>
 
-<!-- Every round is a top win, 1000x the bet and up, spin or bonus buy: spread over that range, with a
-max win (25,000x) now and then. -->
+<!-- Every round is a top win, 1000x the bet and up, spin or bonus buy: 48 of them per mode (the base
+game, the booster and each buy its own), spread over that range, played in order from the biggest (a max
+win) down, then round again. The browser console names each one ("mock rgs: top wins bonus 3/48: ..."). -->
 <Story name="top wins" args={{ balance: 1000 }}>
 	{#snippet template(args)}
 		{@render play(args.balance, 'top wins')}
+	{/snippet}
+</Story>
+
+<!-- Every round is a max win, 25,000x the bet (the user, 2026-11-23: "make a way to see the max wins and
+top wins in storybook"): 12 per mode, played in order. A spin's (and a booster spin's) take turns between
+the HIDDEN BONUS and the free spins; the mystery bonus's between the hidden bonus, free spins and super
+free spins. Its balance is big enough to buy the mystery bonus (500x) at the top bet. -->
+<Story name="max wins" args={{ balance: 100000 }}>
+	{#snippet template(args)}
+		{@render play(args.balance, 'max wins')}
 	{/snippet}
 </Story>
 

@@ -2,7 +2,8 @@
 	export type EmitterEventFreeSpinIntro =
 		| { type: 'freeSpinIntroShow' }
 		| { type: 'freeSpinIntroHide' }
-		| { type: 'freeSpinIntroUpdate'; totalFreeSpins: number };
+		// label: the sign's name for the free spins (FREE SPINS, SUPER FREE SPINS or HIDDEN BONUS)
+		| { type: 'freeSpinIntroUpdate'; totalFreeSpins: number; label?: string };
 </script>
 
 <script lang="ts">
@@ -37,6 +38,7 @@
 
 	let show = $state(false);
 	let freeSpins = $state(0);
+	let label = $state('FREE SPINS');
 	let leaving = $state(false);
 	let left = false;
 	let oncomplete = $state(() => {});
@@ -63,6 +65,7 @@
 		freeSpinIntroHide: () => (show = false),
 		freeSpinIntroUpdate: async (emitterEvent) => {
 			freeSpins = emitterEvent.totalFreeSpins;
+			label = emitterEvent.label ?? 'FREE SPINS';
 			if (left) return;
 			await waitForResolve((resolve) => (oncomplete = resolve));
 		},
@@ -102,7 +105,7 @@
 					/>
 				</Container>
 				<LogoText
-					text="FREE SPINS"
+					text={label}
 					y={height * WORDS.label.y}
 					fontSize={height * WORDS.label.size}
 					maxWidth={width * WORDS.fill}

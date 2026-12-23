@@ -22,6 +22,9 @@ export type UiHtmlTheme = {
 	};
 	// laid over the blurred game behind a menu
 	backdrop: string;
+	// how much the game behind a menu is blurred (a CSS length); 30px when left out, '0px' to see it
+	// sharp behind the menus
+	backdropBlur?: string;
 	// dialogs: bet menu, auto play, settings, confirm, ...
 	panel: {
 		background: string;
@@ -32,6 +35,10 @@ export type UiHtmlTheme = {
 		solidBorder?: string;
 		solidShadow?: string;
 		solidBorderImage?: string;
+		// the backdrop and blur behind that solid panel, if not the other menus' (e.g. rules lying
+		// straight on a blurred game while the buy menu shows it sharp)
+		solidBackdrop?: string;
+		solidBackdropBlur?: string;
 		border: string;
 		radius: string;
 		shadow: string;
@@ -71,6 +78,26 @@ export type UiHtmlTheme = {
 		radius: string;
 		shadow: string;
 		label: string;
+		// one panel round the balance and the bet together (a colour or a gradient), e.g. where the
+		// game shows sharp behind the menu; only the bet has a panel when left out
+		panel?: string;
+		// 'stacked' (the balance over the bet, the default) or 'wells': a chunky panel (panel), the
+		// balance and the bet side by side in recessed wells (background), the bet with a slider over
+		// its levels, + over − as raised keys on the right
+		layout?: 'stacked' | 'wells';
+		// the 'wells' panel's pieces (each falls back to the user's Bet Panel design): the panel's edge
+		// and the hard drop under it, the dark of the slots and the slider's groove (also the wide bonus
+		// cards' button slots), the slider's fill, and the + and − keys' faces and signs
+		wells?: {
+			edge?: string;
+			lip?: string;
+			outline?: string;
+			fill?: string;
+			up?: string;
+			upIcon?: string;
+			down?: string;
+			downIcon?: string;
+		};
 	};
 	// option buttons, round +/- buttons and the close button
 	control: {
@@ -211,6 +238,7 @@ export const uiHtmlThemeStyle = (theme: UiHtmlTheme) =>
 		'--ui-heading': theme.text.heading,
 		'--ui-outline': theme.text.outline,
 		'--ui-backdrop': theme.backdrop,
+		'--ui-backdrop-blur': theme.backdropBlur,
 		'--ui-panel-bg': theme.panel.background,
 		'--ui-panel-bg-solid': theme.panel.solidBackground,
 		'--ui-panel-border': theme.panel.border,
@@ -221,6 +249,8 @@ export const uiHtmlThemeStyle = (theme: UiHtmlTheme) =>
 		'--ui-panel-border-solid': theme.panel.solidBorder,
 		'--ui-panel-shadow-solid': theme.panel.solidShadow,
 		'--ui-panel-border-image-solid': theme.panel.solidBorderImage,
+		'--ui-backdrop-solid': theme.panel.solidBackdrop ?? theme.backdrop,
+		'--ui-backdrop-blur-solid': theme.panel.solidBackdropBlur ?? theme.backdropBlur,
 		'--ui-card-bg': theme.card.background,
 		'--ui-card-border': theme.card.border,
 		'--ui-card-radius': theme.card.radius,
@@ -239,6 +269,17 @@ export const uiHtmlThemeStyle = (theme: UiHtmlTheme) =>
 		'--ui-dock-radius': theme.dock.radius,
 		'--ui-dock-shadow': theme.dock.shadow,
 		'--ui-dock-label': theme.dock.label,
+		'--ui-dock-panel': theme.dock.panel,
+		'--ui-dock-panel-padding': theme.dock.panel ? '0.6rem 0.75rem 0.7rem' : undefined,
+		'--ui-dock-panel-border': theme.dock.panel ? theme.dock.border : undefined,
+		'--ui-dock-edge': theme.dock.wells?.edge,
+		'--ui-dock-lip': theme.dock.wells?.lip,
+		'--ui-dock-outline': theme.dock.wells?.outline,
+		'--ui-dock-fill': theme.dock.wells?.fill,
+		'--ui-dock-up': theme.dock.wells?.up,
+		'--ui-dock-up-icon': theme.dock.wells?.upIcon,
+		'--ui-dock-down': theme.dock.wells?.down,
+		'--ui-dock-down-icon': theme.dock.wells?.downIcon,
 		'--ui-control-bg': theme.control.background,
 		'--ui-control-bg-hovered': theme.control.backgroundHovered,
 		'--ui-control-border': theme.control.border,

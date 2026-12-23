@@ -6,6 +6,7 @@ import { stateBet, stateBetDerived } from 'state-shared';
 
 import { BOARD_DIMENSIONS, TALL_WILD } from './constants';
 import { eventEmitter } from './eventEmitter';
+import { SUPER_MODE } from './betModes';
 import { playAt } from './winsHurry.svelte';
 import { hoverStickyBat, landStickyBat, type StickyBat } from './stickyBats.svelte';
 import type { ReelSymbol } from './stateGame.svelte';
@@ -147,29 +148,19 @@ export const startTallWild = (
 	run(tallWild, settle);
 };
 
-// A ring's multiplier: the book's (the math rolls it: x2 to x1000 in the base game, x2 in the bonus);
-// for rounds whose rings carry none (older story books), rolled here the same way
+// A ring's multiplier: the book's, which the wins are worked out with (the math rolls it: x2 to x1000 in
+// the base game; x2 in the bonus, x4 in the super bonus). Since 2026-11-23 the math has it; a ring without
+// one would only come from a hand-made test round, shown at the start value.
 const ringMultiplier = (ring: RawSymbol, inBonus: boolean) => {
 	if (ring.multiplier && ring.multiplier > 1) return ring.multiplier;
-	return inBonus ? bonusStart() : rollBaseMultiplier();
+	return inBonus ? bonusStart() : TALL_WILD.multiplier.start;
 };
 
 // a new WILD's multiplier in the free spins: higher in the super bonus (its round is bought as SUPER)
 const bonusStart = () =>
-	stateBet.activeBetModeKey.toUpperCase() === 'SUPER'
+	stateBet.activeBetModeKey.toUpperCase() === SUPER_MODE
 		? TALL_WILD.multiplier.superStart
 		: TALL_WILD.multiplier.start;
-
-// A base game WILD's multiplier: x2 to x1000 at random (TALL_WILD.multiplier.base's weights)
-const rollBaseMultiplier = () => {
-	const entries = Object.entries(TALL_WILD.multiplier.base);
-	let roll = Math.random() * _.sumBy(entries, ([, weight]) => weight);
-	for (const [multiplier, weight] of entries) {
-		roll -= weight;
-		if (roll < 0) return Number(multiplier);
-	}
-	return Number(entries[0][0]);
-};
 
 // The WILD is in a win: its multiplier doubles (and its sticky bat's, which keeps it), popping; only
 // once in its spin (the user, 2026-11-13: "make the wild multiplier double only once per spin if it
