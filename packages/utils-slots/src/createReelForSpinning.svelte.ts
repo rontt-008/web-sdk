@@ -14,18 +14,25 @@ export type SpinningReelSymbolState = 'static' | 'land' | 'spin';
 export function createReelForSpinning<TRawSymbol extends object, TSymbolState extends string>(
 	reelOptions: SpinningReelCreateOptions<TRawSymbol, TSymbolState>,
 ) {
+	// how tall a symbol is: symbolHeight, unless the game gives each its own (getSymbolHeight)
+	const heightOf = (rawSymbol: TRawSymbol) =>
+		reelOptions.getSymbolHeight?.(rawSymbol) ?? reelOptions.symbolHeight;
+
 	// reelSymbols
 	const createReelSymbol = (reelSymbolOptions: { rawSymbol: TRawSymbol; symbolIndex: number }) => {
 		const rawSymbol = reelSymbolOptions.rawSymbol;
 		const symbolIndex = reelSymbolOptions.symbolIndex;
+		// how far down the reel it starts (stackSymbols)
+		const top = symbolIndex * reelOptions.symbolHeight;
 		const symbolState = reelOptions.initialSymbolState;
-		const symbolY = () => reelY.current + (reelSymbol.symbolIndex + 0.5) * reelOptions.symbolHeight;
+		const symbolY = () => reelY.current + reelSymbol.top + heightOf(reelSymbol.rawSymbol) / 2;
 		const oncomplete = () => {};
 
 		const reelSymbol = $state({
 			id: {},
 			rawSymbol,
 			symbolIndex,
+			top,
 			symbolState,
 			symbolY,
 			oncomplete,
@@ -36,10 +43,23 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 
 	type ReelSymbol = ReturnType<typeof createReelSymbol>;
 
+	// places symbols on the reel from its top down, each right under the one before; how tall they are
+	// together
+	const stackSymbols = (reelSymbols: ReelSymbol[]) => {
+		let height = 0;
+		reelSymbols.forEach((reelSymbol, symbolIndex) => {
+			reelSymbol.symbolIndex = symbolIndex;
+			reelSymbol.top = height;
+			height += heightOf(reelSymbol.rawSymbol);
+		});
+		return height;
+	};
+
 	const createReelSymbols: (value: TRawSymbol[]) => ReelSymbol[] = (rawSymbols) => {
 		const reelSymbols = rawSymbols.map((rawSymbol, symbolIndex) =>
 			createReelSymbol({ rawSymbol, symbolIndex }),
 		);
+		stackSymbols(reelSymbols);
 
 		return reelSymbols;
 	};
@@ -57,6 +77,9 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 	// constants
 	const defaultY = -reelOptions.symbolHeight;
 	const reelLength = reelOptions.initialSymbols.length;
+	// where the reel is with these at rest on it: the first, the padding one, just above the board
+	const restY = (reelSymbols: ReelSymbol[] = targetSymbols) =>
+		reelSymbols.length > 0 ? -heightOf(reelSymbols[0].rawSymbol) : defaultY;
 
 	// interruptible
 	const interruptible = createInterruptible();
@@ -64,7 +87,6 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 	const skipInterruptible = createInterruptible();
 
 	// reactive states
-	const reelY = new Tween(defaultY);
 	const reelState = $state({
 		symbols: createReelSymbols(reelOptions.initialSymbols),
 		motion: 'stopped' as SpinningReelMotion,
@@ -76,6 +98,7 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 		readyToSpin: () => {},
 		spinOptions: () => ({}) as SpinningReelSpinOptions,
 	});
+	const reelY = new Tween(restY(reelState.symbols));
 	const basePaddingSize = () => reelLength * reelState.spinOptions().reelPaddingMultiplierNormal;
 	const anticipatedPaddingSize = () =>
 		reelLength * reelState.spinOptions().reelPaddingMultiplierAnticipated;
@@ -83,7 +106,9 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 	// internal states
 	let isPreSpinning = false;
 	let targetPaddingPosition = reelLength - 1;
+	// what the reel goes on from as it spins, and where it is with only that on it
 	let prevSymbols: ReelSymbol[] = createReelSymbols(reelOptions.initialSymbols);
+	let prevY = restY(prevSymbols);
 	let targetSymbols: ReelSymbol[] = createReelSymbols(reelOptions.initialSymbols);
 	let paddingRawReel: TRawSymbol[] = reelOptions.initialSymbols;
 	let onSpinFinishing: () => void = () => {};
@@ -91,6 +116,8 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 	// set by skip during a spin, until the spin ends
 	let skipRequested = false;
 	let paddingSize = 0;
+	// when the slide now playing is due to end (performance.now); it does on the first frame after that
+	let slideEnd = 0;
 	// the board's symbols landing before the reel hits the bottom of its slide (landLead): where
 	// that is, and once its last stretch there starts, when they land
 	let landEarly:
@@ -142,7 +169,21 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 			return getPaddingRawSymbol({ paddingRawReel, index: targetIndex });
 		});
 
-	const addPadding = async (paddingSizeValue: number) => {
+	// What the reel goes on from as it spins: the symbols it is to stop with, or already has. With
+	// getSymbolHeight, it is those of reelSymbols (now on the reel) from the top of the board down:
+	// the one above it would make the way longer or shorter by its own height.
+	const keepPrevSymbols = (reelSymbols: ReelSymbol[]) => {
+		prevSymbols = targetSymbols;
+		prevY = restY(prevSymbols);
+		if (!reelOptions.getSymbolHeight) return;
+		prevSymbols = reelSymbols.filter(
+			({ rawSymbol, top }) => reelY.current + top + heightOf(rawSymbol) > 1,
+		);
+		prevY = reelY.current + (prevSymbols[0]?.top ?? 0);
+	};
+
+	// (all in one go, not async: nothing sees the new symbols before the reel is moved to go with them)
+	const addPadding = (paddingSizeValue: number) => {
 		const paddingRawSymbols = getPaddingRawSymbols({
 			paddingRawReel,
 			start: targetPaddingPosition,
@@ -150,13 +191,11 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 		});
 		const paddingSymbols = createReelSymbols(paddingRawSymbols);
 		const symbolsForSpin: ReelSymbol[] = [...targetSymbols, ...paddingSymbols, ...prevSymbols];
-		symbolsForSpin.forEach((symbol, newSymbolIndex) => (symbol.symbolIndex = newSymbolIndex));
+		const height = stackSymbols(symbolsForSpin);
 		reelState.symbols = [...symbolsForSpin];
 
-		const topY =
-			defaultY -
-			symbolsForSpin.length * reelOptions.symbolHeight +
-			reelLength * reelOptions.symbolHeight;
+		// where the reel starts so the previous symbols stay where they were
+		const topY = prevY - (prevSymbols[0]?.top ?? height);
 		return topY;
 	};
 
@@ -173,6 +212,7 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 		const distance = Math.abs(targetY - currentY);
 		const duration = distance / speed; // (speed unit: pixel / ms)
 
+		slideEnd = performance.now() + duration;
 		scheduleLand(targetY, duration);
 		await reelY.set(targetY, { duration, easing });
 	};
@@ -218,6 +258,7 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 			return -lift + ramped + speed * Math.max(0, time - liftDuration - accelerate);
 		};
 
+		slideEnd = performance.now() + duration;
 		scheduleLand(targetY, duration);
 		await reelY.set(targetY, { duration, easing: (t) => at(t * duration) / distance });
 	};
@@ -235,30 +276,34 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 
 	const removePaddingAndBounceBack = async () => {
 		reelState.symbols = [...targetSymbols];
-		placeY(defaultY + reelOptions.symbolHeight * reelState.spinOptions().reelBounceSizeMulti);
+		placeY(restY() + reelOptions.symbolHeight * reelState.spinOptions().reelBounceSizeMulti);
 		await slideY({
-			reelY: defaultY,
+			reelY: restY(),
 			speed: reelState.spinOptions().reelBounceBackSpeed,
 			easing: sineOut,
 		});
 		setSymbolsWithReelSymbols(targetSymbols);
 	};
 
+	// a lap of the pre-spin, late ms into it already
 	const preSpinPadding = async ({
 		preSpinPaddingRawReel,
+		late = 0,
 	}: {
 		preSpinPaddingRawReel: TRawSymbol[];
+		late?: number;
 	}) => {
 		const randomStart = Math.floor(Math.random() * preSpinPaddingRawReel.length);
-		prevSymbols = targetSymbols;
+		keepPrevSymbols(targetSymbols);
 		const targetRawSymbols = getPaddingRawSymbols({
 			paddingRawReel: preSpinPaddingRawReel,
 			start: randomStart,
 			length: reelLength,
 		});
 		targetSymbols = createReelSymbols(targetRawSymbols);
-		const topY = await addPadding(0);
-		await placeY(topY);
+		const topY = addPadding(0);
+		const ahead = Math.min(late * reelState.spinOptions().reelSpinSpeed, (restY() - topY) / 2);
+		await placeY(topY + ahead);
 	};
 
 	const preSpinSlideDownLoop = async ({
@@ -272,15 +317,18 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 		while (isPreSpinning) {
 			if (!started && reelState.spinOptions().reelStart) {
 				// winds up to the speed of the laps after it, so it goes on into them smoothly
-				await slideYFromRest({ reelY: defaultY, speed: reelState.spinOptions().reelSpinSpeed });
+				await slideYFromRest({ reelY: restY(), speed: reelState.spinOptions().reelSpinSpeed });
 			} else {
 				const speed = started
 					? reelState.spinOptions().reelSpinSpeed
 					: reelState.spinOptions().reelPreSpinSpeed;
 				const easing = started || isTurboBeforeAll ? linear : backIn;
-				await slideY({ reelY: defaultY, speed, easing });
+				await slideY({ reelY: restY(), speed, easing });
 			}
-			await preSpinPadding({ preSpinPaddingRawReel });
+			// (getSymbolHeight) by the frame it ends on, a lap is over by part of a frame: the next goes on
+			// from there, or the reel would hang for a moment every lap
+			const late = reelOptions.getSymbolHeight ? performance.now() - slideEnd : 0;
+			await preSpinPadding({ preSpinPaddingRawReel, late });
 			if (!started) {
 				reelState.motion = 'spinning';
 				updateAllReelSymbolState('spin');
@@ -349,7 +397,7 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 	const generalSpinWith = async ({ slideDown }: { slideDown: () => Promise<void> }) => {
 		const isSpinning = reelState.motion === 'spinning';
 
-		const topY = await addPadding(paddingSize);
+		const topY = addPadding(paddingSize);
 		await placeY(topY);
 		const stopWatching = watchSymbolsComingIntoView();
 
@@ -359,7 +407,7 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 		}
 
 		const bounceSize = reelOptions.symbolHeight * reelState.spinOptions().reelBounceSizeMulti;
-		landEarly = reelOptions.landLead ? { stopY: defaultY + bounceSize, done: false } : undefined;
+		landEarly = reelOptions.landLead ? { stopY: restY() + bounceSize, done: false } : undefined;
 
 		// Q: When to skip the slideDown?
 		// A: When skip was called, or when it's preSpinning(isSpinning) and stop button is clicked(isTurbo)
@@ -399,33 +447,37 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 		}
 	};
 
+	// down to the stop, the last stretch (basePaddingSize symbols) at its own speed; if that is the
+	// same, in one go
+	const slideToStop = async () => {
+		const spinOptions = reelState.spinOptions();
+		const bounceSize = reelOptions.symbolHeight * spinOptions.reelBounceSizeMulti;
+
+		if (spinOptions.reelSpinSpeedBeforeBounce !== spinOptions.reelSpinSpeed) {
+			await slideYAtSpeed({
+				reelY: defaultY * basePaddingSize(),
+				speed: spinOptions.reelSpinSpeed,
+			});
+		}
+		await slideYAtSpeed({
+			reelY: restY() + bounceSize,
+			speed: spinOptions.reelSpinSpeedBeforeBounce,
+		});
+	};
+
 	const fastSpin = () =>
 		generalSpinWith({
 			slideDown: async () => {
 				const bounceSize = reelOptions.symbolHeight * reelState.spinOptions().reelBounceSizeMulti;
 
 				await slideYAtSpeed({
-					reelY: defaultY + bounceSize,
+					reelY: restY() + bounceSize,
 					speed: reelState.spinOptions().reelSpinSpeed,
 				});
 			},
 		});
 
-	const normalSpin = () =>
-		generalSpinWith({
-			slideDown: async () => {
-				const bounceSize = reelOptions.symbolHeight * reelState.spinOptions().reelBounceSizeMulti;
-
-				await slideYAtSpeed({
-					reelY: defaultY * basePaddingSize(),
-					speed: reelState.spinOptions().reelSpinSpeed,
-				});
-				await slideY({
-					reelY: defaultY + bounceSize,
-					speed: reelState.spinOptions().reelSpinSpeedBeforeBounce,
-				});
-			},
-		});
+	const normalSpin = () => generalSpinWith({ slideDown: slideToStop });
 
 	const anticipatedSpin = () =>
 		generalSpinWith({
@@ -437,7 +489,7 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 				if (slowdown) {
 					// full speed until a few symbols before the stop, then it brakes to a crawl and creeps
 					// the last symbols in
-					const stopY = defaultY + bounceSize;
+					const stopY = restY() + bounceSize;
 					const crawlY = stopY - slowdown.crawlSymbols * reelOptions.symbolHeight;
 					const brakeY = crawlY - slowdown.brakeSymbols * reelOptions.symbolHeight;
 					if (reelY.current < brakeY) {
@@ -456,14 +508,7 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 					return;
 				}
 
-				await slideYAtSpeed({
-					reelY: defaultY * basePaddingSize(),
-					speed: reelState.spinOptions().reelSpinSpeed,
-				});
-				await slideY({
-					reelY: defaultY + bounceSize,
-					speed: reelState.spinOptions().reelSpinSpeedBeforeBounce,
-				});
+				await slideToStop();
 			},
 		});
 
@@ -485,7 +530,7 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 		reelState.spinType = prepareToSpinOptions.spinType;
 
 		noStop = prepareToSpinOptions.noStop;
-		prevSymbols = targetSymbols;
+		keepPrevSymbols(reelState.symbols);
 		targetPaddingPosition = prepareToSpinOptions.paddingPosition;
 		targetSymbols = createReelSymbols(prepareToSpinOptions.symbols);
 		paddingRawReel = prepareToSpinOptions.paddingReel;
@@ -519,13 +564,13 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 	const setSymbolsWithReelSymbols = (reelSymbols?: ReelSymbol[]) => {
 		reelState.motion = 'stopped';
 		reelState.scrolling = false;
-		placeY(defaultY);
 		if (reelSymbols) {
 			prevSymbols = [...reelSymbols];
 			targetSymbols = [...reelSymbols];
 			paddingRawReel = reelOptions.initialSymbols;
 			reelState.symbols = [...reelSymbols];
 		}
+		placeY(restY());
 	};
 
 	const setSymbolsWithRawSymbols = (rawSymbols?: TRawSymbol[]) => {
@@ -547,7 +592,7 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 
 	const readyToSpinEffect = () => {
 		$effect(() => {
-			if (reelY.current === defaultY) {
+			if (reelY.current === restY()) {
 				reelState.readyToSpin();
 			}
 		});

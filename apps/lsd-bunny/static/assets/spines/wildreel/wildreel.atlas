@@ -1,0 +1,15 @@
+wildreel.webp
+	size: 676, 1444
+	filter: MipMapLinearLinear, Linear
+card
+	bounds: 4, 4, 345, 1434
+bunny
+	bounds: 353, 4, 319, 469
+flap_L
+	bounds: 353, 477, 98, 113
+flap_R
+	bounds: 353, 594, 93, 108
+eye_L
+	bounds: 353, 706, 89, 89
+eye_R
+	bounds: 353, 799, 79, 79

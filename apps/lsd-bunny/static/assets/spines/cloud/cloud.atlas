@@ -1,0 +1,13 @@
+cloud.webp
+	size: 2048, 1024
+	filter: MipMapLinearLinear, Linear
+cloud
+	bounds: 4, 4, 972, 501
+plain
+	bounds: 980, 4, 972, 501
+puff_1
+	bounds: 4, 509, 169, 147
+puff_2
+	bounds: 177, 509, 197, 143
+puff_3
+	bounds: 378, 509, 132, 105
