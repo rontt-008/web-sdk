@@ -1,0 +1,419 @@
+premiums.webp
+	size: 2048, 1340
+	filter: Linear, Linear
+anglerfish/aura
+	bounds: 1894, 663, 140, 130
+anglerfish/body
+	bounds: 1271, 4, 367, 369
+anglerfish/dorsal
+	bounds: 993, 553, 213, 191
+anglerfish/eye_far_01
+	bounds: 100, 1298, 22, 24
+anglerfish/eye_far_02
+	bounds: 1496, 1304, 22, 24
+anglerfish/eye_far_03
+	bounds: 1522, 1304, 22, 24
+anglerfish/eye_far_04
+	bounds: 1548, 1304, 22, 24
+anglerfish/eye_far_05
+	bounds: 1574, 1304, 22, 24
+anglerfish/eye_far_06
+	bounds: 1600, 1304, 22, 24
+anglerfish/eye_far_07
+	bounds: 1626, 1304, 22, 24
+anglerfish/eye_far_08
+	bounds: 1652, 1304, 22, 24
+anglerfish/eye_far_09
+	bounds: 1132, 1307, 22, 24
+anglerfish/eye_far_10
+	bounds: 2000, 1308, 22, 24
+anglerfish/eye_far_11
+	bounds: 2026, 1308, 22, 24
+anglerfish/eye_far_12
+	bounds: 1158, 1309, 22, 24
+anglerfish/eye_far_13
+	bounds: 1184, 1309, 22, 24
+anglerfish/eye_near_01
+	bounds: 824, 1126, 64, 61
+anglerfish/eye_near_02
+	bounds: 892, 1126, 64, 61
+anglerfish/eye_near_03
+	bounds: 960, 1126, 64, 61
+anglerfish/eye_near_04
+	bounds: 328, 1133, 64, 61
+anglerfish/eye_near_05
+	bounds: 1392, 1136, 64, 61
+anglerfish/eye_near_06
+	bounds: 1460, 1136, 64, 61
+anglerfish/eye_near_07
+	bounds: 1028, 1137, 64, 61
+anglerfish/eye_near_08
+	bounds: 1096, 1137, 64, 61
+anglerfish/eye_near_09
+	bounds: 498, 1139, 64, 61
+anglerfish/eye_near_10
+	bounds: 566, 1139, 64, 61
+anglerfish/eye_near_11
+	bounds: 634, 1141, 64, 61
+anglerfish/eye_near_12
+	bounds: 1797, 1148, 64, 61
+anglerfish/eye_near_13
+	bounds: 1865, 1148, 64, 61
+anglerfish/eye_near_14
+	bounds: 1933, 1148, 64, 61
+anglerfish/eye_near_15
+	bounds: 396, 1149, 64, 61
+anglerfish/eye_near_16
+	bounds: 166, 1151, 64, 61
+anglerfish/eye_near_17
+	bounds: 234, 1151, 64, 61
+anglerfish/eye_near_18
+	bounds: 1295, 1173, 64, 61
+anglerfish/eye_near_19
+	bounds: 4, 1179, 64, 61
+anglerfish/eye_near_20
+	bounds: 72, 1179, 64, 61
+anglerfish/eye_near_21
+	bounds: 1528, 1185, 64, 61
+anglerfish/eye_near_22
+	bounds: 1596, 1185, 64, 61
+anglerfish/eye_near_23
+	bounds: 1664, 1185, 64, 61
+anglerfish/eye_near_24
+	bounds: 1164, 1190, 64, 61
+anglerfish/eye_near_25
+	bounds: 824, 1191, 64, 61
+anglerfish/eye_near_26
+	bounds: 892, 1191, 64, 61
+anglerfish/eye_near_27
+	bounds: 960, 1191, 64, 61
+anglerfish/eye_near_28
+	bounds: 302, 1198, 64, 61
+anglerfish/eye_near_29
+	bounds: 1363, 1201, 64, 61
+anglerfish/eye_near_30
+	bounds: 1431, 1201, 64, 61
+anglerfish/eye_near_31
+	bounds: 1028, 1202, 64, 61
+anglerfish/eye_near_32
+	bounds: 1096, 1202, 64, 61
+anglerfish/eye_near_33
+	bounds: 464, 1204, 64, 61
+anglerfish/fin_far
+	bounds: 1630, 886, 88, 88
+anglerfish/fin_near
+	bounds: 477, 798, 124, 128
+anglerfish/jaw
+	bounds: 1482, 450, 256, 144
+anglerfish/lure
+	bounds: 1449, 598, 222, 170
+anglerfish/mouth
+	bounds: 765, 553, 224, 227
+anglerfish/tail
+	bounds: 1324, 774, 121, 188
+eel/aura
+	bounds: 1180, 774, 140, 140
+eel/body
+	bounds: 269, 490, 246, 303
+eel/coil
+	bounds: 886, 4, 381, 221
+eel/coil_back
+	bounds: 519, 640, 219, 154
+eel/coil_low
+	bounds: 4, 378, 261, 115
+eel/dorsal
+	bounds: 1642, 235, 307, 211
+eel/eye_near_01
+	bounds: 1230, 995, 77, 61
+eel/eye_near_02
+	bounds: 502, 1009, 77, 61
+eel/eye_near_03
+	bounds: 583, 1009, 77, 61
+eel/eye_near_04
+	bounds: 1311, 1043, 77, 61
+eel/eye_near_05
+	bounds: 4, 1049, 77, 61
+eel/eye_near_06
+	bounds: 85, 1049, 77, 61
+eel/eye_near_07
+	bounds: 1560, 1055, 77, 61
+eel/eye_near_08
+	bounds: 1641, 1055, 77, 61
+eel/eye_near_09
+	bounds: 1722, 1055, 77, 61
+eel/eye_near_10
+	bounds: 1230, 1060, 77, 61
+eel/eye_near_11
+	bounds: 809, 1061, 77, 61
+eel/eye_near_12
+	bounds: 890, 1061, 77, 61
+eel/eye_near_13
+	bounds: 971, 1061, 77, 61
+eel/eye_near_14
+	bounds: 336, 1068, 77, 61
+eel/eye_near_15
+	bounds: 1392, 1071, 77, 61
+eel/eye_near_16
+	bounds: 1473, 1071, 77, 61
+eel/eye_near_17
+	bounds: 1052, 1072, 77, 61
+eel/eye_near_18
+	bounds: 1133, 1072, 77, 61
+eel/eye_near_19
+	bounds: 502, 1074, 77, 61
+eel/eye_near_20
+	bounds: 583, 1074, 77, 61
+eel/eye_near_21
+	bounds: 664, 1076, 77, 61
+eel/eye_near_22
+	bounds: 1803, 1083, 77, 61
+eel/eye_near_23
+	bounds: 1884, 1083, 77, 61
+eel/eye_near_24
+	bounds: 1965, 1083, 77, 61
+eel/eye_near_25
+	bounds: 417, 1084, 77, 61
+eel/eye_near_26
+	bounds: 166, 1086, 77, 61
+eel/eye_near_27
+	bounds: 247, 1086, 77, 61
+eel/eye_near_28
+	bounds: 1311, 1108, 77, 61
+eel/eye_near_29
+	bounds: 4, 1114, 77, 61
+eel/eye_near_30
+	bounds: 85, 1114, 77, 61
+eel/eye_near_31
+	bounds: 1554, 1120, 77, 61
+eel/eye_near_32
+	bounds: 1635, 1120, 77, 61
+eel/eye_near_33
+	bounds: 1716, 1120, 77, 61
+eel/eye_near_34
+	bounds: 1214, 1125, 77, 61
+eel/head
+	bounds: 1642, 4, 345, 227
+eel/jaw
+	bounds: 486, 333, 294, 153
+eel/mouth
+	bounds: 519, 490, 242, 146
+fx/bubble_0
+	bounds: 532, 1204, 64, 64
+fx/bubble_1
+	bounds: 600, 1206, 64, 64
+fx/bubble_2
+	bounds: 668, 1206, 64, 64
+fx/bubble_3
+	bounds: 1732, 1213, 64, 64
+fx/bubble_4
+	bounds: 1800, 1213, 64, 64
+fx/glint
+	bounds: 1894, 797, 128, 128
+fx/halo
+	bounds: 1732, 801, 96, 96
+fx/rays
+	bounds: 886, 229, 320, 320
+fx/ring
+	bounds: 4, 699, 192, 192
+piranha/aura
+	bounds: 742, 784, 140, 134
+piranha/body
+	bounds: 486, 4, 396, 325
+piranha/bump
+	bounds: 886, 784, 101, 92
+piranha/dorsal
+	bounds: 1742, 450, 254, 209
+piranha/eye_far_01
+	bounds: 2001, 1148, 28, 36
+piranha/eye_far_02
+	bounds: 2001, 1188, 28, 36
+piranha/eye_far_03
+	bounds: 2000, 1228, 28, 36
+piranha/eye_far_04
+	bounds: 1132, 1267, 28, 36
+piranha/eye_far_05
+	bounds: 2000, 1268, 28, 36
+piranha/eye_far_06
+	bounds: 1829, 1281, 28, 36
+piranha/eye_far_07
+	bounds: 734, 1284, 28, 36
+piranha/eye_far_08
+	bounds: 766, 1284, 28, 36
+piranha/eye_far_09
+	bounds: 1230, 1292, 28, 36
+piranha/eye_far_10
+	bounds: 1262, 1292, 28, 36
+piranha/eye_far_11
+	bounds: 4, 1298, 28, 36
+piranha/eye_far_12
+	bounds: 36, 1298, 28, 36
+piranha/eye_far_13
+	bounds: 68, 1298, 28, 36
+piranha/eye_near_01
+	bounds: 4, 895, 79, 73
+piranha/eye_near_02
+	bounds: 87, 895, 79, 73
+piranha/eye_near_03
+	bounds: 1722, 901, 79, 73
+piranha/eye_near_04
+	bounds: 1805, 901, 79, 73
+piranha/eye_near_05
+	bounds: 979, 907, 79, 73
+piranha/eye_near_06
+	bounds: 1062, 907, 79, 73
+piranha/eye_near_07
+	bounds: 1449, 917, 79, 73
+piranha/eye_near_08
+	bounds: 1532, 917, 79, 73
+piranha/eye_near_09
+	bounds: 1145, 918, 79, 73
+piranha/eye_near_10
+	bounds: 1228, 918, 79, 73
+piranha/eye_near_11
+	bounds: 732, 922, 79, 73
+piranha/eye_near_12
+	bounds: 1888, 929, 79, 73
+piranha/eye_near_13
+	bounds: 477, 930, 79, 73
+piranha/eye_near_14
+	bounds: 170, 932, 79, 73
+piranha/eye_near_15
+	bounds: 253, 932, 79, 73
+piranha/eye_near_16
+	bounds: 560, 932, 79, 73
+piranha/eye_near_17
+	bounds: 643, 932, 79, 73
+piranha/eye_near_18
+	bounds: 1311, 966, 79, 73
+piranha/eye_near_19
+	bounds: 4, 972, 79, 73
+piranha/eye_near_20
+	bounds: 87, 972, 79, 73
+piranha/eye_near_21
+	bounds: 1615, 978, 79, 73
+piranha/eye_near_22
+	bounds: 1698, 978, 79, 73
+piranha/eye_near_23
+	bounds: 1781, 978, 79, 73
+piranha/eye_near_24
+	bounds: 815, 984, 79, 73
+piranha/eye_near_25
+	bounds: 898, 984, 79, 73
+piranha/eye_near_26
+	bounds: 981, 984, 79, 73
+piranha/eye_near_27
+	bounds: 336, 991, 79, 73
+piranha/eye_near_28
+	bounds: 1394, 994, 79, 73
+piranha/eye_near_29
+	bounds: 1477, 994, 79, 73
+piranha/eye_near_30
+	bounds: 1064, 995, 79, 73
+piranha/eye_near_31
+	bounds: 1147, 995, 79, 73
+piranha/eye_near_32
+	bounds: 726, 999, 79, 73
+piranha/eye_near_33
+	bounds: 1864, 1006, 79, 73
+piranha/eye_near_34
+	bounds: 1947, 1006, 79, 73
+piranha/eye_near_35
+	bounds: 419, 1007, 79, 73
+piranha/eye_near_36
+	bounds: 170, 1009, 79, 73
+piranha/eye_near_37
+	bounds: 253, 1009, 79, 73
+piranha/fin_belly
+	bounds: 1630, 801, 98, 81
+piranha/fin_far
+	bounds: 745, 1126, 75, 100
+piranha/fin_near
+	bounds: 605, 798, 123, 130
+piranha/jaw
+	bounds: 4, 497, 241, 198
+piranha/mouth
+	bounds: 1675, 663, 215, 134
+piranha/tail
+	bounds: 344, 797, 129, 190
+shark/aura
+	bounds: 200, 797, 140, 131
+shark/body
+	bounds: 4, 4, 478, 370
+shark/dorsal
+	bounds: 993, 748, 183, 155
+shark/eye_near_01
+	bounds: 1868, 1213, 62, 50
+shark/eye_near_02
+	bounds: 1934, 1213, 62, 50
+shark/eye_near_03
+	bounds: 370, 1214, 62, 50
+shark/eye_near_04
+	bounds: 140, 1216, 62, 50
+shark/eye_near_05
+	bounds: 206, 1216, 62, 50
+shark/eye_near_06
+	bounds: 736, 1230, 62, 50
+shark/eye_near_07
+	bounds: 1232, 1238, 62, 50
+shark/eye_near_08
+	bounds: 4, 1244, 62, 50
+shark/eye_near_09
+	bounds: 70, 1244, 62, 50
+shark/eye_near_10
+	bounds: 1499, 1250, 62, 50
+shark/eye_near_11
+	bounds: 1565, 1250, 62, 50
+shark/eye_near_12
+	bounds: 1631, 1250, 62, 50
+shark/eye_near_13
+	bounds: 1164, 1255, 62, 50
+shark/eye_near_14
+	bounds: 802, 1256, 62, 50
+shark/eye_near_15
+	bounds: 868, 1256, 62, 50
+shark/eye_near_16
+	bounds: 934, 1256, 62, 50
+shark/eye_near_17
+	bounds: 272, 1263, 62, 50
+shark/eye_near_18
+	bounds: 1298, 1266, 62, 50
+shark/eye_near_19
+	bounds: 1364, 1266, 62, 50
+shark/eye_near_20
+	bounds: 1430, 1266, 62, 50
+shark/eye_near_21
+	bounds: 1000, 1267, 62, 50
+shark/eye_near_22
+	bounds: 1066, 1267, 62, 50
+shark/eye_near_23
+	bounds: 1868, 1267, 62, 50
+shark/eye_near_24
+	bounds: 1934, 1267, 62, 50
+shark/eye_near_25
+	bounds: 338, 1268, 62, 50
+shark/eye_near_26
+	bounds: 404, 1269, 62, 50
+shark/eye_near_27
+	bounds: 136, 1270, 62, 50
+shark/eye_near_28
+	bounds: 202, 1270, 62, 50
+shark/eye_near_29
+	bounds: 470, 1272, 62, 50
+shark/eye_near_30
+	bounds: 536, 1274, 62, 50
+shark/eye_near_31
+	bounds: 602, 1274, 62, 50
+shark/eye_near_32
+	bounds: 668, 1274, 62, 50
+shark/eye_near_33
+	bounds: 1697, 1281, 62, 50
+shark/eye_near_34
+	bounds: 1763, 1281, 62, 50
+shark/fin_far
+	bounds: 886, 880, 89, 100
+shark/fin_near
+	bounds: 1449, 772, 177, 141
+shark/jaw
+	bounds: 1210, 377, 268, 155
+shark/mouth
+	bounds: 1210, 536, 235, 234

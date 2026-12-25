@@ -16,8 +16,9 @@
 		// the default card's shape: 'tall' (the picture between its name and price) or 'wide' (the
 		// picture on the left, the price and button on the right: BonusCardWide)
 		layout?: 'tall' | 'wide';
-		// each bonus's own colour on the wide card, by bet mode
+		// each bonus's own colour and cover picture (a URL) on the wide card, by bet mode
 		colors?: Record<string, string>;
+		covers?: Record<string, string>;
 	};
 
 	const props: Props = $props();
@@ -27,7 +28,12 @@
 	{#if props.bonusCard}
 		{@render props.bonusCard({ levels, levelRow: props.levelRow ?? false })}
 	{:else if props.layout === 'wide'}
-		<BonusCardWide {levels} bonusArt={props.bonusArt} color={props.colors?.[levels[0].mode]} />
+		<BonusCardWide
+			{levels}
+			bonusArt={props.bonusArt}
+			color={props.colors?.[levels[0].mode]}
+			cover={props.covers?.[levels[0].mode]}
+		/>
 	{:else}
 		<BonusCard {levels} levelRow={props.levelRow} bonusArt={props.bonusArt} />
 	{/if}

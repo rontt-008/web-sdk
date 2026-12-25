@@ -1,0 +1,29 @@
+fly.webp
+	size: 512, 356
+	filter: Linear, Linear
+fly/abdomen
+	bounds: 88, 4, 151, 152
+fly/feeler_a
+	bounds: 410, 220, 19, 47
+fly/feeler_b
+	bounds: 433, 220, 47, 20
+fly/head
+	bounds: 288, 125, 116, 112
+fly/leg_fl
+	bounds: 243, 4, 41, 129
+fly/leg_fr
+	bounds: 4, 308, 133, 41
+fly/leg_ml
+	bounds: 88, 160, 94, 84
+fly/leg_mr
+	bounds: 408, 123, 84, 93
+fly/leg_rb
+	bounds: 408, 4, 55, 115
+fly/leg_rl
+	bounds: 4, 248, 119, 56
+fly/thorax
+	bounds: 288, 4, 116, 117
+fly/wing_l
+	bounds: 186, 241, 220, 78
+fly/wing_r
+	bounds: 4, 4, 80, 220

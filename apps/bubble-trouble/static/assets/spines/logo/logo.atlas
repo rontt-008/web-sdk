@@ -1,0 +1,103 @@
+logo.webp
+	size: 2048, 2048
+	filter: MipMapLinearLinear, Linear
+backing
+	bounds: 4, 4, 1213, 499
+pop_6
+	bounds: 1221, 4, 358, 356
+pop_5
+	bounds: 1583, 4, 355, 353
+pop_4
+	bounds: 1583, 361, 345, 345
+pop_3
+	bounds: 1221, 364, 330, 330
+pop_2
+	bounds: 4, 507, 312, 311
+T_outline
+	bounds: 320, 507, 233, 297
+T
+	bounds: 557, 507, 231, 296
+T_side
+	bounds: 792, 507, 232, 296
+pop_1
+	bounds: 1028, 698, 289, 288
+B4_outline
+	bounds: 1321, 698, 207, 283
+B4_side
+	bounds: 1532, 710, 207, 283
+B4
+	bounds: 1743, 710, 199, 281
+B1
+	bounds: 557, 807, 231, 277
+B1_outline
+	bounds: 4, 822, 237, 277
+U2
+	bounds: 792, 807, 211, 276
+U2_outline
+	bounds: 320, 808, 218, 276
+O
+	bounds: 1007, 990, 247, 276
+U2_side
+	bounds: 1258, 990, 218, 276
+O_outline
+	bounds: 1743, 995, 253, 276
+O_side
+	bounds: 1480, 997, 254, 276
+E2
+	bounds: 245, 1088, 217, 275
+E2_outline
+	bounds: 466, 1088, 217, 275
+E2_side
+	bounds: 687, 1088, 212, 275
+film
+	bounds: 903, 1270, 274, 274
+bubble
+	bounds: 1181, 1270, 274, 274
+B2
+	bounds: 4, 1103, 195, 268
+B2_outline
+	bounds: 1738, 1275, 201, 268
+L2_outline
+	bounds: 1459, 1277, 182, 268
+L2_side
+	bounds: 203, 1367, 181, 268
+B3
+	bounds: 388, 1367, 196, 267
+B3_outline
+	bounds: 588, 1367, 201, 267
+R
+	bounds: 1645, 1547, 220, 267
+R_outline
+	bounds: 793, 1548, 220, 267
+R_side
+	bounds: 1017, 1548, 220, 267
+L1
+	bounds: 4, 1375, 168, 265
+L1_outline
+	bounds: 1869, 1547, 173, 265
+L2
+	bounds: 1241, 1548, 175, 265
+E1
+	bounds: 1420, 1549, 191, 262
+E1_outline
+	bounds: 388, 1638, 191, 262
+U1
+	bounds: 583, 1638, 198, 245
+U1_outline
+	bounds: 176, 1639, 204, 245
+glint
+	bounds: 4, 1644, 108, 108
+pop_small_4
+	bounds: 4, 1756, 83, 83
+pop_small_5
+	bounds: 1420, 1815, 83, 82
+pop_small_3
+	bounds: 91, 1756, 80, 80
+pop_small_2
+	bounds: 1507, 1815, 76, 76
+pop_small_1
+	bounds: 1869, 1816, 70, 72
+bubble_small
+	bounds: 1943, 1816, 60, 60
+drop
+	bounds: 1587, 1815, 28, 28

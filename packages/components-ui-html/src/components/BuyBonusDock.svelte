@@ -292,6 +292,9 @@
 	/* a dark groove, filled up to the white knob */
 	.slider {
 		--knob: 1em;
+		/* (its em, and the keys' below: the browser's own size for a control's text up to the design's size,
+		   as it has always been, growing with the dock beyond it: Modals' scaleWithScreen) */
+		font-size: max(13.3333px, 0.8333em);
 
 		-webkit-appearance: none;
 		appearance: none;
@@ -349,6 +352,7 @@
 
 	/* a raised key in a dark slot; pressed, it sinks */
 	.step {
+		font-size: max(13.3333px, 0.8333em);
 		box-sizing: border-box;
 		display: flex;
 		width: 3.5em;
@@ -404,6 +408,15 @@
 			stroke: currentColor;
 			stroke-width: 4;
 			stroke-linecap: round;
+		}
+	}
+
+	/* (Modals' scaleWithScreen) the smallest player, 400 x 225: the keys and the slider as small as the rest of
+	   the dock, and the room is the cards'; a phone, which is touched, keeps them as they are */
+	@media (max-height: 300px) {
+		:global(html.ui-menus-scale) .step,
+		:global(html.ui-menus-scale) .slider {
+			font-size: 0.8333em;
 		}
 	}
 

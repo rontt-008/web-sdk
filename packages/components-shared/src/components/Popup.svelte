@@ -86,8 +86,13 @@
 		/* content scaled down to fit still takes its full size in the layout */
 		overflow: hidden;
 
-		&.disabled {
-			pointer-events: none;
+		/* its first 300 ms: no taps, so the tap that opened it can't also press what is now under the finger
+		   (a phone sends a click after the touch ends, onto the popup; the user's bet went down a level as
+		   the bonus menu opened, its dock's - key where the buy key had been, 2026-12-21). Everything in it
+		   too: parts of it switch taps back on (pointer-events: auto), which undid this */
+		&.disabled,
+		&.disabled :global(*) {
+			pointer-events: none !important;
 		}
 	}
 

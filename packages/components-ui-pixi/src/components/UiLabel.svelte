@@ -133,18 +133,29 @@
 			: undefined,
 	);
 	const keysLabelWidth = $derived(keysLabelStyle ? textWidth(props.label, keysLabelStyle) : 0);
+	const keysValueWidth = $derived(keysValueStyle ? textWidth(props.value, keysValueStyle) : 0);
+	// in a row too tight for both, the label gives way first: down to KEYS_ROW_LABEL_MIN of its size
+	// before the value shrinks at all, then both together. A long label (a bet mode's name, SUPER BOOST,
+	// over its bet) took the whole row before and left the value tiny (the user: "fix the really tiny
+	// cost next to superboost")
+	const KEYS_ROW_LABEL_MIN = 0.7;
+	const keysRowScales = $derived.by(() => {
+		if (!props.plain?.keys?.row) return undefined;
+		const room = props.plain.width - KEYS_ROW_GAP;
+		const label = Math.max(1, keysLabelWidth);
+		const value = Math.max(1, keysValueWidth);
+		if (label + value <= room) return { label: 1, value: 1 };
+		const labelScale = Math.max(KEYS_ROW_LABEL_MIN, (room - value) / label);
+		const both = Math.min(1, room / (label * labelScale + value));
+		return { label: labelScale * both, value: both };
+	});
 	const keysLabelScale = $derived(
-		props.plain ? Math.min(1, props.plain.width / Math.max(1, keysLabelWidth)) : 1,
+		keysRowScales?.label ??
+			(props.plain ? Math.min(1, props.plain.width / Math.max(1, keysLabelWidth)) : 1),
 	);
 	const keysValueScale = $derived(
-		props.plain && keysValueStyle
-			? Math.min(
-					1,
-					(props.plain.keys?.row
-						? props.plain.width - keysLabelWidth - KEYS_ROW_GAP
-						: props.plain.width) / Math.max(1, textWidth(props.value, keysValueStyle)),
-				)
-			: 1,
+		keysRowScales?.value ??
+			(props.plain ? Math.min(1, props.plain.width / Math.max(1, keysValueWidth)) : 1),
 	);
 </script>
 
@@ -156,7 +167,8 @@
 			<Text
 				anchor={{ x: 0, y: 0.5 }}
 				x={-props.plain.width * anchorX}
-				y={(keysText.value - keysText.label) * KEYS_BASELINE}
+				y={(keysText.value * keysValueScale - keysText.label * keysLabelScale) * KEYS_BASELINE}
+				scale={keysLabelScale}
 				text={props.label}
 				style={keysLabelStyle}
 			/>

@@ -1,0 +1,93 @@
+frog-wild.webp
+	size: 2048, 2028
+	filter: Linear, Linear
+body
+	bounds: 776, 4, 688, 632
+drop
+	bounds: 1969, 1423, 48, 48
+eye_top
+	bounds: 1493, 1812, 314, 106
+frame
+	bounds: 4, 4, 768, 763
+grass
+	bounds: 1811, 1812, 154, 69
+gulp
+	bounds: 1811, 1885, 118, 46
+lid100
+	bounds: 1123, 1818, 322, 105
+lid20
+	bounds: 326, 1972, 318, 49
+lid40
+	bounds: 703, 1925, 322, 70
+lid60
+	bounds: 1449, 1922, 322, 81
+lid80
+	bounds: 377, 1876, 322, 92
+lip_02
+	bounds: 4, 1819, 369, 99
+lip_08
+	bounds: 750, 1810, 369, 111
+lip_16
+	bounds: 377, 1744, 369, 128
+lip_19
+	bounds: 4, 1681, 369, 134
+lip_29
+	bounds: 1543, 1653, 369, 155
+lip_35
+	bounds: 377, 1572, 369, 168
+lip_38
+	bounds: 4, 1503, 369, 174
+lip_41
+	bounds: 1543, 1468, 369, 181
+lip_44
+	bounds: 1170, 1468, 369, 187
+lip_46
+	bounds: 797, 1468, 369, 192
+lip_48
+	bounds: 424, 1372, 369, 196
+lip_50
+	bounds: 1684, 1178, 344, 188
+lip_53
+	bounds: 1684, 980, 344, 194
+mouth_02
+	bounds: 1468, 4, 416, 240
+mouth_05
+	bounds: 1468, 248, 416, 240
+mouth_08
+	bounds: 1468, 492, 416, 240
+mouth_16
+	bounds: 776, 640, 416, 240
+mouth_19
+	bounds: 1196, 736, 416, 240
+mouth_26
+	bounds: 1616, 736, 416, 240
+mouth_29
+	bounds: 4, 771, 416, 240
+mouth_35
+	bounds: 424, 884, 416, 240
+mouth_38
+	bounds: 844, 980, 416, 240
+mouth_41
+	bounds: 1264, 980, 416, 240
+mouth_44
+	bounds: 4, 1015, 416, 240
+mouth_46
+	bounds: 424, 1128, 416, 240
+mouth_48
+	bounds: 844, 1224, 416, 240
+mouth_50
+	bounds: 1264, 1224, 416, 240
+mouth_53
+	bounds: 4, 1259, 416, 240
+pupil_L
+	bounds: 1969, 1475, 41, 47
+pupil_R
+	bounds: 1969, 1370, 44, 49
+wide1_top
+	bounds: 750, 1664, 321, 142
+wide1_white
+	bounds: 1029, 1927, 318, 66
+wide2_top
+	bounds: 1170, 1659, 319, 155
+wide2_white
+	bounds: 4, 1922, 318, 92

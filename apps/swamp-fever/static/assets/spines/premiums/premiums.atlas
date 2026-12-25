@@ -1,0 +1,185 @@
+premiums.webp
+	size: 2048, 860
+	filter: Linear, Linear
+bird/aura_head
+	bounds: 622, 767, 109, 59
+bird/aura_pad_l
+	bounds: 368, 821, 60, 34
+bird/aura_pad_r
+	bounds: 300, 822, 60, 34
+bird/aura_trunk
+	bounds: 1765, 555, 74, 106
+bird/aura_water
+	bounds: 462, 770, 129, 44
+bird/aura_wing
+	bounds: 78, 681, 82, 81
+bird/eye_white
+	bounds: 1524, 693, 81, 71
+bird/head
+	bounds: 688, 272, 384, 175
+bird/lid
+	bounds: 164, 681, 83, 81
+bird/lid_shade
+	bounds: 1337, 825, 79, 29
+bird/pad_l
+	bounds: 622, 688, 181, 75
+bird/pad_r
+	bounds: 1189, 693, 181, 73
+bird/pupil
+	bounds: 1481, 769, 27, 27
+bird/trunk
+	bounds: 338, 4, 238, 357
+bird/water
+	bounds: 1251, 565, 452, 124
+bird/wing
+	bounds: 688, 4, 263, 264
+cattails/aura_cat_l
+	bounds: 1707, 555, 54, 107
+cattails/aura_cat_r
+	bounds: 1053, 573, 57, 105
+cattails/aura_leaf_c
+	bounds: 1189, 573, 41, 83
+cattails/aura_leaf_fr
+	bounds: 1524, 768, 90, 58
+cattails/aura_leaf_sl
+	bounds: 300, 770, 64, 48
+cattails/aura_leaf_sr
+	bounds: 1279, 813, 54, 38
+cattails/aura_leaf_ul
+	bounds: 807, 689, 76, 73
+cattails/aura_leaf_ur
+	bounds: 887, 689, 71, 73
+cattails/aura_water
+	bounds: 1155, 770, 101, 39
+cattails/cat_l
+	bounds: 4, 4, 157, 367
+cattails/cat_r
+	bounds: 165, 4, 169, 363
+cattails/leaf_c
+	bounds: 580, 4, 104, 274
+cattails/leaf_fr
+	bounds: 4, 375, 304, 170
+cattails/leaf_sl
+	bounds: 627, 451, 194, 135
+cattails/leaf_sr
+	bounds: 825, 589, 161, 96
+cattails/leaf_ul
+	bounds: 955, 4, 250, 233
+cattails/leaf_ur
+	bounds: 1209, 4, 226, 228
+cattails/water
+	bounds: 268, 675, 350, 91
+fireflies/aura_bug1
+	bounds: 4, 769, 51, 52
+fireflies/aura_bug1_wing_low
+	bounds: 1260, 770, 54, 39
+fireflies/aura_bug1_wing_up
+	bounds: 250, 770, 46, 50
+fireflies/aura_bug2
+	bounds: 1374, 769, 50, 52
+fireflies/aura_bug2_wing_low
+	bounds: 462, 818, 50, 38
+fireflies/aura_bug2_wing_up
+	bounds: 368, 770, 43, 47
+fireflies/aura_bug3
+	bounds: 1428, 769, 49, 52
+fireflies/aura_bug3_wing_low
+	bounds: 516, 818, 50, 38
+fireflies/aura_bug3_wing_up
+	bounds: 415, 770, 43, 47
+fireflies/bug1
+	bounds: 1707, 383, 167, 168
+fireflies/bug1_dim
+	bounds: 1374, 693, 71, 72
+fireflies/bug1_feeler_a
+	bounds: 990, 682, 68, 75
+fireflies/bug1_feeler_b
+	bounds: 4, 681, 70, 84
+fireflies/bug1_halo
+	bounds: 1251, 416, 155, 145
+fireflies/bug1_wing_low
+	bounds: 1707, 666, 156, 93
+fireflies/bug1_wing_up
+	bounds: 1530, 416, 119, 136
+fireflies/bug2
+	bounds: 1439, 4, 217, 192
+fireflies/bug2_dim
+	bounds: 1449, 693, 71, 72
+fireflies/bug2_feeler_a
+	bounds: 1114, 670, 71, 92
+fireflies/bug2_feeler_b
+	bounds: 1609, 693, 80, 71
+fireflies/bug2_halo
+	bounds: 1410, 416, 116, 145
+fireflies/bug2_wing_low
+	bounds: 1878, 536, 138, 132
+fireflies/bug2_wing_up
+	bounds: 944, 451, 105, 128
+fireflies/bug3
+	bounds: 1787, 4, 220, 191
+fireflies/bug3_dim
+	bounds: 962, 761, 68, 64
+fireflies/bug3_feeler_a
+	bounds: 1114, 573, 65, 93
+fireflies/bug3_feeler_b
+	bounds: 1829, 768, 77, 54
+fireflies/bug3_halo
+	bounds: 825, 451, 115, 134
+fireflies/bug3_wing_low
+	bounds: 481, 541, 138, 129
+fireflies/bug3_wing_up
+	bounds: 1932, 199, 106, 164
+fx/drop
+	bounds: 1034, 761, 64, 64
+fx/fluff
+	bounds: 1693, 763, 64, 64
+fx/glint
+	bounds: 312, 543, 128, 128
+fx/light
+	bounds: 1761, 763, 64, 64
+fx/mote
+	bounds: 78, 766, 64, 64
+fx/ring
+	bounds: 4, 549, 128, 128
+fx/ring_cattails
+	bounds: 136, 549, 128, 128
+lotus/aura_back_l
+	bounds: 1102, 766, 49, 60
+lotus/aura_back_r
+	bounds: 196, 766, 50, 61
+lotus/aura_centre
+	bounds: 146, 766, 46, 63
+lotus/aura_front
+	bounds: 735, 767, 51, 58
+lotus/aura_front_l
+	bounds: 1618, 768, 45, 55
+lotus/aura_low_l
+	bounds: 1155, 813, 59, 39
+lotus/aura_low_r
+	bounds: 1218, 813, 57, 39
+lotus/aura_pad
+	bounds: 807, 766, 139, 61
+lotus/aura_side_l
+	bounds: 1910, 768, 56, 53
+lotus/aura_side_r
+	bounds: 1970, 768, 56, 53
+lotus/back_l
+	bounds: 338, 365, 139, 174
+lotus/back_r
+	bounds: 1787, 199, 141, 180
+lotus/centre
+	bounds: 1660, 4, 123, 192
+lotus/front
+	bounds: 481, 365, 142, 172
+lotus/front_l
+	bounds: 1076, 241, 123, 161
+lotus/low_l
+	bounds: 1867, 672, 177, 92
+lotus/low_r
+	bounds: 623, 590, 167, 94
+lotus/pad
+	bounds: 1209, 236, 494, 176
+lotus/side_l
+	bounds: 1878, 383, 168, 149
+lotus/side_r
+	bounds: 1076, 416, 171, 153

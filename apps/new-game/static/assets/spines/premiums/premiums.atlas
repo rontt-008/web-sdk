@@ -1,0 +1,79 @@
+premiums.webp
+	size: 1024, 1024
+	filter: MipMapLinearLinear, Linear
+chanterelle/body
+	bounds: 4, 4, 462, 476
+chanterelle/frame
+	bounds: 470, 407, 256, 256
+chanterelle/grass
+	bounds: 762, 879, 109, 51
+chanterelle/lid100
+	bounds: 875, 932, 98, 34
+chanterelle/lid40
+	bounds: 491, 962, 98, 21
+chanterelle/lid75
+	bounds: 710, 934, 98, 29
+chanterelle/wide100
+	bounds: 136, 744, 118, 76
+chanterelle/wide50
+	bounds: 136, 824, 118, 69
+chanterelle/wlid100
+	bounds: 811, 799, 111, 76
+chanterelle/wlid75
+	bounds: 4, 876, 111, 69
+fx/chip
+	bounds: 943, 667, 64, 64
+fx/flash
+	bounds: 811, 667, 128, 128
+fx/glint
+	bounds: 943, 735, 64, 64
+fx/puff
+	bounds: 4, 744, 128, 128
+fx/ring
+	bounds: 730, 407, 256, 256
+fx/spore
+	bounds: 926, 803, 64, 64
+mascot/body
+	bounds: 470, 4, 344, 399
+mascot/ember_hot
+	bounds: 644, 962, 16, 16
+mascot/eye_top
+	bounds: 119, 897, 89, 38
+mascot/eye_white
+	bounds: 119, 939, 85, 29
+mascot/frame
+	bounds: 4, 484, 256, 256
+mascot/lid100
+	bounds: 524, 920, 89, 38
+mascot/lid35
+	bounds: 617, 920, 89, 38
+mascot/lid65
+	bounds: 212, 927, 89, 38
+mascot/pupils
+	bounds: 62, 949, 51, 18
+mascot/smoke_wisp
+	bounds: 1011, 4, 9, 32
+mascot/wide100
+	bounds: 305, 927, 89, 38
+mascot/wide50
+	bounds: 398, 927, 89, 35
+oyster/body
+	bounds: 524, 667, 234, 249
+oyster/frame
+	bounds: 264, 667, 256, 256
+oyster/lid100
+	bounds: 977, 932, 47, 19
+oyster/lid50
+	bounds: 398, 966, 47, 14
+oyster/low25
+	bounds: 977, 955, 47, 17
+oyster/low45
+	bounds: 593, 962, 47, 17
+oyster/rock
+	bounds: 875, 879, 109, 49
+oyster/stick
+	bounds: 762, 667, 45, 153
+oyster/wide100
+	bounds: 812, 934, 54, 29
+oyster/wide50
+	bounds: 4, 949, 54, 27

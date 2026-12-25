@@ -7,6 +7,10 @@
 
 	type Props = {
 		name: string;
+		// the font size in px (REM * 1.5 when not given): smaller on phones
+		size?: number;
+		// a thin outline in this colour, for a bright background (none when not given)
+		outline?: number;
 	};
 
 	const props: Props = $props();
@@ -18,15 +22,19 @@
 			hour12: false,
 		}),
 	);
-	const textProps = {
+	const size = $derived(props.size ?? REM * 1.5);
+	const textProps = $derived({
 		style: {
 			fontFamily: UI_FONT_FAMILY,
-			fontSize: REM * 1.5,
-			fontWeight: '600',
-			lineHeight: REM * 2,
+			fontSize: size,
+			fontWeight: '600' as const,
+			lineHeight: (size * 4) / 3,
 			fill: WHITE,
+			...(props.outline === undefined
+				? {}
+				: { stroke: { color: props.outline, width: size / 6, join: 'round' as const } }),
 		},
-	} as const;
+	});
 
 	let clockSizes = $state({ width: 0, height: 0 });
 
@@ -42,4 +50,4 @@
 </script>
 
 <Text text={clock} onresize={(value) => (clockSizes = value)} {...textProps} />
-<Text text={props.name} x={clockSizes.width + 5} {...textProps} />
+<Text text={props.name} x={clockSizes.width + (size * 5) / 24} {...textProps} />

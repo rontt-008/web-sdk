@@ -1,0 +1,21 @@
+fs.webp
+	size: 1024, 1024
+	filter: MipMapLinearLinear, Linear
+F_back
+	bounds: 934, 207, 47, 175
+F_fill
+	bounds: 4, 514, 187, 244
+F_joint
+	bounds: 502, 4, 187, 279
+F_real
+	bounds: 693, 4, 187, 279
+S_back
+	bounds: 934, 4, 80, 199
+S_fill
+	bounds: 195, 514, 186, 239
+S_joint
+	bounds: 502, 287, 212, 279
+S_real
+	bounds: 718, 287, 212, 279
+circle
+	bounds: 4, 4, 494, 506

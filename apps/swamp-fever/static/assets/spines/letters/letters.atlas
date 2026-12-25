@@ -1,0 +1,13 @@
+letters.webp
+	size: 1024, 512
+	filter: Linear, Linear
+L1
+	bounds: 712, 4, 252, 246
+L2
+	bounds: 4, 4, 244, 252
+L3
+	bounds: 252, 4, 234, 252
+L4
+	bounds: 490, 4, 218, 252
+L5
+	bounds: 4, 260, 252, 240

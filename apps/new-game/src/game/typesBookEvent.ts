@@ -24,11 +24,16 @@ type BookEventFinalWin = {
 	amount: number;
 };
 
+// 3, 4 or 5 FS start free spins: which kind (`bonus`: 3 FS FREE SPINS, 4 SUPER FREE SPINS, 5 the HIDDEN
+// BONUS; only the number of spins differs)
+export type BonusKind = 'normal' | 'super' | 'hidden';
+
 type BookEventFreeSpinTrigger = {
 	index: number;
 	type: 'freeSpinTrigger';
 	totalFs: number;
 	positions: Position[];
+	bonus?: BonusKind;
 };
 
 type BookEventUpdateFreeSpin = {
@@ -80,20 +85,24 @@ type BookEventUpdateTumbleWin = {
 };
 
 // the multiplier in the frame's sign: doubled after a hit; in free spins also sent as each spin starts
-// (the one it starts at: it is kept through the bonus)
+// (the one it starts at: it is kept through the bonus, which starts at the one the spin that started it
+// reached); a FEATURE SPIN's comes first, before its reveal (index 0: x16 to x32,768)
 type BookEventUpdateGlobalMult = {
 	index: number;
 	type: 'updateGlobalMult';
 	globalMult: number;
 };
 
-// the winners go (explodingSymbols, rows counting the top padding row) and each reel's new symbols fall
-// in (newSymbols, top first, its first the new top padding row)
+// the winners go (explodingSymbols, rows counting the top padding row), a WILD appears in one of their
+// cells (newWild), and each reel's new symbols fall in (newSymbols, top first, its first the new top
+// padding row). Then what is left on each reel, WILDs too (the new one in its cell's place), falls into
+// the empty cells below it (since 2026-12-19; till then a WILD stayed in its cell)
 type BookEventTumbleBoard = {
 	index: number;
 	type: 'tumbleBoard';
 	newSymbols: RawSymbol[][];
 	explodingSymbols: Position[];
+	newWild: Position;
 };
 
 // more free spins (3+ scatters in free spins)

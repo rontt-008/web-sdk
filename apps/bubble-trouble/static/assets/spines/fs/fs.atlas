@@ -1,0 +1,295 @@
+fs.webp
+	size: 2048, 1224
+	filter: Linear, Linear
+S/fx_ring
+	bounds: 4, 4, 328, 328
+SS/fx_ring
+	bounds: 336, 4, 328, 328
+S/fx_rays
+	bounds: 668, 4, 328, 326
+SS/fx_rays
+	bounds: 1000, 4, 328, 326
+SS/box
+	bounds: 1332, 4, 401, 254
+S/lid
+	bounds: 1332, 262, 336, 229
+SS/lid
+	bounds: 1672, 262, 336, 229
+S/box
+	bounds: 668, 334, 401, 206
+S/S
+	bounds: 1073, 334, 116, 202
+S/S_ring
+	bounds: 1193, 334, 118, 199
+S/B
+	bounds: 4, 336, 124, 198
+S/B_ring
+	bounds: 132, 336, 126, 198
+S/O
+	bounds: 262, 336, 121, 194
+S/O_ring
+	bounds: 387, 336, 127, 193
+S/N
+	bounds: 518, 336, 121, 192
+S/U
+	bounds: 1315, 495, 112, 192
+S/N_ring
+	bounds: 1431, 495, 130, 191
+S/U_ring
+	bounds: 1565, 495, 120, 190
+S/socket_S
+	bounds: 1689, 495, 107, 184
+S/socket_B
+	bounds: 1800, 495, 117, 180
+S/socket_O
+	bounds: 1921, 495, 121, 176
+S/socket_N
+	bounds: 518, 532, 120, 175
+S/socket_U
+	bounds: 387, 533, 112, 174
+SS/S
+	bounds: 262, 534, 114, 169
+SS/B
+	bounds: 4, 538, 121, 167
+SS/B_ring
+	bounds: 129, 538, 123, 165
+SS/S_ring
+	bounds: 1193, 537, 113, 164
+SS/U
+	bounds: 1073, 540, 114, 158
+SS/N
+	bounds: 642, 544, 116, 155
+SS/O
+	bounds: 762, 544, 121, 155
+SS/O_ring
+	bounds: 887, 544, 126, 154
+SS/U_ring
+	bounds: 1921, 675, 118, 154
+SS/socket_S
+	bounds: 1800, 679, 106, 154
+SS/N_ring
+	bounds: 1565, 689, 120, 153
+SS/socket_B
+	bounds: 1431, 690, 113, 152
+S/lid_lit
+	bounds: 887, 702, 213, 148
+SS/lid_lit
+	bounds: 642, 703, 214, 148
+S/lid_shine
+	bounds: 1104, 705, 212, 147
+SS/lid_shine
+	bounds: 129, 707, 213, 147
+SS/socket_O
+	bounds: 4, 709, 121, 144
+SS/socket_U
+	bounds: 346, 711, 116, 142
+SS/socket_N
+	bounds: 466, 711, 117, 141
+S/fx_beam
+	bounds: 1689, 837, 152, 139
+SS/fx_beam
+	bounds: 1845, 837, 152, 139
+S/B_lit
+	bounds: 1320, 691, 77, 128
+S/N_lit
+	bounds: 1320, 823, 80, 125
+S/N_shine
+	bounds: 1404, 846, 80, 125
+S/O_lit
+	bounds: 1488, 846, 77, 125
+S/O_shine
+	bounds: 1569, 846, 77, 125
+S/S_lit
+	bounds: 860, 854, 71, 125
+S/S_shine
+	bounds: 935, 854, 71, 125
+S/U_lit
+	bounds: 1010, 854, 73, 125
+S/U_shine
+	bounds: 587, 855, 72, 125
+S/pile
+	bounds: 4, 858, 335, 117
+SS/pile
+	bounds: 1087, 975, 335, 117
+SS/B_lit
+	bounds: 663, 855, 75, 107
+SS/S_lit
+	bounds: 742, 855, 66, 103
+SS/S_shine
+	bounds: 466, 856, 66, 103
+SS/r2
+	bounds: 346, 857, 82, 96
+SS/r2_ring
+	bounds: 343, 957, 87, 96
+SS/N_lit
+	bounds: 742, 962, 74, 95
+SS/s2_ring
+	bounds: 434, 963, 76, 95
+SS/O_lit
+	bounds: 663, 966, 75, 94
+SS/O_shine
+	bounds: 1426, 975, 75, 94
+SS/U_lit
+	bounds: 1505, 975, 72, 94
+SS/U_shine
+	bounds: 1581, 975, 72, 94
+SS/p2_ring
+	bounds: 4, 979, 77, 94
+SS/s2
+	bounds: 85, 979, 73, 94
+SS/e2_ring
+	bounds: 162, 979, 77, 93
+SS/u2_ring
+	bounds: 243, 979, 80, 93
+SS/e2
+	bounds: 1657, 980, 75, 92
+S/fx_glow
+	bounds: 1736, 980, 91, 91
+SS/fx_glow
+	bounds: 1831, 980, 91, 91
+SS/u2
+	bounds: 1926, 980, 73, 90
+S/gem_R
+	bounds: 820, 983, 104, 88
+SS/gem_R
+	bounds: 928, 983, 104, 88
+SS/p2
+	bounds: 514, 963, 67, 88
+SS/socket2_r2
+	bounds: 585, 984, 74, 83
+SS/socket2_s2
+	bounds: 514, 1055, 67, 81
+SS/socket2_e2
+	bounds: 327, 1057, 73, 78
+SS/socket2_u2
+	bounds: 742, 1061, 73, 76
+SS/socket2_p2
+	bounds: 404, 1062, 68, 75
+S/gem_B
+	bounds: 585, 1071, 101, 74
+SS/gem_B
+	bounds: 1426, 1073, 101, 74
+S/fx_glint
+	bounds: 1531, 1073, 68, 68
+S/gem_L
+	bounds: 1926, 1074, 89, 68
+SS/fx_glint
+	bounds: 819, 1075, 68, 68
+SS/gem_L
+	bounds: 891, 1075, 89, 68
+SS/r2_lit
+	bounds: 984, 1075, 56, 62
+SS/r2_shine
+	bounds: 1736, 1075, 55, 62
+SS/s2_lit
+	bounds: 1603, 1073, 49, 59
+S/coin_BR
+	bounds: 1795, 1075, 67, 58
+S/fx_coin_0
+	bounds: 162, 1076, 64, 58
+S/fx_coin_1
+	bounds: 230, 1076, 64, 58
+S/fx_coin_2
+	bounds: 1866, 1075, 56, 58
+S/fx_coin_3
+	bounds: 690, 1064, 42, 58
+S/fx_coin_4
+	bounds: 2019, 833, 20, 58
+SS/coin_BR
+	bounds: 1656, 1076, 67, 58
+SS/e2_lit
+	bounds: 4, 1077, 51, 58
+SS/e2_shine
+	bounds: 59, 1077, 51, 58
+S/gem_R_lit
+	bounds: 1044, 1096, 69, 57
+SS/gem_R_lit
+	bounds: 1117, 1096, 69, 57
+SS/p2_lit
+	bounds: 1190, 1096, 45, 57
+SS/p2_shine
+	bounds: 1239, 1096, 45, 57
+SS/u2_lit
+	bounds: 1288, 1096, 48, 57
+SS/u2_shine
+	bounds: 1340, 1096, 48, 57
+S/coin_F
+	bounds: 1795, 1137, 76, 55
+S/coin_M1
+	bounds: 114, 1138, 72, 55
+SS/coin_F
+	bounds: 190, 1138, 76, 55
+SS/coin_M1
+	bounds: 1603, 1138, 72, 55
+S/coin_BL
+	bounds: 4, 1139, 67, 50
+SS/coin_BL
+	bounds: 270, 1139, 67, 50
+S/gem_B_lit
+	bounds: 476, 1140, 68, 49
+SS/gem_B_lit
+	bounds: 341, 1141, 68, 49
+S/coin_M2
+	bounds: 690, 1141, 69, 48
+SS/coin_M2
+	bounds: 1679, 1141, 69, 48
+S/gem_L_lit
+	bounds: 413, 1141, 59, 43
+SS/gem_L_lit
+	bounds: 1531, 1145, 59, 43
+S/coin_FL
+	bounds: 1875, 1146, 67, 41
+S/fx_bubble_4
+	bounds: 763, 1141, 41, 41
+S/fx_bubble_5
+	bounds: 984, 1141, 41, 41
+SS/coin_FL
+	bounds: 1946, 1146, 67, 41
+S/coin_BR_lit
+	bounds: 808, 1147, 45, 40
+S/fx_bubble_3
+	bounds: 857, 1147, 40, 40
+SS/coin_BR_lit
+	bounds: 901, 1147, 45, 40
+S/fx_bubble_2
+	bounds: 1752, 1141, 38, 39
+S/coin_F_lit
+	bounds: 548, 1149, 51, 38
+SS/coin_F_lit
+	bounds: 603, 1149, 51, 38
+S/coin_M1_lit
+	bounds: 1392, 1151, 48, 37
+SS/coin_M1_lit
+	bounds: 1444, 1151, 48, 37
+S/coin_R1
+	bounds: 1029, 1157, 60, 36
+SS/coin_R1
+	bounds: 1093, 1157, 60, 36
+S/fx_bubble_1
+	bounds: 1157, 1157, 36, 35
+S/coin_M2_lit
+	bounds: 1197, 1157, 47, 34
+SS/coin_M2_lit
+	bounds: 1248, 1157, 47, 34
+S/coin_BL_lit
+	bounds: 1299, 1157, 46, 33
+SS/coin_BL_lit
+	bounds: 950, 1186, 46, 33
+S/fx_bubble_0
+	bounds: 75, 1139, 31, 31
+S/coin_FL_lit
+	bounds: 413, 1188, 46, 28
+SS/coin_FL_lit
+	bounds: 548, 1191, 46, 28
+S/coin_R1_lit
+	bounds: 763, 1186, 40, 26
+SS/coin_R1_lit
+	bounds: 598, 1191, 40, 26
+S/bit_L
+	bounds: 2017, 1146, 30, 22
+SS/bit_L
+	bounds: 1496, 1151, 30, 22
+S/bit_B
+	bounds: 1349, 1157, 29, 16
+SS/bit_B
+	bounds: 2017, 1172, 29, 16

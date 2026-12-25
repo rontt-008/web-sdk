@@ -57,6 +57,10 @@ export type CascadingReelSpinOptions = {
 	// gravity. Without them they move at their speed all the way.
 	symbolFallOutEasing?: (t: number) => number;
 	symbolFallInEasing?: (t: number) => number;
+	// The new set falling in one symbol after another: the board's rows symbolFallInInterval apart from
+	// the bottom up, the padding rows with the board rows next to them (so the hidden ones add no wait
+	// before the first or after the last). Without it every row, padding rows too, is an interval apart.
+	symbolFallInOneByOne?: boolean;
 };
 
 type ReelCreateOptions<TRawSymbol extends object, TSymbolState extends string> = {
@@ -105,6 +109,10 @@ export type CascadingReelCreateOptions<
 	// lowest quarter is past the board's top edge (y 0). The padding rows' too (the one below the board
 	// falls through it): the game picks the rows it shows.
 	onSymbolInView?: (args: { rawSymbol: TRawSymbol; symbolIndex: number }) => void;
+	// How fast the old set falls out and the new one drops in, their waits included: 1 as the spinOptions give it, 5 five
+	// times as fast. Asked every frame, so a game can hurry a drop that is on its way already (stop and skip only cut the
+	// wait before one short). Reels that share it keep their order. Without it a drop's times are fixed as it starts.
+	dropPace?: () => number;
 };
 
 export type SpinningReel<TRawSymbol extends object, TSymbolState extends string> = ReturnType<

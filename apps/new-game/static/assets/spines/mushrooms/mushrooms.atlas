@@ -1,0 +1,23 @@
+mushrooms.webp
+	size: 1024, 1024
+	filter: MipMapLinearLinear, Linear
+blue_log/symbol
+	bounds: 4, 4, 428, 472
+fx/chip
+	bounds: 812, 4, 64, 64
+fx/flash
+	bounds: 880, 4, 128, 128
+fx/glint
+	bounds: 812, 72, 64, 64
+fx/puff
+	bounds: 880, 136, 128, 128
+fx/ring
+	bounds: 496, 486, 256, 256
+fx/spore
+	bounds: 812, 140, 64, 64
+mossy_skull/symbol
+	bounds: 436, 4, 372, 478
+wild/letters
+	bounds: 496, 746, 516, 184
+wild/mushroom
+	bounds: 4, 486, 488, 503

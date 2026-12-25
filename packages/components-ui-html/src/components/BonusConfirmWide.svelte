@@ -10,6 +10,10 @@
 		bonusArt?: Snippet<[BetModeData]>;
 		// the bonus's own colour, as on its wide card: its picture's box and its bolts
 		color?: string;
+		// its cover picture (a URL), as on its wide card: filling its picture's box
+		cover?: string;
+		// bonusArt is as big as its box is (cqh), over a cover too; without a cover it always may be
+		artFits?: boolean;
 		confirm: () => void;
 		cancel: () => void;
 	};
@@ -42,6 +46,7 @@
 <section
 	class="confirm-wide"
 	class:activate={isActivate}
+	class:drawn={!!props.bonusArt && (!props.cover || props.artFits)}
 	role="dialog"
 	aria-label={props.betModeData.text.title}
 	style:--card-color={props.color}
@@ -55,6 +60,10 @@
 	<h2 class="title" style:font-size={titleSize}>{props.betModeData.text.title}</h2>
 
 	<div class="art">
+		{#if props.cover}
+			<img class="cover" src={props.cover} alt="" draggable="false" />
+			<div class="cover-shade"></div>
+		{/if}
 		{#if props.bonusArt}
 			{@render props.bonusArt(props.betModeData)}
 		{/if}
@@ -135,6 +144,9 @@
 	}
 
 	.art {
+		/* (a cover and its shade under the art, over the box's own colour) */
+		position: relative;
+		isolation: isolate;
 		height: 9.375rem;
 		display: flex;
 		align-items: center;
@@ -143,6 +155,40 @@
 		background: color-mix(in srgb, var(--tint) 18%, var(--ui-dock-bg, #12151c));
 		box-shadow: inset 0 0.25rem 0 rgba(0, 0, 0, 0.45);
 		overflow: hidden;
+	}
+
+	/* art drawn in the box can be as big as the box is (cqh) */
+	.drawn .art {
+		container-type: size;
+	}
+
+	/* a low window (a phone on its side) hasn't the room for all of this: the box gives way, and the rest moves closer together
+	   so that the art still shows whole */
+	@media (max-height: 479px) {
+		.confirm-wide.drawn {
+			gap: 0.75rem;
+			padding-block: 1rem;
+		}
+	}
+
+	.cover,
+	.cover-shade {
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		pointer-events: none;
+	}
+
+	.cover {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	/* the box's recess (its inset shadow, which the cover hides) again */
+	.cover-shade {
+		box-shadow: inset 0 0.25rem 0 rgba(0, 0, 0, 0.45);
+		border-radius: inherit;
 	}
 
 	.label {

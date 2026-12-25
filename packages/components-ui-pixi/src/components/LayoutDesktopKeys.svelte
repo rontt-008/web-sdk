@@ -108,6 +108,7 @@
 				x={x.muteMusic}
 				y={row}
 				bind:value={stateSound.volumeValueMusic}
+				sound="music"
 				buttonSize={SOUND_KEY}
 				gap={(SLAB.height - SOUND_KEY) * 0.5 + KEY_GAP}
 			>
@@ -120,6 +121,7 @@
 				x={x.muteSounds}
 				y={row}
 				bind:value={stateSound.volumeValueSoundEffect}
+				sound="effects"
 				buttonSize={SOUND_KEY}
 				gap={(SLAB.height - SOUND_KEY) * 0.5 + KEY_GAP}
 			>

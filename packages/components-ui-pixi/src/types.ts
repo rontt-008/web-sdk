@@ -7,6 +7,9 @@ export type EmitterEventUi =
 	| { type: 'hotKeyEscape' }
 	| { type: 'stopButtonClick' }
 	| { type: 'stopButtonEnable' }
+	// the spin button can't stop (or hurry) the round now: disabled as after a stop, till stopButtonEnable
+	// (without the stop's turbo)
+	| { type: 'stopButtonDisable' }
 	| { type: 'uiShow' }
 	| { type: 'uiHide' }
 	| { type: 'drawerUnfold' }

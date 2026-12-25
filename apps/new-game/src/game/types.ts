@@ -19,6 +19,10 @@ export const SYMBOL_STATES = [
 	'postWinStatic',
 	// a winner pulses and shrinks away, then stays gone till the tumble fills its cell
 	'explosion',
+	// the same without the pulses: its win has just been shown on its own (bookEventHandlerMap winInfo)
+	'vanish',
+	// the hit's WILD appearing in its cell (its skeleton's `spawn`, TumbleBoard), then its idle
+	'spawn',
 ] as const;
 
 export type SymbolState = SpinningReelSymbolState | (typeof SYMBOL_STATES)[number];

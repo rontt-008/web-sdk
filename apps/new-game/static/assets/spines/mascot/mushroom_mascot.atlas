@@ -1,0 +1,59 @@
+mushroom_mascot.webp
+	size: 2048, 2048
+	filter: MipMapLinearLinear, Linear
+body
+	bounds: 8, 8, 749, 869
+body_nocig
+	bounds: 765, 8, 749, 869
+body_tilt
+	bounds: 8, 885, 749, 869
+wide100
+	bounds: 1522, 8, 197, 86
+wide100_mid
+	bounds: 1727, 8, 197, 86
+wide100_down
+	bounds: 1522, 102, 197, 86
+wide100_left
+	bounds: 1727, 102, 197, 86
+eye_top
+	bounds: 1522, 196, 194, 83
+lid35
+	bounds: 1724, 196, 194, 83
+lid65
+	bounds: 1522, 287, 194, 83
+lid100
+	bounds: 1724, 287, 194, 83
+wide50
+	bounds: 1522, 378, 197, 80
+wide50_down
+	bounds: 1727, 378, 197, 80
+wide50_left
+	bounds: 1522, 466, 197, 80
+eye_white
+	bounds: 1727, 466, 185, 63
+puff
+	bounds: 1932, 8, 57, 57
+mouth_open2
+	bounds: 1932, 102, 72, 55
+cig_held
+	bounds: 1926, 196, 113, 52
+cig_drop
+	bounds: 1522, 554, 118, 52
+brow
+	bounds: 1648, 554, 125, 42
+pupils
+	bounds: 1926, 287, 110, 40
+sigh2
+	bounds: 1932, 378, 38, 38
+sigh1
+	bounds: 1920, 466, 37, 37
+smirk1
+	bounds: 1997, 8, 39, 35
+smirk2
+	bounds: 1522, 614, 40, 35
+ember_hot
+	bounds: 1781, 554, 35, 35
+mouth_open1
+	bounds: 1926, 335, 72, 32
+smoke_wisp
+	bounds: 2012, 102, 9, 32

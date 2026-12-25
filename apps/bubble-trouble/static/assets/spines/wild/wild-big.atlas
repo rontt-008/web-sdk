@@ -1,0 +1,91 @@
+wild-big.webp
+	size: 2048, 1984
+	filter: Linear, Linear
+wild/back_shine
+	bounds: 655, 1643, 296, 296
+wild/body
+	bounds: 4, 1017, 647, 665
+wild/body_lit
+	bounds: 955, 1717, 194, 200
+wild/bub_0
+	bounds: 1153, 1717, 143, 143
+wild/bub_1
+	bounds: 1921, 1768, 78, 78
+wild/bub_2
+	bounds: 1991, 1850, 52, 52
+wild/bubble_0
+	bounds: 1526, 1889, 29, 29
+wild/bubble_1
+	bounds: 1487, 1889, 35, 34
+wild/bubble_2
+	bounds: 1446, 1889, 37, 37
+wild/bubble_3
+	bounds: 1403, 1889, 39, 39
+wild/bubble_4
+	bounds: 1315, 1889, 40, 40
+wild/bubble_5
+	bounds: 1359, 1889, 40, 40
+wild/far
+	bounds: 490, 1686, 152, 146
+wild/far_lit
+	bounds: 1218, 1864, 46, 44
+wild/fin
+	bounds: 490, 1836, 143, 141
+wild/fin_lit
+	bounds: 1268, 1889, 43, 42
+wild/frame
+	bounds: 4, 4, 1010, 1009
+wild/frame_lit
+	bounds: 1622, 1676, 295, 294
+wild/glint
+	bounds: 1921, 1850, 66, 66
+wild/glow
+	bounds: 1921, 1676, 88, 88
+wild/him_shine
+	bounds: 1313, 1626, 305, 259
+wild/lettering
+	bounds: 1018, 904, 732, 249
+wild/lids_0
+	bounds: 655, 1017, 334, 94
+wild/lids_1
+	bounds: 655, 1115, 334, 94
+wild/lids_2
+	bounds: 993, 1157, 334, 94
+wild/lids_3
+	bounds: 1331, 1157, 334, 94
+wild/lids_4
+	bounds: 1669, 1157, 334, 94
+wild/lids_5
+	bounds: 655, 1213, 334, 94
+wild/lids_6
+	bounds: 993, 1255, 334, 94
+wild/lids_7
+	bounds: 1331, 1255, 334, 94
+wild/look_0
+	bounds: 987, 1353, 322, 87
+wild/look_1
+	bounds: 1313, 1353, 322, 87
+wild/look_2
+	bounds: 987, 1444, 322, 87
+wild/look_3
+	bounds: 1313, 1444, 322, 87
+wild/look_4
+	bounds: 987, 1535, 322, 87
+wild/look_5
+	bounds: 1313, 1535, 322, 87
+wild/look_6
+	bounds: 1639, 1585, 322, 87
+wild/look_7
+	bounds: 987, 1626, 322, 87
+wild/rays
+	bounds: 1669, 1255, 328, 326
+wild/ring
+	bounds: 655, 1311, 328, 328
+wild/scene
+	bounds: 1018, 4, 912, 896
+wild/scene_lit
+	bounds: 4, 1686, 274, 269
+wild/tail
+	bounds: 282, 1686, 204, 275
+wild/tail_lit
+	bounds: 1153, 1864, 61, 82

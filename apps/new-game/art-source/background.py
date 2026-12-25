@@ -1,4 +1,4 @@
-"""The New Game's background: the user's autumn forest, IDLE/autumn_forest_idle.blend in 'blender stuff' (its
+"""Mushroom Maniacs' background: the user's autumn forest, IDLE/autumn_forest_idle.blend in 'blender stuff' (its
 scripts, layers and frames in folders/autumn_forest_idle; the user, 2026-12-15: "add IDLE\\autumn_forest_idle.blend as
 the game background"). The game draws its loop live (src/game/autumnForest.ts, AutumnForest.svelte), as the .blend's
 material does, from the same layers and settings. This writes what that needs:

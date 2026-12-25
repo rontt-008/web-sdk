@@ -3,6 +3,7 @@ import {
 	LayoutDesktopKeys,
 	LayoutPortraitKeys,
 	LayoutLandscapeKeys,
+	LayoutTabletKeys,
 	type UiTheme,
 } from 'components-ui-pixi';
 import { UI_HTML_THEME_CLEAN, type UiHtmlTheme } from 'components-ui-html';
@@ -88,7 +89,9 @@ export const uiTheme: UiTheme = {
 	// miniplayer) a slab right across the bottom and the spin keys in a column on the right
 	layouts: {
 		desktop: LayoutDesktopKeys,
-		tablet: LayoutDesktopKeys,
+		// (the phone's keys where the almost square screen is taller than wide: a phone with a short screen,
+		// 2026-12-21)
+		tablet: LayoutTabletKeys,
 		portrait: LayoutPortraitKeys,
 		landscape: LayoutLandscapeKeys,
 	},
@@ -190,7 +193,9 @@ export const uiHtmlTheme: UiHtmlTheme = {
 		border: SLAB_BORDER,
 		radius: '1.125rem',
 		shadow: SLAB_SHADOW,
-		text: '#A3ACBE',
+		// what a bonus does, on its card and its confirm: white, not the design's grey #A3ACBE (the user,
+		// 2026-12-19: "make the text that explains white")
+		text: '#FFFFFF',
 	},
 	meter: { filled: GREEN, empty: '#3A4154' },
 	dock: {

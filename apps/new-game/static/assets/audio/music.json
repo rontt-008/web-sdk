@@ -1,0 +1,12 @@
+{
+	"sprite": {
+		"bgm_main": [0, 63966.054, true]
+	},
+	"src": [
+		"./assets/audio/music.ogg",
+		"./assets/audio/music.m4a"
+	],
+	"config": {
+		"bgm_main": { "volume": 1 }
+	}
+}

@@ -12,7 +12,11 @@
 		const loadedAudio = $state.snapshot(
 			context.stateApp.loadedAssets['sound'],
 		) as LoadedAudio<SoundName>;
-		const { destroy } = sound.load(loadedAudio);
+		// the music in a sprite of its own, fetched once the effects' sprite is in (see assets)
+		const loadedMusic = $state.snapshot(
+			context.stateApp.loadedAssets['music'],
+		) as LoadedAudio<SoundName>;
+		const { destroy } = sound.load(loadedAudio, loadedMusic);
 
 		return () => {
 			// Equivalent to onDestroy(); Leave this comment for searching.

@@ -1,0 +1,187 @@
+frog.webp
+	size: 2048, 1960
+	filter: Linear, Linear
+arm
+	bounds: 949, 4, 335, 370
+body
+	bounds: 4, 4, 941, 788
+eye_top
+	bounds: 1145, 1590, 433, 150
+grass
+	bounds: 1813, 1772, 214, 96
+gulp
+	bounds: 885, 1885, 165, 64
+knee
+	bounds: 924, 1374, 217, 255
+lid100
+	bounds: 1588, 1581, 452, 187
+lid100_R
+	bounds: 1788, 1581, 252, 187
+lid20
+	bounds: 4, 1888, 436, 63
+lid20_R
+	bounds: 1054, 1885, 238, 49
+lid35
+	bounds: 445, 1879, 436, 74
+lid40
+	bounds: 916, 1744, 452, 137
+lid40_R
+	bounds: 1116, 1744, 252, 137
+lid60
+	bounds: 460, 1618, 452, 152
+lid60_R
+	bounds: 660, 1618, 252, 152
+lid70
+	bounds: 460, 1774, 436, 101
+lid80
+	bounds: 4, 1618, 452, 169
+lid80_R
+	bounds: 204, 1618, 252, 169
+mouth_02
+	bounds: 1288, 4, 456, 270
+mouth_06
+	bounds: 1288, 278, 456, 270
+mouth_10
+	bounds: 949, 552, 456, 270
+mouth_14
+	bounds: 1409, 552, 456, 270
+mouth_19
+	bounds: 4, 796, 456, 270
+mouth_24
+	bounds: 464, 796, 456, 270
+mouth_26
+	bounds: 924, 826, 456, 270
+mouth_28
+	bounds: 1384, 826, 456, 270
+mouth_30
+	bounds: 4, 1070, 456, 270
+mouth_34
+	bounds: 464, 1070, 456, 270
+mouth_38
+	bounds: 924, 1100, 456, 270
+mouth_44
+	bounds: 1384, 1100, 456, 270
+mouth_47
+	bounds: 4, 1344, 456, 270
+mouth_50
+	bounds: 464, 1344, 456, 270
+pupil_L
+	bounds: 1880, 1872, 59, 66
+pupil_R
+	bounds: 1813, 1872, 63, 70
+wide1_top
+	bounds: 1588, 1374, 441, 203
+wide1_white
+	bounds: 4, 1791, 437, 93
+wide2_top
+	bounds: 1145, 1374, 439, 212
+wide2_white
+	bounds: 1372, 1772, 437, 124
+
+frog-more.webp
+	size: 2048, 1928
+	filter: Linear, Linear
+glum_02
+	bounds: 1598, 582, 346, 173
+glum_05
+	bounds: 1598, 759, 346, 173
+glum_08
+	bounds: 704, 803, 346, 173
+glum_12
+	bounds: 4, 871, 346, 173
+glum_16
+	bounds: 354, 871, 346, 173
+glum_20
+	bounds: 1598, 936, 346, 173
+glum_24
+	bounds: 1054, 970, 346, 173
+glum_28
+	bounds: 704, 980, 346, 173
+glum_31
+	bounds: 4, 1048, 346, 173
+glum_34
+	bounds: 354, 1048, 346, 173
+glum_37
+	bounds: 1404, 1113, 346, 173
+glum_40
+	bounds: 704, 582, 433, 217
+open_02
+	bounds: 4, 4, 346, 285
+open_05
+	bounds: 354, 4, 346, 285
+open_08
+	bounds: 704, 4, 346, 285
+open_11
+	bounds: 1054, 4, 346, 285
+open_13
+	bounds: 1404, 4, 346, 285
+sad1_top
+	bounds: 704, 1157, 363, 154
+sad1_white
+	bounds: 350, 1874, 344, 47
+sad2_top
+	bounds: 4, 1225, 363, 154
+sad2_white
+	bounds: 4, 1869, 342, 52
+sad3_top
+	bounds: 1071, 1290, 362, 154
+sad3_white
+	bounds: 370, 1814, 339, 56
+sad4_top
+	bounds: 1141, 582, 452, 192
+sad4_white
+	bounds: 1468, 1815, 419, 78
+sigh_02
+	bounds: 4, 293, 346, 285
+sigh_05
+	bounds: 354, 293, 346, 285
+sigh_08
+	bounds: 704, 293, 346, 285
+sigh_11
+	bounds: 1054, 293, 346, 285
+sigh_14
+	bounds: 1404, 293, 346, 285
+sigh_17
+	bounds: 4, 582, 346, 285
+sigh_20
+	bounds: 354, 582, 346, 285
+sleepy05
+	bounds: 1102, 1812, 362, 90
+sleepy10
+	bounds: 736, 1812, 362, 93
+sleepy100
+	bounds: 1141, 778, 453, 188
+sleepy15
+	bounds: 4, 1769, 362, 96
+sleepy20
+	bounds: 370, 1711, 362, 99
+sleepy25
+	bounds: 1102, 1706, 362, 102
+sleepy30
+	bounds: 736, 1704, 362, 104
+sleepy35
+	bounds: 1469, 1703, 362, 108
+sleepy40
+	bounds: 4, 1655, 362, 110
+sleepy45
+	bounds: 370, 1594, 362, 113
+sleepy50
+	bounds: 736, 1584, 362, 116
+sleepy55
+	bounds: 1469, 1580, 362, 119
+sleepy60
+	bounds: 1103, 1580, 362, 122
+sleepy65
+	bounds: 4, 1526, 362, 125
+sleepy70
+	bounds: 370, 1461, 362, 129
+sleepy75
+	bounds: 737, 1448, 362, 132
+sleepy80
+	bounds: 1437, 1440, 362, 136
+sleepy85
+	bounds: 4, 1383, 362, 139
+sleepy90
+	bounds: 371, 1315, 362, 142
+sleepy95
+	bounds: 1437, 1290, 362, 146

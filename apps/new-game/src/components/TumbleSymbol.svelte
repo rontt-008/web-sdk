@@ -13,8 +13,9 @@
 	const props: Props = $props();
 </script>
 
-<!-- a symbol of the tumble, under the board's mask; not one that has won and gone -->
-{#if !props.tumbleSymbol.gone}
+<!-- a symbol of the tumble, under the board's mask; not one that has won and gone, nor the hit's WILD
+before it spawns (hidden) -->
+{#if !props.tumbleSymbol.gone && !props.tumbleSymbol.hidden}
 	<SymbolWrap
 		x={getSymbolX(props.reelIndex)}
 		y={props.tumbleSymbol.symbolY.current}

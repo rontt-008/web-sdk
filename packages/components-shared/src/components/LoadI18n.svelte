@@ -29,10 +29,14 @@
 	onMount(() => {
 		try {
 			// an unknown language (e.g. lang=zz) falls back to English; own keys only, so a code like
-			// lang=constructor isn't taken for a language
-			const lang = Object.prototype.hasOwnProperty.call(props.messagesMap, stateUrlDerived.lang())
-				? stateUrlDerived.lang()
-				: 'en';
+			// lang=constructor isn't taken for a language. Social mode (social=true, Stake.US) is English
+			// only (Engine's social mode checks: "English is the only supported language in social mode"),
+			// whatever lang says
+			const lang =
+				!stateUrlDerived.social() &&
+				Object.prototype.hasOwnProperty.call(props.messagesMap, stateUrlDerived.lang())
+					? stateUrlDerived.lang()
+					: 'en';
 			const messages = loadMessages(lang);
 			stateI18nDerived.init(lang, messages);
 		} catch (error) {

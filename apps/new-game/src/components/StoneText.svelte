@@ -1,5 +1,13 @@
 <script lang="ts" module>
-	import { CanvasTextMetrics, ColorMatrixFilter, TextStyle, type ColorMatrix } from 'pixi.js';
+	import {
+		CanvasTextMetrics,
+		ColorMatrixFilter,
+		defaultFilterVert,
+		Filter,
+		GlProgram,
+		TextStyle,
+		type ColorMatrix,
+	} from 'pixi.js';
 	import { UI_FONT_FAMILY } from 'constants-shared/fonts';
 
 	import { STONE_FONT, type StoneGlyph } from '../game/stoneFont';
@@ -25,24 +33,155 @@
 	// outline keep their lightness; a tint could only darken the stone).
 	// - yellow (the multiplier in the frame's sign; the user, 2026-12-16: "a yellow 1x multiplier"): the
 	//   stone's light top a bright yellow, its bottom a deep gold, the outline dark brown
-	export type StoneColor = 'yellow';
-	const STONE_COLOR_ROWS: Record<StoneColor, [number, number][]> = {
+	// - orange, red (the big win's names, BigWin, as autumn leaves): a light orange top to a deep orange,
+	//   a coral top to a deep red; their outlines a dark red brown
+	// - autumn, cream, green, purple, gold (STONE_RAMPS: more than one colour in each letter)
+	export type StoneColor = 'yellow' | 'orange' | 'red' | StoneRampColor;
+	type StoneMatrixColor = Exclude<StoneColor, StoneRampColor>;
+	const STONE_COLOR_ROWS: Record<StoneMatrixColor, [number, number][]> = {
 		yellow: [
 			[1.6, 0.16],
 			[1.4, 0.06],
 			[0.2, 0],
 		],
+		orange: [
+			[1.5, 0.2],
+			[0.95, 0.02],
+			[0.15, 0],
+		],
+		red: [
+			[1.4, 0.12],
+			[0.45, 0],
+			[0.3, 0],
+		],
 	};
-	const STONE_COLORS = Object.fromEntries(
-		(Object.keys(STONE_COLOR_ROWS) as StoneColor[]).map((color) => {
-			const filter = new ColorMatrixFilter();
-			filter.matrix = [
-				...STONE_COLOR_ROWS[color].flatMap(([k, add]) => [0.3 * k, 0.59 * k, 0.11 * k, 0, add]),
-				...[0, 0, 0, 1, 0],
-			] as ColorMatrix;
-			return [color, filter];
-		}),
-	) as Record<StoneColor, ColorMatrixFilter>;
+	// The stone through a colour ramp: each pixel's brightness L (as above) picks its colour from stops
+	// [L, colour] (a gradient map; a matrix can only scale L). The glyphs' light tops, darker bottoms and dark
+	// outline so get colours of their own.
+	// - autumn (the free spins count under the logo, FreeSpinCounter; the user, 2026-12-18: "use more
+	//   colors in the font"): the logo's colours, a light yellow top through orange to a red-orange bottom,
+	//   the outline a dark red brown
+	// - cream (the free spins count on its wooden sign since 2026-12-19, the user: "change the spin counters
+	//   font color its hard to see": autumn's oranges on the brown wood): a warm white top to a light tan
+	//   bottom, the outline a dark brown
+	// - green, purple, gold (the big win's names, BigWin: a colour for each level, the user, 2026-12-19:
+	//   "make sure the win font and numbers are different colors depending how big the win is"): moss green,
+	//   violet, and gold going white hot at the top
+	// - white (the big win's amount, the user, 2026-12-19: "change the number to white the text can have
+	//   many colors"): white down to a light grey at the bottom, the outline near black
+	// (the stone's lightness: its outline about 0.03, its insides 0.42 at the bottom to 0.72 at the top)
+	type StoneRampColor = 'autumn' | 'cream' | 'white' | 'green' | 'purple' | 'gold';
+	const STONE_RAMPS: Record<StoneRampColor, [number, number][]> = {
+		autumn: [
+			[0, 0x1c0805],
+			[0.12, 0x50120a],
+			[0.38, 0xcd301c],
+			[0.5, 0xf06e26],
+			[0.6, 0xfcbe37],
+			[0.75, 0xffec78],
+			[1, 0xfffcdc],
+		],
+		cream: [
+			[0, 0x120a06],
+			[0.12, 0x3a2614],
+			[0.4, 0xdcc9a6],
+			[0.55, 0xf3e8cf],
+			[0.7, 0xfffaec],
+			[1, 0xffffff],
+		],
+		white: [
+			[0, 0x0a0a0c],
+			[0.12, 0x2a2a30],
+			[0.4, 0xe4e4ea],
+			[0.55, 0xf5f5f8],
+			[0.68, 0xffffff],
+			[1, 0xffffff],
+		],
+		green: [
+			[0, 0x061204],
+			[0.12, 0x173d0c],
+			[0.4, 0x46a828],
+			[0.55, 0x7ad646],
+			[0.7, 0xc2f488],
+			[1, 0xf4ffe0],
+		],
+		purple: [
+			[0, 0x10061a],
+			[0.12, 0x3a1360],
+			[0.4, 0x8a3ddc],
+			[0.55, 0xb27aff],
+			[0.7, 0xdcc2ff],
+			[1, 0xfaf2ff],
+		],
+		gold: [
+			[0, 0x1a0e02],
+			[0.12, 0x5a3606],
+			[0.4, 0xd08c12],
+			[0.55, 0xffc63a],
+			[0.66, 0xfff09a],
+			[0.78, 0xffffff],
+			[1, 0xffffff],
+		],
+	};
+
+	// (WebGL only: the game asks Pixi for WebGL, InitialiseApplication)
+	const rampFilter = (color: StoneRampColor) => {
+		const stops = STONE_RAMPS[color];
+		const glsl = (value: number) => value.toFixed(4);
+		const rgb = (hex: number) =>
+			`vec3(${[16, 8, 0].map((shift) => glsl(((hex >> shift) & 255) / 255)).join(', ')})`;
+		const steps = stops
+			.slice(1)
+			.map(
+				([at, hex], index) =>
+					`c = mix(c, ${rgb(hex)}, clamp((l - ${glsl(stops[index][0])}) / ${glsl(at - stops[index][0])}, 0.0, 1.0));`,
+			)
+			.join('\n');
+		const fragment = `
+in vec2 vTextureCoord;
+out vec4 finalColor;
+uniform sampler2D uTexture;
+
+void main()
+{
+    vec4 color = texture(uTexture, vTextureCoord);
+    if (color.a <= 0.0) {
+        finalColor = color;
+        return;
+    }
+    float l = dot(color.rgb / color.a, vec3(0.3, 0.59, 0.11));
+    vec3 c = ${rgb(stops[0][1])};
+    ${steps}
+    finalColor = vec4(c * color.a, color.a);
+}
+`;
+		return new Filter({
+			glProgram: GlProgram.from({
+				vertex: defaultFilterVert,
+				fragment,
+				name: `stone-ramp-${color}`,
+			}),
+			resources: {},
+			resolution: 'inherit',
+		});
+	};
+
+	// (drawn at the screen's resolution: a filter's own is 1, blurry on phones)
+	const STONE_COLORS = {
+		...Object.fromEntries(
+			(Object.keys(STONE_COLOR_ROWS) as StoneMatrixColor[]).map((color) => {
+				const filter = new ColorMatrixFilter({ resolution: 'inherit' });
+				filter.matrix = [
+					...STONE_COLOR_ROWS[color].flatMap(([k, add]) => [0.3 * k, 0.59 * k, 0.11 * k, 0, add]),
+					...[0, 0, 0, 1, 0],
+				] as ColorMatrix;
+				return [color, filter];
+			}),
+		),
+		...Object.fromEntries(
+			(Object.keys(STONE_RAMPS) as StoneRampColor[]).map((color) => [color, rampFilter(color)]),
+		),
+	} as Record<StoneColor, Filter>;
 
 	const FALLBACK = {
 		// font size and outline (em): its capitals about as tall as the glyphs' insides

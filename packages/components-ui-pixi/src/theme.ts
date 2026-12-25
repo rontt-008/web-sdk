@@ -98,6 +98,10 @@ export type UiTheme = {
 		label: number;
 		value: number;
 		win: number;
+		// the volume sliders over the music and sound keys as the design's (its "Volume sliders", 2026-12-23): the
+		// slab with a well in it, a thick track filled in `fill`, a round knob and the sound's icon under it (`iconOff`
+		// and struck through at 0). Without it they are the UI's plain ones, a thin line on a panel.
+		volume?: { fill: number; knob: number; icon: number; iconOff: number };
 	};
 	// replace the default layout for some screen types
 	layouts?: Partial<Record<UiLayoutType, Component<LayoutUiProps>>>;

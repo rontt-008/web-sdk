@@ -11,12 +11,18 @@
 	import { FadeContainer } from 'components-pixi';
 
 	import { getContext } from '../game/context';
-	import StoneText from './StoneText.svelte';
+	import StoneText, { stoneTextWidth } from './StoneText.svelte';
 
-	// The free spins counter on its own stone panel (the user, 2026-12-16: "Its own stone panel", when the
-	// frame's sign got the multiplier): the sign made taller (art-source/fs-panel.py), FREE SPINS over
-	// n OF m in the stone lettering (StoneText) in its slot. Where: fsPanelLayout (desktop above the
-	// mascot, wide phones left of the board); on the other layouts the UI bar shows the count, from stateUi.
+	// The free spins count on the user's mossy wooden sign (2026-12-19: "add this as the spin count sign";
+	// FS_SIGN, art-source/fs-sign.py; it was the text alone under the logo before), FREE SPINS over the
+	// count (TEXT.count times as big) on its plank, in the stone lettering in cream (StoneText color 'cream';
+	// the user, 2026-12-19: "change the spin counters font color its hard to see": it was the autumn
+	// colours, orange on the brown wood). Sized for the widest count (total OF total), so it doesn't change size as
+	// the spins go by. Where: fsSignLayout (desktop under the logo, which at the top right makes room for it
+	// as it shows: fsSignShow; phones under the logo in the room the board leaves, sign.shown); on the almost
+	// square screens' bar the bar shows the count, from stateUi.
+	const TEXT = { label: 0.34, count: 1.3, lineGap: 0.25 };
+	const LABEL = 'FREE SPINS';
 
 	const context = getContext();
 
@@ -24,11 +30,31 @@
 	let current = $state(0);
 	let total = $state(0);
 
-	const panel = $derived(context.stateGameDerived.fsPanelLayout());
+	const sign = $derived(context.stateGameDerived.fsSignLayout());
+
+	const lines = $derived.by(() => {
+		const { slot } = sign;
+		const label = Math.min(slot.height * TEXT.label, slot.width / stoneTextWidth(LABEL, 1));
+		const count = Math.min(
+			label * TEXT.count,
+			slot.width / stoneTextWidth(`${total} OF ${total}`, 1),
+		);
+		const top = slot.y - (label * (1 + TEXT.lineGap) + count) / 2;
+		return [
+			{ text: LABEL, size: label, y: top + label / 2 },
+			{ text: `${current} OF ${total}`, size: count, y: top + label * (1 + TEXT.lineGap) + count / 2 },
+		];
+	});
 
 	context.eventEmitter.subscribeOnMount({
-		freeSpinCounterShow: () => (show = true),
-		freeSpinCounterHide: () => (show = false),
+		freeSpinCounterShow: () => {
+			show = true;
+			context.stateGameDerived.fsSignShow(true);
+		},
+		freeSpinCounterHide: () => {
+			show = false;
+			context.stateGameDerived.fsSignShow(false);
+		},
 		freeSpinCounterUpdate: (emitterEvent) => {
 			if (emitterEvent.current !== undefined) current = emitterEvent.current;
 			if (emitterEvent.total !== undefined) total = emitterEvent.total;
@@ -37,21 +63,17 @@
 </script>
 
 <MainContainer>
-	<FadeContainer {show} x={panel.x} y={panel.y}>
-		<Sprite key="fsPanel" anchor={0.5} scale={panel.scale} />
-		<StoneText
-			text="FREE SPINS"
-			x={panel.slot.x}
-			y={panel.slot.y - panel.slot.height * 0.21}
-			size={panel.slot.height * 0.29}
-			maxWidth={panel.slot.width * 0.86}
-		/>
-		<StoneText
-			text={`${current} OF ${total}`}
-			x={panel.slot.x}
-			y={panel.slot.y + panel.slot.height * 0.2}
-			size={panel.slot.height * 0.38}
-			maxWidth={panel.slot.width * 0.86}
-		/>
+	<FadeContainer show={show && sign.shown} x={sign.x} y={sign.y}>
+		<Sprite key="fsSign" anchor={0.5} scale={sign.scale} />
+		{#each lines as line, index (index)}
+			<StoneText
+				text={line.text}
+				x={sign.slot.x}
+				y={line.y}
+				size={line.size}
+				maxWidth={sign.slot.width}
+				color="cream"
+			/>
+		{/each}
 	</FadeContainer>
 </MainContainer>

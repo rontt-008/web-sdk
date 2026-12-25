@@ -1,0 +1,37 @@
+fs.webp
+	size: 1024, 1008
+	filter: Linear, Linear
+F_back
+	bounds: 406, 808, 29, 53
+F_fill
+	bounds: 881, 641, 105, 203
+F_joint
+	bounds: 777, 325, 245, 312
+F_real
+	bounds: 777, 4, 247, 317
+F_shine
+	bounds: 251, 513, 220, 291
+S_back
+	bounds: 439, 808, 25, 42
+S_fill
+	bounds: 773, 641, 104, 210
+S_joint
+	bounds: 504, 334, 265, 320
+S_real
+	bounds: 504, 4, 269, 326
+S_shine
+	bounds: 4, 513, 243, 298
+drop_1
+	bounds: 406, 865, 42, 40
+drop_2
+	bounds: 406, 909, 27, 28
+flower
+	bounds: 735, 855, 183, 148
+glow
+	bounds: 922, 848, 96, 96
+pad
+	bounds: 4, 4, 496, 505
+ring
+	bounds: 475, 658, 256, 256
+shade
+	bounds: 4, 815, 398, 166

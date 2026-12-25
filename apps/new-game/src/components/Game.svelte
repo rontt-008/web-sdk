@@ -13,8 +13,8 @@
 
 	import { getContext } from '../game/context';
 	import { uiTheme, uiHtmlTheme } from '../game/uiTheme';
-	import { setBetModeMeta, BONUS_COLORS } from '../game/betModes';
-	import BonusArt from './BonusArt.svelte';
+	import { setBetModeMeta, BONUS_COLORS, BONUS_COVERS } from '../game/betModes';
+	import BonusSymbols from './BonusSymbols.svelte';
 	import GameInfo from './GameInfo.svelte';
 	import EnableSound from './EnableSound.svelte';
 	import EnableGameActor from './EnableGameActor.svelte';
@@ -23,13 +23,12 @@
 	import Background from './Background.svelte';
 	import LoadingScreen from './LoadingScreen.svelte';
 	import Mascot from './Mascot.svelte';
+	import Logo from './Logo.svelte';
 	import BoardFrame from './BoardFrame.svelte';
 	import Board from './Board.svelte';
 	import TumbleBoard from './TumbleBoard.svelte';
 	import GlobalMultiplier from './GlobalMultiplier.svelte';
 	import HitWin from './HitWin.svelte';
-	import BoardContainer from './BoardContainer.svelte';
-	import Anticipations from './Anticipations.svelte';
 	import Win from './Win.svelte';
 	import FreeSpinIntro from './FreeSpinIntro.svelte';
 	import FreeSpinCounter from './FreeSpinCounter.svelte';
@@ -37,6 +36,28 @@
 	import Transition from './Transition.svelte';
 
 	const context = getContext();
+
+	// The clock and MUSHROOM MANIACS at the top left (UiGameName, 1.5 rem: about NAME_WIDTH px from the
+	// screen's left edge) ran into the board frame on small sideways screens (the 800 x 450 and 400 x 225
+	// popouts, Engine guideline 195): where the frame starts that close to the screen's left edge and its
+	// top, only the clock shows (about CLOCK_WIDTH px), or neither, as in Snow Blind
+	// (at 24 px; smaller on phones: stateGame clockSize, the user, 2026-12-21)
+	const NAME_WIDTH = 345;
+	const CLOCK_WIDTH = 85;
+	const clockSize = $derived(context.stateGameDerived.clockSize());
+	const textScale = $derived(clockSize / 24);
+	const nameShown = $derived.by(() => {
+		const frame = context.stateGameDerived.frameOnScreen();
+		return (
+			frame.top >= context.stateGameDerived.clockHeight() || frame.left > NAME_WIDTH * textScale
+		);
+	});
+	const clockShown = $derived.by(() => {
+		const frame = context.stateGameDerived.frameOnScreen();
+		return (
+			frame.top >= context.stateGameDerived.clockHeight() || frame.left > CLOCK_WIDTH * textScale
+		);
+	});
 
 	setBetModeMeta();
 
@@ -87,10 +108,6 @@
 		-->
 		<Sound />
 
-		<MainContainer>
-			<Mascot />
-		</MainContainer>
-
 		<!-- the board's frame: its panel behind the symbols, its wood over them (BoardFrame); each in its own
 		 container, as the board's symbols are mounted again after boardHide (added last to their parent) -->
 		<MainContainer>
@@ -110,28 +127,43 @@
 		<!-- the multiplier in the frame's sign -->
 		<GlobalMultiplier />
 
+		<!-- the mascot right of the board, in front of it: his cap over the frame's right edge (the user,
+		 2026-12-18: "make the character be on top of the board, so the board is a layer down") -->
 		<MainContainer>
-			<BoardContainer>
-				<Anticipations />
-			</BoardContainer>
+			<Mascot />
 		</MainContainer>
+
+		<!-- the logo at the top right, above the mascot (in front of his smoke) -->
+		<MainContainer>
+			<Logo />
+		</MainContainer>
+		<!-- the free spins sign under it, with the game: the win screens' backdrop darkens it too (it was drawn
+		 over them, bright through a big win's count) -->
+		<!-- (where it goes, or that it isn't drawn: fsSignLayout) -->
+		<FreeSpinCounter />
 
 		<!-- the user's Bet Panel design's keys (see uiTheme) -->
 		<Container alpha={uiAlpha.current}>
 			<UI theme={uiTheme}>
+				<!-- the clock, and the name where the logo isn't shown (it is on wide screens, Logo), each
+				 only where it keeps clear of the board frame (nameShown, clockShown) -->
 				{#snippet gameName()}
-					<UiGameName name="NEW GAME" />
+					{#if clockShown}
+						<UiGameName
+							size={clockSize}
+							name={context.stateGameDerived.logoLayout().shown || !nameShown
+								? ''
+								: 'MUSHROOM MANIACS'}
+						/>
+					{/if}
 				{/snippet}
-				<!-- no logo yet -->
+				<!-- no logo in the UI's corner (the game draws its own, Logo) -->
 				{#snippet logo()}{/snippet}
 			</UI>
 		</Container>
 		<HitWin />
 		<Win />
 		<FreeSpinIntro />
-		{#if ['desktop', 'landscape'].includes(context.stateLayoutDerived.layoutType())}
-			<FreeSpinCounter />
-		{/if}
 		<FreeSpinOutro />
 		<Transition />
 	{/if}
@@ -145,12 +177,13 @@
 	hideReplayCard={context.stateLayout.showLoadingScreen}
 	bonusCardLayout="wide"
 	bonusColors={BONUS_COLORS}
+	bonusCovers={BONUS_COVERS}
 >
 	{#snippet version()}
 		<GameVersion version="0.0.0" />
 	{/snippet}
 	{#snippet bonusArt(betModeData)}
-		<BonusArt {betModeData} />
+		<BonusSymbols {betModeData} />
 	{/snippet}
 	{#snippet gameRules()}
 		<GameInfo />

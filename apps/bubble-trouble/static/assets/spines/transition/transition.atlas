@@ -1,0 +1,24 @@
+transition.webp
+	size: 2048, 1024
+	filter: MipMapLinearLinear, Linear
+glass_cyan
+	bounds: 2, 2, 480, 480
+	offsets: 10, 10, 500, 500
+glass_sky
+	bounds: 486, 2, 480, 480
+	offsets: 10, 10, 500, 500
+glass_mint
+	bounds: 970, 2, 480, 480
+	offsets: 10, 10, 500, 500
+fill_cyan
+	bounds: 1454, 2, 476, 476
+	offsets: 12, 12, 500, 500
+fill_sky
+	bounds: 1454, 482, 476, 476
+	offsets: 12, 12, 500, 500
+fill_mint
+	bounds: 2, 486, 476, 476
+	offsets: 12, 12, 500, 500
+small
+	bounds: 1934, 2, 88, 88
+	offsets: 18, 18, 124, 124

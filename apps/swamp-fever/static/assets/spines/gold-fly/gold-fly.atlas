@@ -1,0 +1,295 @@
+gold-fly.webp
+	size: 1024, 724
+	filter: Linear, Linear
+fx/glint
+	bounds: 375, 202, 128, 128
+fx/mote
+	bounds: 518, 493, 64, 64
+fx/rays
+	bounds: 115, 4, 256, 256
+fx/ring
+	bounds: 507, 202, 128, 128
+gold_fly/abdomen
+	bounds: 375, 4, 183, 194
+gold_fly/aura_abdomen
+	bounds: 758, 466, 62, 65
+gold_fly/aura_feeler_a
+	bounds: 826, 643, 23, 31
+gold_fly/aura_feeler_b
+	bounds: 562, 682, 29, 24
+gold_fly/aura_head
+	bounds: 631, 539, 54, 51
+gold_fly/aura_leg_fl
+	bounds: 399, 494, 29, 57
+gold_fly/aura_leg_fr
+	bounds: 306, 658, 56, 33
+gold_fly/aura_leg_ml
+	bounds: 69, 637, 51, 40
+gold_fly/aura_leg_mr
+	bounds: 949, 635, 46, 41
+gold_fly/aura_leg_rb
+	bounds: 824, 529, 31, 53
+gold_fly/aura_leg_rl
+	bounds: 703, 643, 51, 38
+gold_fly/aura_thorax
+	bounds: 4, 525, 54, 54
+gold_fly/aura_wing_l
+	bounds: 4, 583, 82, 49
+gold_fly/aura_wing_r
+	bounds: 61, 284, 44, 84
+gold_fly/feeler_a
+	bounds: 308, 446, 27, 65
+gold_fly/feeler_b
+	bounds: 568, 644, 57, 34
+gold_fly/gleam_abdomen_02
+	bounds: 913, 680, 27, 27
+gold_fly/gleam_abdomen_03
+	bounds: 580, 596, 42, 44
+gold_fly/gleam_abdomen_04
+	bounds: 339, 494, 56, 59
+gold_fly/gleam_abdomen_05
+	bounds: 342, 422, 66, 68
+gold_fly/gleam_abdomen_06
+	bounds: 936, 370, 77, 79
+gold_fly/gleam_abdomen_07
+	bounds: 358, 334, 80, 84
+gold_fly/gleam_abdomen_08
+	bounds: 442, 334, 81, 83
+gold_fly/gleam_abdomen_09
+	bounds: 231, 372, 73, 77
+gold_fly/gleam_abdomen_10
+	bounds: 869, 453, 66, 67
+gold_fly/gleam_abdomen_11
+	bounds: 77, 522, 56, 56
+gold_fly/gleam_abdomen_12
+	bounds: 315, 611, 44, 43
+gold_fly/gleam_abdomen_13
+	bounds: 625, 682, 23, 22
+gold_fly/gleam_feeler_a_15
+	bounds: 1017, 673, 7, 13
+gold_fly/gleam_feeler_a_16
+	bounds: 290, 678, 12, 29
+gold_fly/gleam_feeler_a_17
+	bounds: 493, 664, 14, 30
+gold_fly/gleam_feeler_a_18
+	bounds: 999, 673, 14, 30
+gold_fly/gleam_feeler_a_19
+	bounds: 686, 678, 12, 29
+gold_fly/gleam_feeler_a_20
+	bounds: 476, 699, 11, 13
+gold_fly/gleam_feeler_b_15
+	bounds: 638, 708, 7, 8
+gold_fly/gleam_feeler_b_16
+	bounds: 382, 697, 24, 14
+gold_fly/gleam_feeler_b_17
+	bounds: 652, 682, 25, 15
+gold_fly/gleam_feeler_b_18
+	bounds: 306, 695, 25, 15
+gold_fly/gleam_feeler_b_19
+	bounds: 652, 701, 25, 13
+gold_fly/gleam_feeler_b_20
+	bounds: 1003, 707, 14, 10
+gold_fly/gleam_head_11
+	bounds: 216, 680, 31, 30
+gold_fly/gleam_head_12
+	bounds: 744, 535, 50, 54
+gold_fly/gleam_head_13
+	bounds: 604, 470, 67, 65
+gold_fly/gleam_head_14
+	bounds: 527, 419, 73, 70
+gold_fly/gleam_head_15
+	bounds: 789, 390, 76, 72
+gold_fly/gleam_head_16
+	bounds: 606, 395, 76, 71
+gold_fly/gleam_head_17
+	bounds: 939, 453, 69, 66
+gold_fly/gleam_head_18
+	bounds: 960, 523, 57, 55
+gold_fly/gleam_head_19
+	bounds: 844, 680, 27, 28
+gold_fly/gleam_leg_fl_10
+	bounds: 534, 699, 11, 12
+gold_fly/gleam_leg_fl_11
+	bounds: 999, 635, 16, 34
+gold_fly/gleam_leg_fl_12
+	bounds: 492, 494, 18, 52
+gold_fly/gleam_leg_fl_13
+	bounds: 77, 455, 21, 63
+gold_fly/gleam_leg_fl_14
+	bounds: 577, 334, 25, 79
+gold_fly/gleam_leg_fl_15
+	bounds: 412, 422, 26, 65
+gold_fly/gleam_leg_fl_16
+	bounds: 921, 584, 23, 46
+gold_fly/gleam_leg_fl_17
+	bounds: 826, 678, 14, 29
+gold_fly/gleam_leg_fl_18
+	bounds: 973, 680, 11, 16
+gold_fly/gleam_leg_fr_10
+	bounds: 625, 708, 9, 9
+gold_fly/gleam_leg_fr_11
+	bounds: 973, 707, 26, 12
+gold_fly/gleam_leg_fr_12
+	bounds: 702, 685, 43, 17
+gold_fly/gleam_leg_fr_13
+	bounds: 758, 684, 57, 20
+gold_fly/gleam_leg_fr_14
+	bounds: 4, 681, 66, 27
+gold_fly/gleam_leg_fr_15
+	bounds: 366, 660, 67, 33
+gold_fly/gleam_leg_fr_16
+	bounds: 437, 664, 52, 31
+gold_fly/gleam_leg_fr_17
+	bounds: 74, 681, 34, 26
+gold_fly/gleam_leg_fr_18
+	bounds: 410, 697, 22, 14
+gold_fly/gleam_leg_fr_19
+	bounds: 773, 708, 10, 7
+gold_fly/gleam_leg_ml_08
+	bounds: 702, 706, 25, 13
+gold_fly/gleam_leg_ml_09
+	bounds: 719, 593, 68, 46
+gold_fly/gleam_leg_ml_10
+	bounds: 631, 594, 68, 46
+gold_fly/gleam_leg_ml_11
+	bounds: 452, 616, 68, 44
+gold_fly/gleam_leg_ml_12
+	bounds: 791, 593, 64, 46
+gold_fly/gleam_leg_ml_13
+	bounds: 524, 616, 40, 43
+gold_fly/gleam_leg_mr_09
+	bounds: 493, 698, 19, 14
+gold_fly/gleam_leg_mr_10
+	bounds: 90, 586, 57, 47
+gold_fly/gleam_leg_mr_11
+	bounds: 960, 582, 58, 49
+gold_fly/gleam_leg_mr_12
+	bounds: 859, 584, 58, 49
+gold_fly/gleam_leg_mr_13
+	bounds: 151, 586, 57, 47
+gold_fly/gleam_leg_mr_14
+	bounds: 124, 637, 40, 40
+gold_fly/gleam_leg_rb_01
+	bounds: 511, 664, 8, 18
+gold_fly/gleam_leg_rb_02
+	bounds: 809, 643, 13, 33
+gold_fly/gleam_leg_rb_03
+	bounds: 921, 634, 24, 42
+gold_fly/gleam_leg_rb_04
+	bounds: 102, 455, 30, 61
+gold_fly/gleam_leg_rb_05
+	bounds: 308, 372, 30, 70
+gold_fly/gleam_leg_rb_06
+	bounds: 689, 539, 26, 51
+gold_fly/gleam_leg_rb_07
+	bounds: 212, 586, 17, 40
+gold_fly/gleam_leg_rb_08
+	bounds: 686, 644, 13, 30
+gold_fly/gleam_leg_rb_09
+	bounds: 549, 699, 9, 10
+gold_fly/gleam_leg_rl_00
+	bounds: 755, 708, 14, 9
+gold_fly/gleam_leg_rl_01
+	bounds: 335, 695, 26, 15
+gold_fly/gleam_leg_rl_02
+	bounds: 875, 680, 34, 28
+gold_fly/gleam_leg_rl_03
+	bounds: 758, 643, 47, 37
+gold_fly/gleam_leg_rl_04
+	bounds: 168, 637, 63, 39
+gold_fly/gleam_leg_rl_05
+	bounds: 629, 644, 53, 34
+gold_fly/gleam_leg_rl_06
+	bounds: 112, 681, 43, 25
+gold_fly/gleam_leg_rl_07
+	bounds: 436, 699, 36, 14
+gold_fly/gleam_leg_rl_08
+	bounds: 731, 706, 20, 11
+gold_fly/gleam_thorax_08
+	bounds: 524, 663, 34, 32
+gold_fly/gleam_thorax_09
+	bounds: 331, 557, 45, 50
+gold_fly/gleam_thorax_10
+	bounds: 675, 470, 65, 65
+gold_fly/gleam_thorax_11
+	bounds: 686, 395, 68, 71
+gold_fly/gleam_thorax_12
+	bounds: 61, 375, 74, 76
+gold_fly/gleam_thorax_13
+	bounds: 442, 421, 72, 69
+gold_fly/gleam_thorax_14
+	bounds: 4, 455, 69, 66
+gold_fly/gleam_thorax_15
+	bounds: 432, 494, 56, 57
+gold_fly/gleam_thorax_16
+	bounds: 235, 637, 37, 39
+gold_fly/gleam_wing_l_01
+	bounds: 516, 699, 14, 14
+gold_fly/gleam_wing_l_02
+	bounds: 251, 680, 35, 30
+gold_fly/gleam_wing_l_03
+	bounds: 859, 637, 52, 39
+gold_fly/gleam_wing_l_04
+	bounds: 380, 610, 68, 46
+gold_fly/gleam_wing_l_05
+	bounds: 399, 555, 83, 51
+gold_fly/gleam_wing_l_06
+	bounds: 865, 524, 91, 56
+gold_fly/gleam_wing_l_07
+	bounds: 137, 526, 93, 56
+gold_fly/gleam_wing_l_08
+	bounds: 234, 526, 93, 55
+gold_fly/gleam_wing_l_09
+	bounds: 486, 561, 90, 51
+gold_fly/gleam_wing_l_10
+	bounds: 234, 585, 77, 48
+gold_fly/gleam_wing_l_11
+	bounds: 4, 636, 61, 41
+gold_fly/gleam_wing_l_12
+	bounds: 168, 680, 44, 31
+gold_fly/gleam_wing_l_13
+	bounds: 595, 682, 26, 24
+gold_fly/gleam_wing_r_03
+	bounds: 944, 680, 25, 27
+gold_fly/gleam_wing_r_04
+	bounds: 586, 539, 41, 53
+gold_fly/gleam_wing_r_05
+	bounds: 173, 373, 50, 74
+gold_fly/gleam_wing_r_06
+	bounds: 4, 284, 53, 90
+gold_fly/gleam_wing_r_07
+	bounds: 173, 264, 54, 105
+gold_fly/gleam_wing_r_08
+	bounds: 952, 152, 54, 110
+gold_fly/gleam_wing_r_09
+	bounds: 115, 264, 54, 107
+gold_fly/gleam_wing_r_10
+	bounds: 952, 266, 51, 100
+gold_fly/gleam_wing_r_11
+	bounds: 527, 334, 46, 81
+gold_fly/gleam_wing_r_12
+	bounds: 824, 466, 37, 59
+gold_fly/gleam_wing_r_13
+	bounds: 276, 637, 26, 37
+gold_fly/gleam_wing_r_14
+	bounds: 365, 697, 13, 15
+gold_fly/head
+	bounds: 843, 4, 154, 144
+gold_fly/leg_fl
+	bounds: 562, 4, 52, 168
+gold_fly/leg_fr
+	bounds: 139, 453, 165, 69
+gold_fly/leg_ml
+	bounds: 639, 295, 146, 96
+gold_fly/leg_mr
+	bounds: 231, 264, 123, 104
+gold_fly/leg_rb
+	bounds: 618, 4, 61, 155
+gold_fly/leg_rl
+	bounds: 789, 295, 143, 91
+gold_fly/thorax
+	bounds: 683, 4, 156, 153
+gold_fly/wing_l
+	bounds: 683, 161, 265, 130
+gold_fly/wing_r
+	bounds: 4, 4, 107, 276

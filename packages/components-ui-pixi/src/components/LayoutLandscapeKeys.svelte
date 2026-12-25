@@ -34,16 +34,22 @@
 	const WELL_HEIGHT = height - (SLAB_LOOK.border * UNIT + SLAB.padding) * 2;
 	const SOUND_WELL = { key: 88, padding: 13, gap: 12 };
 	const BET_KEY = { size: 88, gap: 14 };
-	const BET_ROW = { lift: 22, sliderDrop: 26 };
+	// the bet's label over its amount, above the well's middle, and its slider under them (2026-12-21,
+	// the user: "make the ui here alot better for phone users": the words were 8 px on a phone, the bet's
+	// label squeezed into its row beside the amount)
+	const BET_ROW = { textY: -18, sliderY: 32 };
 	const SLIDER_SCALE = 1.8;
 	// between the wells and the balance and the win
 	const GAP = 28;
 	const TEXT = {
-		amounts: { label: 22, value: 46, gap: 10 },
-		bet: { label: 20, value: 34, gap: 0, row: true },
+		amounts: { label: 30, value: 54, gap: 6 },
+		bet: { label: 24, value: 40, gap: 2 },
 	};
 	const COLUMN = { spin: 290, side: 130 };
 	const MENU_ITEM_SPACING = 120;
+	// the volume sliders over the music and sound keys, this much bigger for a finger (64 x 230 units
+	// otherwise: about 23 x 83 px on a phone)
+	const VOLUME_SLIDER_SCALE = 1.7;
 
 	const keys = theme?.keys;
 	const colors = getKeyColors(keys);
@@ -146,7 +152,9 @@
 				x={x.soundKeys[1]}
 				y={0}
 				bind:value={stateSound.volumeValueMusic}
+				sound="music"
 				buttonSize={SOUND_WELL.key}
+			scale={VOLUME_SLIDER_SCALE}
 				gap={(height - SOUND_WELL.key) * 0.5 + SOUND_WELL.gap}
 			>
 				<Container scale={SOUND_WELL.key / buttonFace}>
@@ -157,7 +165,9 @@
 				x={x.soundKeys[2]}
 				y={0}
 				bind:value={stateSound.volumeValueSoundEffect}
+				sound="effects"
 				buttonSize={SOUND_WELL.key}
+			scale={VOLUME_SLIDER_SCALE}
 				gap={(height - SOUND_WELL.key) * 0.5 + SOUND_WELL.gap}
 			>
 				<Container scale={SOUND_WELL.key / buttonFace}>
@@ -185,12 +195,12 @@
 		<Container x={x.decrease} scale={BET_KEY.size / buttonFace}>
 			{@render props.buttonDecrease({ anchor: 0.5, key: 'square' })}
 		</Container>
-		<Container x={x.betLeft} y={-BET_ROW.lift}>
+		<Container x={x.betLeft + x.betWidth * 0.5} y={BET_ROW.textY}>
 			{@render props.amountBet({
-				plain: { width: x.betWidth, align: 'left', keys: TEXT.bet },
+				plain: { width: x.betWidth, align: 'center', keys: TEXT.bet },
 			})}
 		</Container>
-		<Container x={x.betLeft} y={BET_ROW.sliderDrop} scale={SLIDER_SCALE}>
+		<Container x={x.betLeft} y={BET_ROW.sliderY} scale={SLIDER_SCALE}>
 			<UiBetSlider
 				x={0}
 				y={0}

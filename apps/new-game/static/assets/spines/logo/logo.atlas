@@ -1,0 +1,39 @@
+logo.webp
+	size: 2048, 1024
+	filter: MipMapLinearLinear, Linear
+logo/letter_A1
+	bounds: 544, 477, 159, 217
+logo/letter_A2
+	bounds: 847, 477, 159, 211
+logo/letter_C
+	bounds: 382, 477, 158, 219
+logo/letter_H
+	bounds: 847, 692, 137, 211
+logo/letter_I
+	bounds: 4, 477, 124, 229
+logo/letter_M1
+	bounds: 1732, 438, 246, 258
+logo/letter_M2
+	bounds: 1510, 438, 218, 265
+logo/letter_M3
+	bounds: 132, 477, 246, 229
+logo/letter_N
+	bounds: 544, 698, 165, 207
+logo/letter_O1
+	bounds: 382, 700, 132, 192
+logo/letter_O2
+	bounds: 713, 697, 127, 193
+logo/letter_R
+	bounds: 707, 477, 136, 216
+logo/letter_S1
+	bounds: 1117, 464, 157, 249
+logo/letter_S2
+	bounds: 1278, 464, 158, 231
+logo/letter_U
+	bounds: 1278, 699, 131, 198
+logo/mushroom_L
+	bounds: 1117, 4, 389, 456
+logo/mushroom_R
+	bounds: 1510, 4, 387, 430
+logo/plaque
+	bounds: 4, 4, 1109, 469

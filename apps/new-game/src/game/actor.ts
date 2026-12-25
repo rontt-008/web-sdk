@@ -23,7 +23,10 @@ const primaryMachines = createPrimaryMachines<Bet>({
 	onNewGameStart: async () => {
 		if ((stateBet.isTurbo && stateXstateDerived.isAutoBetting()) || stateBet.isSpaceHold) return;
 		stateBet.winBookEventAmount = 0;
-		await stateGameDerived.enhancedBoard.preSpin({
+		// The old set starts falling out as Spin is pressed, and the round is asked for at the same time: not
+		// once it has all fallen out (as in Snow Blind, whose user found the empty board's wait for the
+		// server's answer too long; the spin itself waits for every reel to be empty before the new set drops in)
+		stateGameDerived.enhancedBoard.preSpin({
 			paddingBoard: config.paddingReels[stateGame.gameType],
 		});
 	},

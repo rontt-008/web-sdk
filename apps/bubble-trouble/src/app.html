@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>Bubble Trouble</title>
+		<link rel="icon" href="%sveltekit.assets%/favicon.svg" />
+		<!-- no zooming (a double tap on a phone zooms otherwise, guideline 223) -->
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+		/>
+		%sveltekit.head%
+		<!-- the page never scrolls: the game fills the window exactly; and nothing is loaded from
+		other hosts (games are served as static files only): the UI falls back to the device's font -->
+		<style>
+			html {
+				overflow: hidden;
+				height: 100%;
+				overscroll-behavior: none;
+			}
+			/* a finger dragged on the game is the game's (the volume and bet sliders), never a page scroll:
+			   with the SDK's `manipulation` on the canvas the browser took the drag over after a few px and
+			   the slider stopped following (the user, 2026-12-21, of phones: "it doesnt let you slide the
+			   slider"). The page doesn't scroll anyway; no double tap zoom either (guideline 223) */
+			canvas {
+				display: block;
+				touch-action: none !important;
+			}
+		</style>
+	</head>
+	<body
+		style="
+			margin: 0;
+			padding: 0;
+			overflow: hidden;
+			height: 100%;
+			touch-action: manipulation;
+			background-color: black;
+		"
+	>
+		<div>%sveltekit.body%</div>
+	</body>
+</html>

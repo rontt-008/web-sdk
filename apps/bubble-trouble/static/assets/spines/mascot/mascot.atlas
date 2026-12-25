@@ -1,0 +1,1863 @@
+mascot.webp
+	size: 2048, 3728
+	filter: MipMapLinearLinear, Linear
+body
+	bounds: 4, 4, 840, 720
+brow_L
+	bounds: 1204, 3272, 162, 78
+brow_R
+	bounds: 1455, 2680, 214, 84
+bubble_1_0
+	bounds: 240, 2589, 88, 88
+bubble_1_1
+	bounds: 332, 2589, 88, 88
+bubble_1_2
+	bounds: 4, 2592, 88, 88
+bubble_1_3
+	bounds: 1871, 2660, 88, 88
+bubble_1_4
+	bounds: 1271, 2674, 88, 88
+bubble_1_5
+	bounds: 1363, 2674, 88, 88
+bubble_2_0
+	bounds: 1245, 3354, 64, 64
+bubble_2_1
+	bounds: 1527, 3420, 64, 64
+bubble_2_2
+	bounds: 1595, 3420, 64, 64
+bubble_2_3
+	bounds: 1663, 3420, 64, 64
+bubble_2_4
+	bounds: 1731, 3420, 64, 64
+bubble_2_5
+	bounds: 1799, 3420, 64, 64
+bubble_3_0
+	bounds: 843, 1135, 132, 132
+bubble_3_1
+	bounds: 979, 1135, 132, 132
+bubble_3_2
+	bounds: 843, 1271, 132, 132
+bubble_3_3
+	bounds: 979, 1271, 132, 132
+bubble_3_4
+	bounds: 1115, 1275, 132, 132
+bubble_3_5
+	bounds: 1251, 1275, 132, 132
+bubble_4_0
+	bounds: 1963, 2660, 80, 80
+bubble_4_1
+	bounds: 240, 2681, 80, 80
+bubble_4_2
+	bounds: 324, 2681, 80, 80
+bubble_4_3
+	bounds: 840, 2681, 80, 80
+bubble_4_4
+	bounds: 924, 2681, 80, 80
+bubble_4_5
+	bounds: 1008, 2681, 80, 80
+bubble_5_0
+	bounds: 4, 3426, 60, 60
+bubble_5_1
+	bounds: 999, 3426, 60, 60
+bubble_5_2
+	bounds: 1063, 3426, 60, 60
+bubble_5_3
+	bounds: 410, 3430, 60, 60
+bubble_5_4
+	bounds: 474, 3430, 60, 60
+bubble_5_5
+	bounds: 538, 3430, 60, 60
+bubble_6_0
+	bounds: 248, 3601, 44, 44
+bubble_6_1
+	bounds: 296, 3601, 44, 44
+bubble_6_2
+	bounds: 846, 3601, 44, 44
+bubble_6_3
+	bounds: 894, 3601, 44, 44
+bubble_6_4
+	bounds: 1838, 3601, 44, 44
+bubble_6_5
+	bounds: 1886, 3601, 44, 44
+bubble_7_0
+	bounds: 1370, 3272, 76, 76
+bubble_7_1
+	bounds: 470, 3273, 76, 76
+bubble_7_2
+	bounds: 550, 3273, 76, 76
+bubble_7_3
+	bounds: 1587, 3340, 76, 76
+bubble_7_4
+	bounds: 1667, 3340, 76, 76
+bubble_7_5
+	bounds: 1747, 3340, 76, 76
+bubble_8_0
+	bounds: 668, 3551, 48, 48
+bubble_8_1
+	bounds: 720, 3551, 48, 48
+bubble_8_2
+	bounds: 146, 3598, 48, 48
+bubble_8_3
+	bounds: 963, 3599, 48, 48
+bubble_8_4
+	bounds: 1475, 3599, 48, 48
+bubble_8_5
+	bounds: 1527, 3599, 48, 48
+far_fin
+	bounds: 1170, 783, 136, 182
+foam_back_0
+	bounds: 247, 3430, 159, 61
+foam_back_1
+	bounds: 424, 2675, 196, 88
+foam_back_10
+	bounds: 848, 551, 318, 231
+foam_back_11
+	bounds: 1605, 527, 323, 234
+foam_back_12
+	bounds: 1270, 308, 331, 235
+foam_back_13
+	bounds: 848, 312, 331, 235
+foam_back_14
+	bounds: 165, 728, 333, 223
+foam_back_15
+	bounds: 502, 728, 333, 222
+foam_back_16
+	bounds: 4, 1127, 459, 146
+foam_back_17
+	bounds: 1540, 1127, 435, 144
+foam_back_18
+	bounds: 467, 1133, 372, 144
+foam_back_19
+	bounds: 1824, 272, 195, 243
+foam_back_2
+	bounds: 1720, 2373, 241, 103
+foam_back_20
+	bounds: 1183, 547, 193, 232
+foam_back_21
+	bounds: 1380, 547, 159, 232
+foam_back_22
+	bounds: 4, 728, 157, 225
+foam_back_23
+	bounds: 1543, 765, 153, 212
+foam_back_24
+	bounds: 410, 3494, 361, 53
+foam_back_25
+	bounds: 1579, 3599, 255, 48
+foam_back_26
+	bounds: 4, 3603, 118, 44
+foam_back_27
+	bounds: 831, 3494, 57, 51
+foam_back_28
+	bounds: 750, 3690, 23, 33
+foam_back_3
+	bounds: 1785, 1801, 252, 118
+foam_back_4
+	bounds: 1387, 1275, 275, 131
+foam_back_5
+	bounds: 1235, 1130, 289, 141
+foam_back_6
+	bounds: 165, 955, 299, 168
+foam_back_7
+	bounds: 1700, 954, 320, 169
+foam_back_8
+	bounds: 502, 954, 327, 175
+foam_back_9
+	bounds: 1700, 765, 338, 185
+foam_front_0
+	bounds: 1965, 2373, 52, 94
+foam_front_1
+	bounds: 470, 3353, 150, 73
+foam_front_10
+	bounds: 848, 4, 142, 304
+foam_front_11
+	bounds: 963, 969, 268, 162
+foam_front_12
+	bounds: 994, 4, 143, 302
+foam_front_13
+	bounds: 1141, 4, 125, 302
+foam_front_14
+	bounds: 1310, 967, 226, 159
+foam_front_15
+	bounds: 1374, 1802, 232, 115
+foam_front_16
+	bounds: 529, 2380, 210, 103
+foam_front_17
+	bounds: 624, 2681, 212, 84
+foam_front_18
+	bounds: 1673, 2680, 144, 82
+foam_front_19
+	bounds: 1162, 2676, 93, 87
+foam_front_2
+	bounds: 1434, 783, 88, 172
+foam_front_20
+	bounds: 1148, 3354, 93, 66
+foam_front_21
+	bounds: 1015, 3650, 130, 37
+foam_front_22
+	bounds: 1965, 2471, 40, 91
+foam_front_23
+	bounds: 1014, 3691, 77, 24
+foam_front_24
+	bounds: 1207, 3691, 29, 21
+foam_front_25
+	bounds: 994, 3690, 16, 29
+foam_front_26
+	bounds: 1240, 3691, 11, 21
+foam_front_3
+	bounds: 1932, 519, 101, 217
+foam_front_4
+	bounds: 1692, 286, 112, 237
+foam_front_5
+	bounds: 1824, 4, 121, 264
+foam_front_6
+	bounds: 1692, 4, 128, 278
+foam_front_7
+	bounds: 1555, 4, 133, 290
+foam_front_8
+	bounds: 1414, 4, 137, 295
+foam_front_9
+	bounds: 1270, 4, 140, 300
+glint_0
+	bounds: 96, 2683, 80, 80
+hook_0
+	bounds: 1310, 783, 120, 180
+hook_1
+	bounds: 839, 786, 120, 180
+hooked_eye_L_01
+	bounds: 985, 1931, 101, 107
+hooked_eye_L_02
+	bounds: 1670, 1931, 101, 107
+hooked_eye_L_03
+	bounds: 1090, 2039, 101, 107
+hooked_eye_L_04
+	bounds: 1195, 2039, 101, 107
+hooked_eye_L_05
+	bounds: 1300, 2039, 101, 107
+hooked_eye_L_06
+	bounds: 384, 2041, 101, 107
+hooked_eye_L_07
+	bounds: 489, 2041, 101, 107
+hooked_eye_L_08
+	bounds: 594, 2041, 101, 107
+hooked_eye_L_09
+	bounds: 1775, 2041, 101, 107
+hooked_eye_L_10
+	bounds: 1880, 2041, 101, 107
+hooked_eye_L_11
+	bounds: 985, 2042, 101, 107
+hooked_eye_L_12
+	bounds: 1670, 2042, 101, 107
+hooked_eye_L_13
+	bounds: 194, 2049, 101, 107
+hooked_eye_L_14
+	bounds: 699, 2049, 101, 107
+hooked_eye_L_15
+	bounds: 804, 2049, 101, 107
+hooked_eye_L_16
+	bounds: 1405, 2049, 101, 107
+hooked_eye_L_17
+	bounds: 1510, 2049, 101, 107
+hooked_eye_L_18
+	bounds: 1090, 2150, 101, 107
+hooked_eye_L_19
+	bounds: 1195, 2150, 101, 107
+hooked_eye_L_20
+	bounds: 1300, 2150, 101, 107
+hooked_eye_L_21
+	bounds: 299, 2152, 101, 107
+hooked_eye_L_22
+	bounds: 404, 2152, 101, 107
+hooked_eye_L_23
+	bounds: 509, 2152, 101, 107
+hooked_eye_L_24
+	bounds: 1775, 2152, 101, 107
+hooked_eye_L_25
+	bounds: 1880, 2152, 101, 107
+hooked_eye_L_26
+	bounds: 909, 2153, 101, 107
+hooked_eye_L_27
+	bounds: 1615, 2153, 101, 107
+hooked_eye_L_28
+	bounds: 4, 2157, 101, 107
+hooked_eye_R_01
+	bounds: 1666, 1275, 133, 128
+hooked_eye_R_02
+	bounds: 1803, 1275, 133, 128
+hooked_eye_R_03
+	bounds: 4, 1277, 133, 128
+hooked_eye_R_04
+	bounds: 141, 1277, 133, 128
+hooked_eye_R_05
+	bounds: 278, 1277, 133, 128
+hooked_eye_R_06
+	bounds: 415, 1281, 133, 128
+hooked_eye_R_07
+	bounds: 552, 1281, 133, 128
+hooked_eye_R_08
+	bounds: 689, 1281, 133, 128
+hooked_eye_R_09
+	bounds: 826, 1407, 133, 128
+hooked_eye_R_10
+	bounds: 963, 1407, 133, 128
+hooked_eye_R_11
+	bounds: 1666, 1407, 133, 128
+hooked_eye_R_12
+	bounds: 1803, 1407, 133, 128
+hooked_eye_R_13
+	bounds: 4, 1409, 133, 128
+hooked_eye_R_14
+	bounds: 141, 1409, 133, 128
+hooked_eye_R_15
+	bounds: 278, 1409, 133, 128
+hooked_eye_R_16
+	bounds: 1387, 1410, 133, 128
+hooked_eye_R_17
+	bounds: 1524, 1410, 133, 128
+hooked_eye_R_18
+	bounds: 1100, 1411, 133, 128
+hooked_eye_R_19
+	bounds: 1237, 1411, 133, 128
+hooked_eye_R_20
+	bounds: 415, 1413, 133, 128
+hooked_eye_R_21
+	bounds: 552, 1413, 133, 128
+hooked_eye_R_22
+	bounds: 689, 1413, 133, 128
+hooked_eye_R_23
+	bounds: 826, 1539, 133, 128
+hooked_eye_R_24
+	bounds: 963, 1539, 133, 128
+hooked_eye_R_25
+	bounds: 1661, 1539, 133, 128
+hooked_eye_R_26
+	bounds: 1798, 1539, 133, 128
+hooked_eye_R_27
+	bounds: 4, 1541, 133, 128
+hooked_eye_R_28
+	bounds: 141, 1541, 133, 128
+hooked_mouth_00
+	bounds: 1331, 2486, 86, 90
+hooked_mouth_01
+	bounds: 1421, 2486, 86, 90
+hooked_mouth_02
+	bounds: 442, 2487, 86, 90
+hooked_mouth_03
+	bounds: 532, 2487, 86, 90
+hooked_mouth_04
+	bounds: 622, 2487, 86, 90
+hooked_mouth_05
+	bounds: 1960, 2566, 86, 90
+hooked_mouth_06
+	bounds: 1331, 2580, 86, 90
+hooked_mouth_07
+	bounds: 1421, 2580, 86, 90
+hooked_mouth_08
+	bounds: 442, 2581, 86, 90
+hooked_mouth_09
+	bounds: 532, 2581, 86, 90
+hooked_mouth_10
+	bounds: 622, 2581, 86, 90
+hooked_mouth_11
+	bounds: 1181, 2582, 86, 90
+hooked_mouth_12
+	bounds: 712, 2586, 86, 90
+hooked_mouth_13
+	bounds: 1511, 2586, 86, 90
+hooked_mouth_14
+	bounds: 1601, 2586, 86, 90
+hooked_mouth_15
+	bounds: 1691, 2586, 86, 90
+hooked_mouth_16
+	bounds: 1781, 2586, 86, 90
+hooked_mouth_17
+	bounds: 802, 2587, 86, 90
+hooked_mouth_18
+	bounds: 892, 2587, 86, 90
+hooked_mouth_19
+	bounds: 982, 2587, 86, 90
+hooked_mouth_20
+	bounds: 1072, 2587, 86, 90
+hooked_mouth_21
+	bounds: 150, 2589, 86, 90
+hooked_pupil_L
+	bounds: 1312, 3432, 60, 58
+hooked_pupil_R
+	bounds: 1514, 3488, 68, 54
+hooked_skin_01
+	bounds: 1149, 3650, 117, 37
+hooked_skin_02
+	bounds: 1270, 3650, 117, 37
+hooked_skin_03
+	bounds: 4, 3651, 117, 37
+hooked_skin_04
+	bounds: 125, 3651, 117, 37
+hooked_skin_05
+	bounds: 629, 3651, 117, 37
+hooked_skin_06
+	bounds: 1391, 3651, 117, 37
+hooked_skin_07
+	bounds: 1512, 3651, 117, 37
+hooked_skin_08
+	bounds: 1633, 3651, 117, 37
+lid_L_01
+	bounds: 743, 2374, 142, 102
+lid_L_02
+	bounds: 1539, 2374, 142, 102
+lid_L_03
+	bounds: 4, 2380, 142, 102
+lid_L_04
+	bounds: 1230, 2380, 142, 102
+lid_L_05
+	bounds: 1376, 2380, 142, 102
+lid_L_06
+	bounds: 743, 2480, 142, 102
+lid_L_07
+	bounds: 1522, 2480, 142, 102
+lid_L_08
+	bounds: 1668, 2480, 142, 102
+lid_L_09
+	bounds: 1814, 2480, 142, 102
+lid_L_10
+	bounds: 889, 2481, 142, 102
+lid_L_11
+	bounds: 1035, 2481, 142, 102
+lid_L_12
+	bounds: 150, 2483, 142, 102
+lid_L_13
+	bounds: 296, 2483, 142, 102
+lid_L_14
+	bounds: 4, 2486, 142, 102
+lid_R_01
+	bounds: 4, 1803, 186, 114
+lid_R_02
+	bounds: 1100, 1803, 186, 114
+lid_R_03
+	bounds: 415, 1805, 186, 114
+lid_R_04
+	bounds: 605, 1805, 186, 114
+lid_R_05
+	bounds: 4, 1921, 186, 114
+lid_R_06
+	bounds: 1100, 1921, 186, 114
+lid_R_07
+	bounds: 1290, 1921, 186, 114
+lid_R_08
+	bounds: 415, 1923, 186, 114
+lid_R_09
+	bounds: 605, 1923, 186, 114
+lid_R_10
+	bounds: 1785, 1923, 186, 114
+lid_R_11
+	bounds: 194, 1931, 186, 114
+lid_R_12
+	bounds: 795, 1931, 186, 114
+lid_R_13
+	bounds: 1480, 1931, 186, 114
+lid_R_14
+	bounds: 4, 2039, 186, 114
+line
+	bounds: 1255, 3691, 14, 6
+lip
+	bounds: 857, 3649, 96, 40
+mouth_00
+	bounds: 1821, 2752, 96, 80
+mouth_01
+	bounds: 1921, 2752, 96, 80
+mouth_02
+	bounds: 180, 2765, 96, 80
+mouth_03
+	bounds: 280, 2765, 96, 80
+mouth_04
+	bounds: 840, 2765, 96, 80
+mouth_05
+	bounds: 940, 2765, 96, 80
+mouth_06
+	bounds: 1040, 2765, 96, 80
+mouth_07
+	bounds: 1259, 2766, 96, 80
+mouth_08
+	bounds: 1673, 2766, 96, 80
+mouth_09
+	bounds: 4, 2767, 96, 80
+mouth_10
+	bounds: 380, 2767, 96, 80
+mouth_100
+	bounds: 480, 2767, 96, 80
+mouth_101
+	bounds: 1140, 2767, 96, 80
+mouth_102
+	bounds: 1359, 2768, 96, 80
+mouth_103
+	bounds: 1459, 2768, 96, 80
+mouth_104
+	bounds: 1559, 2768, 96, 80
+mouth_105
+	bounds: 580, 2769, 96, 80
+mouth_106
+	bounds: 680, 2769, 96, 80
+mouth_107
+	bounds: 1773, 2836, 96, 80
+mouth_108
+	bounds: 1873, 2836, 96, 80
+mouth_109
+	bounds: 104, 2849, 96, 80
+mouth_11
+	bounds: 204, 2849, 96, 80
+mouth_110
+	bounds: 780, 2849, 96, 80
+mouth_111
+	bounds: 880, 2849, 96, 80
+mouth_112
+	bounds: 980, 2849, 96, 80
+mouth_113
+	bounds: 1240, 2850, 96, 80
+mouth_114
+	bounds: 1659, 2850, 96, 80
+mouth_115
+	bounds: 4, 2851, 96, 80
+mouth_116
+	bounds: 304, 2851, 96, 80
+mouth_117
+	bounds: 404, 2851, 96, 80
+mouth_118
+	bounds: 1080, 2851, 96, 80
+mouth_119
+	bounds: 1340, 2852, 96, 80
+mouth_12
+	bounds: 1440, 2852, 96, 80
+mouth_120
+	bounds: 1540, 2852, 96, 80
+mouth_121
+	bounds: 504, 2853, 96, 80
+mouth_13
+	bounds: 604, 2853, 96, 80
+mouth_14
+	bounds: 1759, 2920, 96, 80
+mouth_15
+	bounds: 1859, 2920, 96, 80
+mouth_16
+	bounds: 104, 2933, 96, 80
+mouth_17
+	bounds: 204, 2933, 96, 80
+mouth_18
+	bounds: 704, 2933, 96, 80
+mouth_19
+	bounds: 804, 2933, 96, 80
+mouth_20
+	bounds: 904, 2933, 96, 80
+mouth_21
+	bounds: 1180, 2934, 96, 80
+mouth_22
+	bounds: 1640, 2934, 96, 80
+mouth_23
+	bounds: 4, 2935, 96, 80
+mouth_24
+	bounds: 304, 2935, 96, 80
+mouth_25
+	bounds: 404, 2935, 96, 80
+mouth_26
+	bounds: 1004, 2935, 96, 80
+mouth_27
+	bounds: 1280, 2936, 96, 80
+mouth_28
+	bounds: 1380, 2936, 96, 80
+mouth_29
+	bounds: 1480, 2936, 96, 80
+mouth_30
+	bounds: 504, 2937, 96, 80
+mouth_31
+	bounds: 604, 2937, 96, 80
+mouth_32
+	bounds: 1740, 3004, 96, 80
+mouth_33
+	bounds: 1840, 3004, 96, 80
+mouth_34
+	bounds: 1940, 3004, 96, 80
+mouth_35
+	bounds: 104, 3017, 96, 80
+mouth_36
+	bounds: 204, 3017, 96, 80
+mouth_37
+	bounds: 704, 3017, 96, 80
+mouth_38
+	bounds: 804, 3017, 96, 80
+mouth_39
+	bounds: 904, 3017, 96, 80
+mouth_40
+	bounds: 1104, 3018, 96, 80
+mouth_41
+	bounds: 1580, 3018, 96, 80
+mouth_42
+	bounds: 4, 3019, 96, 80
+mouth_43
+	bounds: 304, 3019, 96, 80
+mouth_44
+	bounds: 404, 3019, 96, 80
+mouth_45
+	bounds: 1004, 3019, 96, 80
+mouth_46
+	bounds: 1204, 3020, 96, 80
+mouth_47
+	bounds: 1304, 3020, 96, 80
+mouth_48
+	bounds: 1404, 3020, 96, 80
+mouth_49
+	bounds: 504, 3021, 96, 80
+mouth_50
+	bounds: 604, 3021, 96, 80
+mouth_51
+	bounds: 1680, 3088, 96, 80
+mouth_52
+	bounds: 1780, 3088, 96, 80
+mouth_53
+	bounds: 1880, 3088, 96, 80
+mouth_54
+	bounds: 104, 3101, 96, 80
+mouth_55
+	bounds: 204, 3101, 96, 80
+mouth_56
+	bounds: 704, 3101, 96, 80
+mouth_57
+	bounds: 804, 3101, 96, 80
+mouth_58
+	bounds: 904, 3101, 96, 80
+mouth_59
+	bounds: 1104, 3102, 96, 80
+mouth_60
+	bounds: 1504, 3102, 96, 80
+mouth_61
+	bounds: 4, 3103, 96, 80
+mouth_62
+	bounds: 304, 3103, 96, 80
+mouth_63
+	bounds: 404, 3103, 96, 80
+mouth_64
+	bounds: 1004, 3103, 96, 80
+mouth_65
+	bounds: 1204, 3104, 96, 80
+mouth_66
+	bounds: 1304, 3104, 96, 80
+mouth_67
+	bounds: 1404, 3104, 96, 80
+mouth_68
+	bounds: 504, 3105, 96, 80
+mouth_69
+	bounds: 604, 3105, 96, 80
+mouth_70
+	bounds: 1604, 3172, 96, 80
+mouth_71
+	bounds: 1704, 3172, 96, 80
+mouth_72
+	bounds: 1804, 3172, 96, 80
+mouth_73
+	bounds: 1904, 3172, 96, 80
+mouth_74
+	bounds: 104, 3185, 96, 80
+mouth_75
+	bounds: 204, 3185, 96, 80
+mouth_76
+	bounds: 704, 3185, 96, 80
+mouth_77
+	bounds: 804, 3185, 96, 80
+mouth_78
+	bounds: 904, 3185, 96, 80
+mouth_79
+	bounds: 1104, 3186, 96, 80
+mouth_80
+	bounds: 1504, 3186, 96, 80
+mouth_81
+	bounds: 4, 3187, 96, 80
+mouth_82
+	bounds: 304, 3187, 96, 80
+mouth_83
+	bounds: 404, 3187, 96, 80
+mouth_84
+	bounds: 1004, 3187, 96, 80
+mouth_85
+	bounds: 1204, 3188, 96, 80
+mouth_86
+	bounds: 1304, 3188, 96, 80
+mouth_87
+	bounds: 1404, 3188, 96, 80
+mouth_88
+	bounds: 504, 3189, 96, 80
+mouth_89
+	bounds: 604, 3189, 96, 80
+mouth_90
+	bounds: 1604, 3256, 96, 80
+mouth_91
+	bounds: 1704, 3256, 96, 80
+mouth_92
+	bounds: 1804, 3256, 96, 80
+mouth_93
+	bounds: 1904, 3256, 96, 80
+mouth_94
+	bounds: 104, 3269, 96, 80
+mouth_95
+	bounds: 204, 3269, 96, 80
+mouth_96
+	bounds: 704, 3269, 96, 80
+mouth_97
+	bounds: 804, 3269, 96, 80
+mouth_98
+	bounds: 904, 3269, 96, 80
+mouth_99
+	bounds: 1104, 3270, 96, 80
+near_fin
+	bounds: 4, 957, 146, 148
+pupil_L
+	bounds: 602, 3430, 60, 60
+pupil_R
+	bounds: 1376, 3432, 68, 58
+ring_L
+	bounds: 1181, 2486, 146, 92
+ring_R
+	bounds: 614, 2160, 192, 106
+splashed_eye_L_01
+	bounds: 109, 2160, 101, 106
+splashed_eye_L_02
+	bounds: 1405, 2160, 101, 106
+splashed_eye_L_03
+	bounds: 1510, 2160, 101, 106
+splashed_eye_L_04
+	bounds: 1014, 2261, 101, 106
+splashed_eye_L_05
+	bounds: 1119, 2261, 101, 106
+splashed_eye_L_06
+	bounds: 1224, 2261, 101, 106
+splashed_eye_L_07
+	bounds: 214, 2263, 101, 106
+splashed_eye_L_08
+	bounds: 319, 2263, 101, 106
+splashed_eye_L_09
+	bounds: 424, 2263, 101, 106
+splashed_eye_L_10
+	bounds: 1720, 2263, 101, 106
+splashed_eye_L_11
+	bounds: 1825, 2263, 101, 106
+splashed_eye_L_12
+	bounds: 1930, 2263, 101, 106
+splashed_eye_L_13
+	bounds: 810, 2264, 101, 106
+splashed_eye_L_14
+	bounds: 1615, 2264, 101, 106
+splashed_eye_L_15
+	bounds: 4, 2268, 101, 106
+splashed_eye_L_16
+	bounds: 109, 2270, 101, 106
+splashed_eye_L_17
+	bounds: 529, 2270, 101, 106
+splashed_eye_L_18
+	bounds: 634, 2270, 101, 106
+splashed_eye_L_19
+	bounds: 1329, 2270, 101, 106
+splashed_eye_L_20
+	bounds: 1434, 2270, 101, 106
+splashed_eye_L_21
+	bounds: 915, 2371, 101, 106
+splashed_eye_L_22
+	bounds: 1020, 2371, 101, 106
+splashed_eye_L_23
+	bounds: 1125, 2371, 101, 106
+splashed_eye_L_24
+	bounds: 214, 2373, 101, 106
+splashed_eye_L_25
+	bounds: 319, 2373, 101, 106
+splashed_eye_L_26
+	bounds: 424, 2373, 101, 106
+splashed_eye_R_01
+	bounds: 278, 1541, 133, 126
+splashed_eye_R_02
+	bounds: 1374, 1542, 133, 126
+splashed_eye_R_03
+	bounds: 1511, 1542, 133, 126
+splashed_eye_R_04
+	bounds: 1100, 1543, 133, 126
+splashed_eye_R_05
+	bounds: 1237, 1543, 133, 126
+splashed_eye_R_06
+	bounds: 415, 1545, 133, 126
+splashed_eye_R_07
+	bounds: 552, 1545, 133, 126
+splashed_eye_R_08
+	bounds: 689, 1545, 133, 126
+splashed_eye_R_09
+	bounds: 278, 1671, 133, 126
+splashed_eye_R_10
+	bounds: 826, 1671, 133, 126
+splashed_eye_R_11
+	bounds: 963, 1671, 133, 126
+splashed_eye_R_12
+	bounds: 1648, 1671, 133, 126
+splashed_eye_R_13
+	bounds: 1785, 1671, 133, 126
+splashed_eye_R_14
+	bounds: 1374, 1672, 133, 126
+splashed_eye_R_15
+	bounds: 1511, 1672, 133, 126
+splashed_eye_R_16
+	bounds: 4, 1673, 133, 126
+splashed_eye_R_17
+	bounds: 141, 1673, 133, 126
+splashed_eye_R_18
+	bounds: 1100, 1673, 133, 126
+splashed_eye_R_19
+	bounds: 1237, 1673, 133, 126
+splashed_eye_R_20
+	bounds: 415, 1675, 133, 126
+splashed_eye_R_21
+	bounds: 552, 1675, 133, 126
+splashed_eye_R_22
+	bounds: 689, 1675, 133, 126
+splashed_eye_R_23
+	bounds: 278, 1801, 133, 126
+splashed_eye_R_24
+	bounds: 826, 1801, 133, 126
+splashed_eye_R_25
+	bounds: 963, 1801, 133, 126
+splashed_eye_R_26
+	bounds: 1648, 1801, 133, 126
+splashed_mouth_00
+	bounds: 247, 3354, 98, 72
+splashed_mouth_01
+	bounds: 1273, 3494, 67, 49
+splashed_mouth_02
+	bounds: 1344, 3494, 67, 49
+splashed_mouth_03
+	bounds: 1415, 3494, 67, 49
+splashed_mouth_04
+	bounds: 246, 3495, 67, 49
+splashed_mouth_05
+	bounds: 317, 3495, 67, 49
+splashed_mouth_06
+	bounds: 172, 3545, 67, 49
+splashed_mouth_07
+	bounds: 978, 3546, 67, 49
+splashed_mouth_08
+	bounds: 1486, 3546, 67, 49
+splashed_mouth_09
+	bounds: 1557, 3546, 67, 49
+splashed_mouth_10
+	bounds: 1628, 3546, 67, 49
+splashed_mouth_11
+	bounds: 1699, 3546, 67, 49
+splashed_mouth_12
+	bounds: 1770, 3546, 67, 49
+splashed_mouth_13
+	bounds: 1049, 3547, 67, 49
+splashed_mouth_14
+	bounds: 1120, 3547, 67, 49
+splashed_mouth_15
+	bounds: 1191, 3547, 67, 49
+splashed_mouth_16
+	bounds: 1262, 3547, 67, 49
+splashed_mouth_17
+	bounds: 1333, 3547, 67, 49
+splashed_mouth_18
+	bounds: 1404, 3547, 67, 49
+splashed_mouth_19
+	bounds: 243, 3548, 67, 49
+splashed_mouth_20
+	bounds: 314, 3548, 67, 49
+splashed_mouth_21
+	bounds: 892, 3548, 67, 49
+splashed_mouth_22
+	bounds: 1841, 3548, 67, 49
+splashed_mouth_23
+	bounds: 1912, 3548, 67, 49
+splashed_mouth_24
+	bounds: 4, 3550, 67, 49
+splashed_mouth_25
+	bounds: 75, 3550, 67, 49
+splashed_mouth_26
+	bounds: 775, 3550, 67, 49
+splashed_mouth_27
+	bounds: 385, 3551, 67, 49
+spray_10_0
+	bounds: 624, 3353, 73, 73
+spray_10_1
+	bounds: 701, 3353, 73, 73
+spray_10_2
+	bounds: 778, 3353, 73, 73
+spray_10_3
+	bounds: 855, 3353, 73, 73
+spray_10_4
+	bounds: 1450, 3353, 73, 73
+spray_15_0
+	bounds: 190, 3433, 52, 52
+spray_15_1
+	bounds: 190, 3489, 52, 52
+spray_15_2
+	bounds: 4, 3490, 52, 52
+spray_15_3
+	bounds: 999, 3490, 52, 52
+spray_15_4
+	bounds: 1055, 3490, 52, 52
+spray_18_0
+	bounds: 666, 3430, 60, 60
+spray_18_1
+	bounds: 730, 3430, 60, 60
+spray_18_2
+	bounds: 794, 3430, 60, 60
+spray_18_3
+	bounds: 858, 3430, 60, 60
+spray_18_4
+	bounds: 1450, 3430, 60, 60
+spray_20_0
+	bounds: 1934, 3601, 44, 44
+spray_20_1
+	bounds: 1982, 3601, 44, 44
+spray_20_2
+	bounds: 668, 3603, 44, 44
+spray_20_3
+	bounds: 716, 3603, 44, 44
+spray_20_4
+	bounds: 764, 3603, 44, 44
+spray_5_0
+	bounds: 1504, 3270, 79, 79
+spray_5_1
+	bounds: 4, 3271, 79, 79
+spray_5_2
+	bounds: 304, 3271, 79, 79
+spray_5_3
+	bounds: 387, 3271, 79, 79
+spray_5_4
+	bounds: 1004, 3271, 79, 79
+spray_6_0
+	bounds: 1015, 3600, 46, 46
+spray_6_1
+	bounds: 1065, 3600, 46, 46
+spray_6_2
+	bounds: 1115, 3600, 46, 46
+spray_6_3
+	bounds: 1165, 3600, 46, 46
+spray_6_4
+	bounds: 1215, 3600, 46, 46
+spray_9_0
+	bounds: 1983, 3548, 49, 49
+spray_9_1
+	bounds: 456, 3551, 49, 49
+spray_9_2
+	bounds: 509, 3551, 49, 49
+spray_9_3
+	bounds: 562, 3551, 49, 49
+spray_9_4
+	bounds: 615, 3551, 49, 49
+wake_10_0
+	bounds: 584, 3604, 41, 41
+wake_10_1
+	bounds: 248, 3649, 41, 41
+wake_10_2
+	bounds: 293, 3649, 41, 41
+wake_10_3
+	bounds: 584, 3649, 41, 41
+wake_10_4
+	bounds: 812, 3649, 41, 41
+wake_11_0
+	bounds: 1867, 3420, 63, 63
+wake_11_1
+	bounds: 1934, 3420, 63, 63
+wake_11_2
+	bounds: 1245, 3422, 63, 63
+wake_11_3
+	bounds: 1148, 3424, 63, 63
+wake_11_4
+	bounds: 932, 3425, 63, 63
+wake_12_0
+	bounds: 1838, 3649, 38, 38
+wake_12_1
+	bounds: 1880, 3649, 38, 38
+wake_12_2
+	bounds: 1922, 3649, 38, 38
+wake_12_3
+	bounds: 1964, 3649, 38, 38
+wake_12_4
+	bounds: 2006, 3649, 38, 38
+wake_13_0
+	bounds: 1265, 3600, 46, 46
+wake_13_1
+	bounds: 1315, 3600, 46, 46
+wake_13_2
+	bounds: 1365, 3600, 46, 46
+wake_13_3
+	bounds: 1415, 3600, 46, 46
+wake_13_4
+	bounds: 198, 3601, 46, 46
+wake_14_0
+	bounds: 777, 3690, 30, 30
+wake_14_1
+	bounds: 412, 3691, 30, 30
+wake_14_2
+	bounds: 446, 3691, 30, 30
+wake_14_3
+	bounds: 480, 3691, 30, 30
+wake_14_4
+	bounds: 514, 3691, 30, 30
+wake_15_0
+	bounds: 1586, 3488, 54, 54
+wake_15_1
+	bounds: 1644, 3488, 54, 54
+wake_15_2
+	bounds: 1702, 3488, 54, 54
+wake_15_3
+	bounds: 1760, 3488, 54, 54
+wake_15_4
+	bounds: 1215, 3489, 54, 54
+wake_16_0
+	bounds: 750, 3651, 35, 35
+wake_16_1
+	bounds: 957, 3651, 35, 35
+wake_16_2
+	bounds: 1754, 3651, 35, 35
+wake_16_3
+	bounds: 1793, 3651, 35, 35
+wake_16_4
+	bounds: 338, 3652, 35, 35
+wake_2_0
+	bounds: 548, 3691, 24, 24
+wake_2_1
+	bounds: 1095, 3691, 24, 24
+wake_2_2
+	bounds: 1123, 3691, 24, 24
+wake_2_3
+	bounds: 1151, 3691, 24, 24
+wake_2_4
+	bounds: 1179, 3691, 24, 24
+wake_3_0
+	bounds: 932, 3353, 68, 68
+wake_3_1
+	bounds: 4, 3354, 68, 68
+wake_3_2
+	bounds: 349, 3354, 68, 68
+wake_3_3
+	bounds: 1004, 3354, 68, 68
+wake_3_4
+	bounds: 1076, 3354, 68, 68
+wake_4_0
+	bounds: 344, 3604, 44, 44
+wake_4_1
+	bounds: 392, 3604, 44, 44
+wake_4_2
+	bounds: 440, 3604, 44, 44
+wake_4_3
+	bounds: 488, 3604, 44, 44
+wake_4_4
+	bounds: 536, 3604, 44, 44
+wake_5_0
+	bounds: 957, 3690, 33, 33
+wake_5_1
+	bounds: 1754, 3690, 33, 33
+wake_5_2
+	bounds: 1791, 3690, 33, 33
+wake_5_3
+	bounds: 338, 3691, 33, 33
+wake_5_4
+	bounds: 375, 3691, 33, 33
+wake_6_0
+	bounds: 1111, 3491, 52, 52
+wake_6_1
+	bounds: 922, 3492, 52, 52
+wake_6_2
+	bounds: 60, 3494, 52, 52
+wake_6_3
+	bounds: 116, 3494, 52, 52
+wake_6_4
+	bounds: 775, 3494, 52, 52
+wake_7_0
+	bounds: 68, 3433, 57, 57
+wake_7_1
+	bounds: 129, 3433, 57, 57
+wake_7_2
+	bounds: 1867, 3487, 57, 57
+wake_7_3
+	bounds: 1928, 3487, 57, 57
+wake_7_4
+	bounds: 1989, 3487, 57, 57
+wake_8_0
+	bounds: 1827, 3340, 76, 76
+wake_8_1
+	bounds: 1907, 3340, 76, 76
+wake_8_2
+	bounds: 1370, 3352, 76, 76
+wake_8_3
+	bounds: 87, 3353, 76, 76
+wake_8_4
+	bounds: 167, 3353, 76, 76
+wake_9_0
+	bounds: 377, 3652, 35, 35
+wake_9_1
+	bounds: 416, 3652, 35, 35
+wake_9_2
+	bounds: 455, 3652, 35, 35
+wake_9_3
+	bounds: 494, 3652, 35, 35
+wake_9_4
+	bounds: 533, 3652, 35, 35
+
+mascot_moods.webp
+	size: 2048, 2072
+	filter: MipMapLinearLinear, Linear
+gasp_3_0
+	bounds: 1850, 1954, 41, 41
+gasp_3_1
+	bounds: 1343, 1980, 41, 41
+gasp_3_2
+	bounds: 1566, 1985, 41, 41
+gasp_3_3
+	bounds: 1611, 1985, 41, 41
+gasp_3_4
+	bounds: 1656, 1985, 41, 41
+huff_4_0
+	bounds: 998, 1980, 65, 65
+huff_4_1
+	bounds: 1067, 1980, 65, 65
+huff_4_2
+	bounds: 1136, 1980, 65, 65
+huff_4_3
+	bounds: 1205, 1980, 65, 65
+huff_4_4
+	bounds: 1274, 1980, 65, 65
+mad_mouth_00
+	bounds: 4, 4, 138, 72
+mad_mouth_01
+	bounds: 1684, 1693, 94, 49
+mad_mouth_02
+	bounds: 1888, 1710, 94, 49
+mad_mouth_03
+	bounds: 106, 1724, 94, 49
+mad_mouth_04
+	bounds: 204, 1724, 94, 49
+mad_mouth_05
+	bounds: 302, 1724, 94, 49
+mad_mouth_06
+	bounds: 400, 1724, 94, 49
+mad_mouth_07
+	bounds: 498, 1724, 94, 49
+mad_mouth_08
+	bounds: 596, 1724, 94, 49
+mad_mouth_10
+	bounds: 694, 1724, 94, 49
+mad_mouth_12
+	bounds: 792, 1724, 94, 49
+mad_mouth_17
+	bounds: 890, 1724, 94, 49
+mad_mouth_24
+	bounds: 988, 1736, 94, 49
+mad_mouth_34
+	bounds: 1086, 1736, 94, 49
+mad_mouth_37
+	bounds: 1184, 1736, 94, 49
+mad_mouth_38
+	bounds: 1282, 1736, 94, 49
+mad_mouth_39
+	bounds: 1380, 1736, 94, 49
+mad_mouth_40
+	bounds: 1478, 1736, 94, 49
+mad_mouth_41
+	bounds: 1576, 1736, 94, 49
+mad_mouth_45
+	bounds: 1674, 1746, 94, 49
+mad_mouth_47
+	bounds: 1772, 1755, 94, 49
+mad_mouth_49
+	bounds: 4, 1760, 94, 49
+mad_mouth_50
+	bounds: 1870, 1763, 94, 49
+mad_mouth_51
+	bounds: 102, 1777, 94, 49
+mad_mouth_52
+	bounds: 200, 1777, 94, 49
+mad_mouth_53
+	bounds: 298, 1777, 94, 49
+mad_mouth_54
+	bounds: 396, 1777, 94, 49
+mad_mouth_55
+	bounds: 494, 1777, 94, 49
+mad_mouth_56
+	bounds: 592, 1777, 94, 49
+mad_mouth_57
+	bounds: 690, 1777, 94, 49
+mad_mouth_58
+	bounds: 788, 1777, 94, 49
+mad_mouth_59
+	bounds: 886, 1777, 94, 49
+mad_mouth_60
+	bounds: 984, 1789, 94, 49
+mad_mouth_61
+	bounds: 1082, 1789, 94, 49
+mad_mouth_62
+	bounds: 1180, 1789, 94, 49
+mad_mouth_63
+	bounds: 1278, 1789, 94, 49
+mad_mouth_64
+	bounds: 1376, 1789, 94, 49
+sad_eye_L_01
+	bounds: 1927, 4, 101, 102
+sad_eye_L_02
+	bounds: 1927, 110, 101, 102
+sad_eye_L_03
+	bounds: 1922, 216, 101, 102
+sad_eye_L_04
+	bounds: 1922, 322, 101, 102
+sad_eye_L_05
+	bounds: 1922, 428, 101, 102
+sad_eye_L_06
+	bounds: 1922, 534, 101, 102
+sad_eye_L_07
+	bounds: 1922, 640, 101, 102
+sad_eye_L_08
+	bounds: 1922, 746, 101, 102
+sad_eye_L_09
+	bounds: 1922, 852, 101, 102
+sad_eye_L_10
+	bounds: 1922, 958, 101, 102
+sad_eye_L_11
+	bounds: 1922, 1064, 101, 102
+sad_eye_L_12
+	bounds: 136, 1078, 101, 102
+sad_eye_L_13
+	bounds: 241, 1078, 101, 102
+sad_eye_L_14
+	bounds: 346, 1078, 101, 102
+sad_eye_L_15
+	bounds: 451, 1078, 101, 102
+sad_eye_L_16
+	bounds: 556, 1078, 101, 102
+sad_eye_L_17
+	bounds: 661, 1078, 101, 102
+sad_eye_L_19
+	bounds: 766, 1078, 101, 102
+sad_eye_L_21
+	bounds: 871, 1078, 101, 102
+sad_eye_L_23
+	bounds: 976, 1078, 101, 102
+sad_eye_L_24
+	bounds: 1081, 1085, 101, 102
+sad_eye_L_25
+	bounds: 1186, 1085, 101, 102
+sad_eye_L_27
+	bounds: 1291, 1085, 101, 102
+sad_eye_L_29
+	bounds: 1396, 1085, 101, 102
+sad_eye_L_31
+	bounds: 1501, 1085, 101, 102
+sad_eye_L_33
+	bounds: 1606, 1085, 101, 102
+sad_eye_L_35
+	bounds: 1711, 1085, 101, 102
+sad_eye_L_36
+	bounds: 1816, 1085, 101, 102
+sad_eye_L_37
+	bounds: 4, 1113, 101, 102
+sad_eye_L_38
+	bounds: 1921, 1170, 101, 102
+sad_eye_L_39
+	bounds: 109, 1184, 101, 102
+sad_eye_L_40
+	bounds: 214, 1184, 101, 102
+sad_eye_L_41
+	bounds: 319, 1184, 101, 102
+sad_eye_L_42
+	bounds: 424, 1184, 101, 102
+sad_eye_L_44
+	bounds: 529, 1184, 101, 102
+sad_eye_L_50
+	bounds: 634, 1184, 101, 102
+sad_eye_L_51
+	bounds: 739, 1184, 101, 102
+sad_eye_L_52
+	bounds: 844, 1184, 101, 102
+sad_eye_L_53
+	bounds: 949, 1184, 101, 102
+sad_eye_L_55
+	bounds: 1054, 1191, 101, 102
+sad_eye_L_59
+	bounds: 1159, 1191, 101, 102
+sad_eye_L_60
+	bounds: 1264, 1191, 101, 102
+sad_eye_L_61
+	bounds: 1369, 1191, 101, 102
+sad_eye_L_62
+	bounds: 1474, 1191, 101, 102
+sad_eye_L_63
+	bounds: 1579, 1191, 101, 102
+sad_eye_L_64
+	bounds: 1684, 1191, 101, 102
+sad_eye_L_65
+	bounds: 1789, 1191, 101, 102
+sad_eye_L_66
+	bounds: 4, 1219, 101, 102
+sad_eye_L_67
+	bounds: 1894, 1276, 101, 102
+sad_eye_L_68
+	bounds: 109, 1290, 101, 102
+sad_eye_L_69
+	bounds: 214, 1290, 101, 102
+sad_eye_L_70
+	bounds: 319, 1290, 101, 102
+sad_eye_L_71
+	bounds: 424, 1290, 101, 102
+sad_eye_L_72
+	bounds: 529, 1290, 101, 102
+sad_eye_L_73
+	bounds: 634, 1290, 101, 102
+sad_eye_L_75
+	bounds: 739, 1290, 101, 102
+sad_eye_L_76
+	bounds: 844, 1290, 101, 102
+sad_eye_L_77
+	bounds: 949, 1290, 101, 102
+sad_eye_L_78
+	bounds: 1054, 1297, 101, 102
+sad_eye_L_79
+	bounds: 1159, 1297, 101, 102
+sad_eye_L_80
+	bounds: 1264, 1297, 101, 102
+sad_eye_L_81
+	bounds: 1369, 1297, 101, 102
+sad_eye_L_82
+	bounds: 1474, 1297, 101, 102
+sad_eye_L_83
+	bounds: 1579, 1297, 101, 102
+sad_eye_L_84
+	bounds: 1684, 1297, 101, 102
+sad_eye_L_85
+	bounds: 1789, 1297, 101, 102
+sad_eye_L_86
+	bounds: 4, 1325, 101, 102
+sad_eye_L_87
+	bounds: 1894, 1382, 101, 102
+sad_eye_L_88
+	bounds: 109, 1396, 101, 102
+sad_eye_L_89
+	bounds: 214, 1396, 101, 102
+sad_eye_L_90
+	bounds: 319, 1396, 101, 102
+sad_eye_L_91
+	bounds: 424, 1396, 101, 102
+sad_eye_L_92
+	bounds: 529, 1396, 101, 102
+sad_eye_L_93
+	bounds: 634, 1396, 101, 102
+sad_eye_L_94
+	bounds: 739, 1396, 101, 102
+sad_eye_L_95
+	bounds: 844, 1396, 101, 102
+sad_eye_L_96
+	bounds: 949, 1396, 101, 102
+sad_eye_R_01
+	bounds: 146, 4, 133, 113
+sad_eye_R_02
+	bounds: 283, 4, 133, 113
+sad_eye_R_03
+	bounds: 420, 4, 133, 113
+sad_eye_R_04
+	bounds: 557, 4, 133, 113
+sad_eye_R_05
+	bounds: 694, 4, 133, 113
+sad_eye_R_06
+	bounds: 831, 4, 133, 113
+sad_eye_R_07
+	bounds: 968, 4, 133, 113
+sad_eye_R_08
+	bounds: 1105, 4, 133, 113
+sad_eye_R_09
+	bounds: 1242, 4, 133, 113
+sad_eye_R_10
+	bounds: 1379, 4, 133, 113
+sad_eye_R_11
+	bounds: 1516, 4, 133, 113
+sad_eye_R_12
+	bounds: 1653, 4, 133, 113
+sad_eye_R_13
+	bounds: 1790, 4, 133, 113
+sad_eye_R_14
+	bounds: 4, 80, 133, 113
+sad_eye_R_15
+	bounds: 141, 121, 133, 113
+sad_eye_R_16
+	bounds: 278, 121, 133, 113
+sad_eye_R_17
+	bounds: 415, 121, 133, 113
+sad_eye_R_18
+	bounds: 552, 121, 133, 113
+sad_eye_R_21
+	bounds: 689, 121, 133, 113
+sad_eye_R_23
+	bounds: 826, 121, 133, 113
+sad_eye_R_24
+	bounds: 963, 121, 133, 113
+sad_eye_R_25
+	bounds: 1100, 121, 133, 113
+sad_eye_R_27
+	bounds: 1237, 121, 133, 113
+sad_eye_R_29
+	bounds: 1374, 121, 133, 113
+sad_eye_R_31
+	bounds: 1511, 121, 133, 113
+sad_eye_R_33
+	bounds: 1648, 121, 133, 113
+sad_eye_R_35
+	bounds: 1785, 121, 133, 113
+sad_eye_R_36
+	bounds: 4, 197, 133, 113
+sad_eye_R_37
+	bounds: 141, 238, 133, 113
+sad_eye_R_38
+	bounds: 278, 238, 133, 113
+sad_eye_R_39
+	bounds: 415, 238, 133, 113
+sad_eye_R_40
+	bounds: 552, 238, 133, 113
+sad_eye_R_41
+	bounds: 689, 238, 133, 113
+sad_eye_R_42
+	bounds: 826, 238, 133, 113
+sad_eye_R_44
+	bounds: 963, 238, 133, 113
+sad_eye_R_50
+	bounds: 1100, 238, 133, 113
+sad_eye_R_51
+	bounds: 1237, 238, 133, 113
+sad_eye_R_52
+	bounds: 1374, 238, 133, 113
+sad_eye_R_53
+	bounds: 1511, 238, 133, 113
+sad_eye_R_55
+	bounds: 1648, 238, 133, 113
+sad_eye_R_59
+	bounds: 1785, 238, 133, 113
+sad_eye_R_60
+	bounds: 4, 314, 133, 113
+sad_eye_R_61
+	bounds: 141, 355, 133, 113
+sad_eye_R_62
+	bounds: 278, 355, 133, 113
+sad_eye_R_63
+	bounds: 415, 355, 133, 113
+sad_eye_R_64
+	bounds: 552, 355, 133, 113
+sad_eye_R_65
+	bounds: 689, 355, 133, 113
+sad_eye_R_66
+	bounds: 826, 355, 133, 113
+sad_eye_R_67
+	bounds: 963, 355, 133, 113
+sad_eye_R_68
+	bounds: 1100, 355, 133, 113
+sad_eye_R_69
+	bounds: 1237, 355, 133, 113
+sad_eye_R_70
+	bounds: 1374, 355, 133, 113
+sad_eye_R_71
+	bounds: 1511, 355, 133, 113
+sad_eye_R_72
+	bounds: 1648, 355, 133, 113
+sad_eye_R_73
+	bounds: 1785, 355, 133, 113
+sad_eye_R_75
+	bounds: 4, 431, 133, 113
+sad_eye_R_76
+	bounds: 141, 472, 133, 113
+sad_eye_R_77
+	bounds: 278, 472, 133, 113
+sad_eye_R_78
+	bounds: 415, 472, 133, 113
+sad_eye_R_79
+	bounds: 552, 472, 133, 113
+sad_eye_R_80
+	bounds: 689, 472, 133, 113
+sad_eye_R_81
+	bounds: 826, 472, 133, 113
+sad_eye_R_82
+	bounds: 963, 472, 133, 113
+sad_eye_R_83
+	bounds: 1100, 472, 133, 113
+sad_eye_R_84
+	bounds: 1237, 472, 133, 113
+sad_eye_R_85
+	bounds: 1374, 472, 133, 113
+sad_eye_R_86
+	bounds: 1511, 472, 133, 113
+sad_eye_R_87
+	bounds: 1648, 472, 133, 113
+sad_eye_R_88
+	bounds: 1785, 472, 133, 113
+sad_eye_R_89
+	bounds: 4, 548, 133, 113
+sad_eye_R_90
+	bounds: 141, 589, 133, 113
+sad_eye_R_91
+	bounds: 278, 589, 133, 113
+sad_eye_R_92
+	bounds: 415, 589, 133, 113
+sad_eye_R_93
+	bounds: 552, 589, 133, 113
+sad_eye_R_94
+	bounds: 689, 589, 133, 113
+sad_eye_R_95
+	bounds: 826, 589, 133, 113
+sad_eye_R_96
+	bounds: 963, 589, 133, 113
+sad_mouth_00
+	bounds: 1684, 1625, 98, 64
+sad_mouth_19
+	bounds: 1968, 1763, 67, 44
+sad_mouth_21
+	bounds: 1474, 1789, 67, 44
+sad_mouth_24
+	bounds: 1545, 1789, 67, 44
+sad_mouth_25
+	bounds: 1616, 1799, 67, 44
+sad_mouth_38
+	bounds: 1687, 1799, 67, 44
+sad_mouth_39
+	bounds: 1758, 1808, 67, 44
+sad_mouth_40
+	bounds: 1968, 1811, 67, 44
+sad_mouth_41
+	bounds: 4, 1813, 67, 44
+sad_mouth_42
+	bounds: 1829, 1816, 67, 44
+sad_mouth_43
+	bounds: 75, 1830, 67, 44
+sad_mouth_44
+	bounds: 146, 1830, 67, 44
+sad_mouth_45
+	bounds: 217, 1830, 67, 44
+sad_mouth_46
+	bounds: 288, 1830, 67, 44
+sad_mouth_47
+	bounds: 359, 1830, 67, 44
+sad_mouth_51
+	bounds: 430, 1830, 67, 44
+sad_mouth_53
+	bounds: 501, 1830, 67, 44
+sad_mouth_55
+	bounds: 572, 1830, 67, 44
+sad_mouth_56
+	bounds: 643, 1830, 67, 44
+sad_mouth_57
+	bounds: 714, 1830, 67, 44
+sad_mouth_58
+	bounds: 785, 1830, 67, 44
+sad_mouth_59
+	bounds: 856, 1830, 67, 44
+sad_mouth_60
+	bounds: 1474, 1837, 67, 44
+sad_mouth_61
+	bounds: 1545, 1837, 67, 44
+sad_mouth_62
+	bounds: 927, 1842, 67, 44
+sad_mouth_63
+	bounds: 998, 1842, 67, 44
+sad_mouth_65
+	bounds: 1069, 1842, 67, 44
+sad_mouth_67
+	bounds: 1140, 1842, 67, 44
+sad_mouth_69
+	bounds: 1211, 1842, 67, 44
+sad_mouth_71
+	bounds: 1282, 1842, 67, 44
+sad_mouth_73
+	bounds: 1353, 1842, 67, 44
+sad_mouth_75
+	bounds: 1616, 1847, 67, 44
+sad_mouth_77
+	bounds: 1687, 1847, 67, 44
+shocked_eye_L_01
+	bounds: 1054, 1403, 101, 107
+shocked_eye_L_02
+	bounds: 1159, 1403, 101, 107
+shocked_eye_L_03
+	bounds: 1264, 1403, 101, 107
+shocked_eye_L_04
+	bounds: 1369, 1403, 101, 107
+shocked_eye_L_05
+	bounds: 1474, 1403, 101, 107
+shocked_eye_L_06
+	bounds: 1579, 1403, 101, 107
+shocked_eye_L_07
+	bounds: 1684, 1403, 101, 107
+shocked_eye_L_08
+	bounds: 1789, 1403, 101, 107
+shocked_eye_L_09
+	bounds: 4, 1431, 101, 107
+shocked_eye_L_10
+	bounds: 1894, 1488, 101, 107
+shocked_eye_L_12
+	bounds: 109, 1502, 101, 107
+shocked_eye_L_14
+	bounds: 214, 1502, 101, 107
+shocked_eye_L_18
+	bounds: 319, 1502, 101, 107
+shocked_eye_L_19
+	bounds: 424, 1502, 101, 107
+shocked_eye_L_20
+	bounds: 529, 1502, 101, 107
+shocked_eye_L_21
+	bounds: 634, 1502, 101, 107
+shocked_eye_L_27
+	bounds: 739, 1502, 101, 107
+shocked_eye_L_28
+	bounds: 844, 1502, 101, 107
+shocked_eye_L_29
+	bounds: 949, 1502, 101, 107
+shocked_eye_L_30
+	bounds: 1054, 1514, 101, 107
+shocked_eye_L_31
+	bounds: 1159, 1514, 101, 107
+shocked_eye_L_41
+	bounds: 1264, 1514, 101, 107
+shocked_eye_L_42
+	bounds: 1369, 1514, 101, 107
+shocked_eye_L_43
+	bounds: 1474, 1514, 101, 107
+shocked_eye_L_44
+	bounds: 1579, 1514, 101, 107
+shocked_eye_L_45
+	bounds: 1684, 1514, 101, 107
+shocked_eye_L_46
+	bounds: 1789, 1514, 101, 107
+shocked_eye_L_47
+	bounds: 4, 1542, 101, 107
+shocked_eye_L_48
+	bounds: 1894, 1599, 101, 107
+shocked_eye_L_49
+	bounds: 109, 1613, 101, 107
+shocked_eye_L_50
+	bounds: 214, 1613, 101, 107
+shocked_eye_L_51
+	bounds: 319, 1613, 101, 107
+shocked_eye_L_52
+	bounds: 424, 1613, 101, 107
+shocked_eye_L_53
+	bounds: 529, 1613, 101, 107
+shocked_eye_L_54
+	bounds: 634, 1613, 101, 107
+shocked_eye_L_55
+	bounds: 739, 1613, 101, 107
+shocked_eye_L_56
+	bounds: 844, 1613, 101, 107
+shocked_eye_L_57
+	bounds: 949, 1613, 101, 107
+shocked_eye_L_58
+	bounds: 1054, 1625, 101, 107
+shocked_eye_L_59
+	bounds: 1159, 1625, 101, 107
+shocked_eye_L_60
+	bounds: 1264, 1625, 101, 107
+shocked_eye_L_61
+	bounds: 1369, 1625, 101, 107
+shocked_eye_L_62
+	bounds: 1474, 1625, 101, 107
+shocked_eye_L_63
+	bounds: 1579, 1625, 101, 107
+shocked_eye_R_01
+	bounds: 1100, 589, 133, 120
+shocked_eye_R_02
+	bounds: 1237, 589, 133, 120
+shocked_eye_R_03
+	bounds: 1374, 589, 133, 120
+shocked_eye_R_04
+	bounds: 1511, 589, 133, 120
+shocked_eye_R_05
+	bounds: 1648, 589, 133, 120
+shocked_eye_R_06
+	bounds: 1785, 589, 133, 120
+shocked_eye_R_07
+	bounds: 4, 665, 133, 120
+shocked_eye_R_08
+	bounds: 141, 706, 133, 120
+shocked_eye_R_09
+	bounds: 278, 706, 133, 120
+shocked_eye_R_10
+	bounds: 415, 706, 133, 120
+shocked_eye_R_12
+	bounds: 552, 706, 133, 120
+shocked_eye_R_13
+	bounds: 689, 706, 133, 120
+shocked_eye_R_16
+	bounds: 826, 706, 133, 120
+shocked_eye_R_18
+	bounds: 963, 706, 133, 120
+shocked_eye_R_19
+	bounds: 1100, 713, 133, 120
+shocked_eye_R_20
+	bounds: 1237, 713, 133, 120
+shocked_eye_R_21
+	bounds: 1374, 713, 133, 120
+shocked_eye_R_22
+	bounds: 1511, 713, 133, 120
+shocked_eye_R_26
+	bounds: 1648, 713, 133, 120
+shocked_eye_R_27
+	bounds: 1785, 713, 133, 120
+shocked_eye_R_28
+	bounds: 4, 789, 133, 120
+shocked_eye_R_29
+	bounds: 141, 830, 133, 120
+shocked_eye_R_30
+	bounds: 278, 830, 133, 120
+shocked_eye_R_35
+	bounds: 415, 830, 133, 120
+shocked_eye_R_39
+	bounds: 552, 830, 133, 120
+shocked_eye_R_40
+	bounds: 689, 830, 133, 120
+shocked_eye_R_41
+	bounds: 826, 830, 133, 120
+shocked_eye_R_42
+	bounds: 963, 830, 133, 120
+shocked_eye_R_43
+	bounds: 1100, 837, 133, 120
+shocked_eye_R_44
+	bounds: 1237, 837, 133, 120
+shocked_eye_R_45
+	bounds: 1374, 837, 133, 120
+shocked_eye_R_46
+	bounds: 1511, 837, 133, 120
+shocked_eye_R_47
+	bounds: 1648, 837, 133, 120
+shocked_eye_R_48
+	bounds: 1785, 837, 133, 120
+shocked_eye_R_49
+	bounds: 4, 913, 133, 120
+shocked_eye_R_50
+	bounds: 141, 954, 133, 120
+shocked_eye_R_51
+	bounds: 278, 954, 133, 120
+shocked_eye_R_52
+	bounds: 415, 954, 133, 120
+shocked_eye_R_53
+	bounds: 552, 954, 133, 120
+shocked_eye_R_54
+	bounds: 689, 954, 133, 120
+shocked_eye_R_55
+	bounds: 826, 954, 133, 120
+shocked_eye_R_56
+	bounds: 963, 954, 133, 120
+shocked_eye_R_57
+	bounds: 1100, 961, 133, 120
+shocked_eye_R_58
+	bounds: 1237, 961, 133, 120
+shocked_eye_R_59
+	bounds: 1374, 961, 133, 120
+shocked_eye_R_60
+	bounds: 1511, 961, 133, 120
+shocked_eye_R_61
+	bounds: 1648, 961, 133, 120
+shocked_eye_R_62
+	bounds: 1785, 961, 133, 120
+shocked_mouth_00
+	bounds: 1786, 1625, 98, 126
+shocked_mouth_01
+	bounds: 1758, 1856, 67, 86
+shocked_mouth_02
+	bounds: 1900, 1859, 67, 86
+shocked_mouth_03
+	bounds: 1971, 1859, 67, 86
+shocked_mouth_04
+	bounds: 4, 1861, 67, 86
+shocked_mouth_05
+	bounds: 1829, 1864, 67, 86
+shocked_mouth_06
+	bounds: 75, 1878, 67, 86
+shocked_mouth_07
+	bounds: 146, 1878, 67, 86
+shocked_mouth_08
+	bounds: 217, 1878, 67, 86
+shocked_mouth_09
+	bounds: 288, 1878, 67, 86
+shocked_mouth_11
+	bounds: 359, 1878, 67, 86
+shocked_mouth_15
+	bounds: 430, 1878, 67, 86
+shocked_mouth_16
+	bounds: 501, 1878, 67, 86
+shocked_mouth_29
+	bounds: 572, 1878, 67, 86
+shocked_mouth_35
+	bounds: 643, 1878, 67, 86
+shocked_mouth_37
+	bounds: 714, 1878, 67, 86
+shocked_mouth_38
+	bounds: 785, 1878, 67, 86
+shocked_mouth_40
+	bounds: 856, 1878, 67, 86
+shocked_mouth_41
+	bounds: 1424, 1885, 67, 86
+shocked_mouth_42
+	bounds: 1495, 1885, 67, 86
+shocked_mouth_43
+	bounds: 927, 1890, 67, 86
+shocked_mouth_44
+	bounds: 998, 1890, 67, 86
+shocked_mouth_45
+	bounds: 1069, 1890, 67, 86
+shocked_mouth_47
+	bounds: 1140, 1890, 67, 86
+shocked_mouth_49
+	bounds: 1211, 1890, 67, 86
+shocked_mouth_50
+	bounds: 1282, 1890, 67, 86
+shocked_mouth_51
+	bounds: 1353, 1890, 67, 86
+shocked_mouth_52
+	bounds: 1566, 1895, 67, 86
+shocked_mouth_53
+	bounds: 1637, 1895, 67, 86
+shocked_mouth_54
+	bounds: 1708, 1946, 67, 86
+shocked_mouth_58
+	bounds: 1900, 1949, 67, 86
+shocked_mouth_60
+	bounds: 1971, 1949, 67, 86
+shocked_mouth_62
+	bounds: 4, 1951, 67, 86
+shocked_mouth_63
+	bounds: 1779, 1954, 67, 86
+shocked_mouth_64
+	bounds: 75, 1968, 67, 86
+shocked_mouth_65
+	bounds: 146, 1968, 67, 86
+shocked_mouth_66
+	bounds: 217, 1968, 67, 86
+shocked_mouth_67
+	bounds: 288, 1968, 67, 86
+shocked_mouth_68
+	bounds: 359, 1968, 67, 86
+shocked_mouth_69
+	bounds: 430, 1968, 67, 86
+shocked_mouth_70
+	bounds: 501, 1968, 67, 86
+shocked_mouth_72
+	bounds: 572, 1968, 67, 86
+shocked_mouth_75
+	bounds: 643, 1968, 67, 86
+shocked_mouth_79
+	bounds: 714, 1968, 67, 86
+shocked_mouth_82
+	bounds: 785, 1968, 67, 86
+shocked_mouth_83
+	bounds: 856, 1968, 67, 86
+shocked_mouth_84
+	bounds: 1424, 1975, 67, 86
+shocked_mouth_85
+	bounds: 1495, 1975, 67, 86
+shocked_mouth_86
+	bounds: 927, 1980, 67, 86
+sigh_3_0
+	bounds: 1850, 1999, 33, 33
+sigh_3_1
+	bounds: 1343, 2025, 33, 33
+sigh_3_2
+	bounds: 1380, 2025, 33, 33
+sigh_3_3
+	bounds: 1566, 2030, 33, 33
+sigh_3_4
+	bounds: 1603, 2030, 33, 33
+white_L
+	bounds: 4, 1653, 98, 103
+white_R
+	bounds: 4, 1037, 128, 72

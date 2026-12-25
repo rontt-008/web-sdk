@@ -12,6 +12,9 @@
 		// the card's own colour: the tint of its picture's well and its volatility bolts; the theme's
 		// buy or switch-on colour when left out
 		color?: string;
+		// a cover picture (its URL) filling the well, edge to edge under the name (and bonusArt), its foot
+		// darkened so the name reads on it
+		cover?: string;
 	};
 
 	const props: Props = $props();
@@ -45,6 +48,10 @@
 >
 	<!-- the picture over the name, in a recessed well -->
 	<div class="well">
+		{#if props.cover}
+			<img class="cover" src={props.cover} alt="" draggable="false" />
+			<div class="cover-shade"></div>
+		{/if}
 		<div class="art">
 			{#if props.bonusArt}
 				{@render props.bonusArt(card.betModeData)}
@@ -134,8 +141,8 @@
 		border-radius: var(--ui-card-radius, 1.125rem);
 		box-shadow: var(--ui-card-shadow, 0 0.3125rem 0 #05070a, inset 0 -0.25rem 0 rgba(0, 0, 0, 0.3));
 		/* the ring around the card that is switched on (below), faded in */
-		outline: 3px solid transparent;
-		outline-offset: 3px;
+		outline: max(3px, 0.1875rem) solid transparent;
+		outline-offset: max(3px, 0.1875rem);
 		transition: outline-color 200ms ease;
 
 		&.activate {
@@ -151,6 +158,9 @@
 
 	/* the picture and the name, in a well tinted with the card's colour */
 	.well {
+		/* (a cover and its shade under the name and the art, over the well's own colour) */
+		position: relative;
+		isolation: isolate;
 		flex: none;
 		width: 10.5rem;
 		box-sizing: border-box;
@@ -161,6 +171,27 @@
 		background: color-mix(in srgb, var(--tint) 18%, var(--ui-dock-bg, #12151c));
 		box-shadow: inset 0 0.1875rem 0 rgba(0, 0, 0, 0.45);
 		overflow: hidden;
+	}
+
+	.cover,
+	.cover-shade {
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		pointer-events: none;
+	}
+
+	.cover {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	/* the name's foot darkened, and the well's recess (its inset shadow, which the cover hides) again */
+	.cover-shade {
+		background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.35) 30%, transparent 60%);
+		box-shadow: inset 0 0.1875rem 0 rgba(0, 0, 0, 0.45);
+		border-radius: inherit;
 	}
 
 	.art {
@@ -232,12 +263,14 @@
 		}
 	}
 
+	/* what the bonus does: bigger than the design's 13 px (the user: "make the text bigger ... that
+	   explains the mode", then "slightly bigger") */
 	.description {
 		margin: 0;
 		font-family: var(--ui-font, inherit);
-		font-weight: 400;
-		font-size: 0.8125rem;
-		line-height: 1.125rem;
+		font-weight: 600;
+		font-size: 1.1875rem;
+		line-height: 1.4rem;
 		color: var(--ui-card-text, #a3acbe);
 		white-space: pre-line;
 		display: -webkit-box;

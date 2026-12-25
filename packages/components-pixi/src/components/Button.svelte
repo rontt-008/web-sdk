@@ -18,7 +18,8 @@
 		| 'onpointerover'
 		| 'onpointerout'
 		| 'onpointerdown'
-		| 'onpointerup';
+		| 'onpointerup'
+		| 'onpointerupoutside';
 
 	export type Props = Omit<ContainerProps, ContainerPropsToOmit> & {
 		sizes: Sizes;
@@ -74,10 +75,12 @@
 		pressed = true;
 	}}
 	onpointerup={() => {
-		if (disabled) return;
+		// (let go here after a press somewhere else, a slider's drag say, is not a press)
+		if (disabled || !pressed) return;
 		pressed = false;
 		onpress();
 	}}
+	onpointerupoutside={() => (pressed = false)}
 >
 	{#if debug}
 		<Rectangle

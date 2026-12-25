@@ -11,13 +11,16 @@
 	};
 
 	const props: Props = $props();
+
+	// (500px at up to 16 px a rem, growing with it on big screens: Modals' scaleWithScreen)
+	const maxWidth = $derived(props.maxWidth === '500px' ? 'max(500px, 31.25rem)' : props.maxWidth);
 </script>
 
 <div
 	class="ui-popup-standard-content-wrap"
 	class:panel={props.panel ?? true}
 	class:solid={props.solid}
-	style="--maxWidth: {props.maxWidth}; --zIndex: {100}"
+	style="--maxWidth: {maxWidth}; --zIndex: {100}"
 >
 	{@render props.children()}
 </div>

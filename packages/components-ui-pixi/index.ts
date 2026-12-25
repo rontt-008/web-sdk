@@ -14,6 +14,8 @@ import LayoutDesktopKeys from './src/components/LayoutDesktopKeys.svelte';
 // (LayoutLandscapeBar's places), for a theme's `layouts`
 import LayoutPortraitKeys from './src/components/LayoutPortraitKeys.svelte';
 import LayoutLandscapeKeys from './src/components/LayoutLandscapeKeys.svelte';
+// on almost square screens: the phone's keys where taller than wide, the control bar otherwise
+import LayoutTabletKeys from './src/components/LayoutTabletKeys.svelte';
 // for tall screens: a panel of amounts, the spin row and a pill of menu and sound, for a theme's
 // `layouts`
 import LayoutPortraitBar from './src/components/LayoutPortraitBar.svelte';
@@ -44,6 +46,9 @@ export { getDesktopPanelBounds } from './src/desktopPanel';
 export { getDesktopKeysBounds } from './src/desktopKeys';
 // where LayoutLandscapeBar's bar and spin buttons are, for games to fit their board around them
 export { getLandscapeBarBounds } from './src/landscapeBar';
+// where LayoutPortraitKeys' keys are (as wide as the screen at its bottom), and which screens get them,
+// for games to fit their board above them
+export { getPortraitKeys, usePortraitKeys, PORTRAIT_KEYS, portraitKeysFold } from './src/phoneKeys.svelte';
 
 export {
 	messagesMap,
@@ -58,6 +63,7 @@ export {
 	LayoutDesktopKeys,
 	LayoutPortraitKeys,
 	LayoutLandscapeKeys,
+	LayoutTabletKeys,
 	LayoutPortraitBar,
 	LayoutLandscapeBar,
 };

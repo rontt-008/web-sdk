@@ -29,8 +29,11 @@
 		bonusConfirm?: Snippet<[{ betModeData: BetModeData; confirm: () => void; cancel: () => void }]>;
 		// 'wide': the chunky dialog that goes with the wide cards (BonusConfirmWide), its own close key
 		layout?: 'tall' | 'wide';
-		// each bonus's colour by its mode, as on its wide card
+		// each bonus's colour and cover picture (a URL) by its mode, as on its wide card
 		colors?: Record<string, string>;
+		covers?: Record<string, string>;
+		// 'wide': bonusArt is as big as its box is, over a cover too
+		artFits?: boolean;
 	};
 
 	const props: Props = $props();
@@ -97,6 +100,8 @@
 				{betModeData}
 				bonusArt={props.bonusArt}
 				color={props.colors?.[betModeData.mode]}
+				cover={props.covers?.[betModeData.mode]}
+				artFits={props.artFits}
 				confirm={confirmAndClose}
 				{cancel}
 			/>

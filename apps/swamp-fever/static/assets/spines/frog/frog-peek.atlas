@@ -1,0 +1,79 @@
+frog.webp
+	size: 2048, 1960
+	filter: Linear, Linear
+arm
+	bounds: 949, 4, 335, 370
+body
+	bounds: 4, 4, 941, 788
+eye_top
+	bounds: 1145, 1590, 433, 150
+grass
+	bounds: 1813, 1772, 214, 96
+gulp
+	bounds: 885, 1885, 165, 64
+knee
+	bounds: 924, 1374, 217, 255
+lid100
+	bounds: 1588, 1581, 452, 187
+lid100_R
+	bounds: 1788, 1581, 252, 187
+lid20
+	bounds: 4, 1888, 436, 63
+lid20_R
+	bounds: 1054, 1885, 238, 49
+lid35
+	bounds: 445, 1879, 436, 74
+lid40
+	bounds: 916, 1744, 452, 137
+lid40_R
+	bounds: 1116, 1744, 252, 137
+lid60
+	bounds: 460, 1618, 452, 152
+lid60_R
+	bounds: 660, 1618, 252, 152
+lid70
+	bounds: 460, 1774, 436, 101
+lid80
+	bounds: 4, 1618, 452, 169
+lid80_R
+	bounds: 204, 1618, 252, 169
+mouth_02
+	bounds: 1288, 4, 456, 270
+mouth_06
+	bounds: 1288, 278, 456, 270
+mouth_10
+	bounds: 949, 552, 456, 270
+mouth_14
+	bounds: 1409, 552, 456, 270
+mouth_19
+	bounds: 4, 796, 456, 270
+mouth_24
+	bounds: 464, 796, 456, 270
+mouth_26
+	bounds: 924, 826, 456, 270
+mouth_28
+	bounds: 1384, 826, 456, 270
+mouth_30
+	bounds: 4, 1070, 456, 270
+mouth_34
+	bounds: 464, 1070, 456, 270
+mouth_38
+	bounds: 924, 1100, 456, 270
+mouth_44
+	bounds: 1384, 1100, 456, 270
+mouth_47
+	bounds: 4, 1344, 456, 270
+mouth_50
+	bounds: 464, 1344, 456, 270
+pupil_L
+	bounds: 1880, 1872, 59, 66
+pupil_R
+	bounds: 1813, 1872, 63, 70
+wide1_top
+	bounds: 1588, 1374, 441, 203
+wide1_white
+	bounds: 4, 1791, 437, 93
+wide2_top
+	bounds: 1145, 1374, 439, 212
+wide2_white
+	bounds: 1372, 1772, 437, 124

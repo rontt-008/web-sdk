@@ -8,6 +8,7 @@ import type { EmitterEventTransition } from '../components/Transition.svelte';
 import type { EmitterEventTumbleBoard } from '../components/TumbleBoard.svelte';
 import type { EmitterEventGlobalMultiplier } from '../components/GlobalMultiplier.svelte';
 import type { EmitterEventHitWin } from '../components/HitWin.svelte';
+import type { EmitterEventMascot } from '../components/Mascot.svelte';
 
 export type EmitterEventGame =
 	| EmitterEventBoard
@@ -19,4 +20,5 @@ export type EmitterEventGame =
 	| EmitterEventTransition
 	| EmitterEventTumbleBoard
 	| EmitterEventGlobalMultiplier
-	| EmitterEventHitWin;
+	| EmitterEventHitWin
+	| EmitterEventMascot;

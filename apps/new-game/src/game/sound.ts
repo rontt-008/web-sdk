@@ -1,59 +1,38 @@
 import { createSound } from 'utils-sound';
 
-export type MusicName =
-	| 'bgm_main'
-	| 'bgm_freespin'
-	| 'bgm_winlevel_big'
-	| 'bgm_winlevel_epic'
-	| 'bgm_winlevel_max'
-	| 'bgm_winlevel_mega'
-	| 'bgm_winlevel_superwin';
+// the music, in a sprite of its own (music.*): one song (an ElevenLabs lo-fi loop, scripts/generate-sounds.mjs
+// SONG), played all the time, through the free spins and the big wins too (2026-12-21: the silent
+// placeholders bgm_freespin and bgm_winlevel_* are gone)
+export type MusicName = 'bgm_main';
+
+// a win counting up ticks (winSounds' startWinTicks), a step higher each; a big win's name slams in with
+// its level's sting (BigWin)
+export type WinTickSoundName = `sfx_win_tick_${1 | 2 | 3 | 4 | 5}`;
+export type BigWinTierSoundName = `sfx_bigwin_tier_${1 | 2 | 3 | 4 | 5}`;
+// each reel's set landing (and its first symbol tumbling in), left to right; the winners going, a step
+// higher each hit of a spin (stateGame.tumbleStep); the k-th FS symbol landing (scripts/generate-sounds.mjs)
+export type ReelStopSoundName = `sfx_reel_stop_${1 | 2 | 3 | 4 | 5}`;
+export type VanishSoundName = `sfx_symbols_vanish_${1 | 2 | 3 | 4 | 5}`;
+export type ScatterStopSoundName = `sfx_scatter_stop_${1 | 2 | 3 | 4 | 5}`;
 
 export type SoundEffectName =
-	| 'jng_intro_fs'
-	| 'sfx_anticipation'
-	| 'sfx_anticipation_start'
-	| 'sfx_bigwin_coinloop'
 	| 'sfx_btn_general'
 	| 'sfx_btn_spin'
-	| 'sfx_fs_respins'
-	| 'sfx_multiplier_combine_a'
-	| 'sfx_multiplier_combine_b'
-	| 'sfx_multiplier_explosion_a'
-	| 'sfx_multiplier_explosion_b'
-	| 'sfx_multiplier_explosion_c'
-	| 'sfx_multiplier_landing'
-	| 'sfx_multiplier_reset'
+	| ReelStopSoundName
+	| VanishSoundName
+	| ScatterStopSoundName
+	| 'sfx_winlevel_small'
+	| 'sfx_wild_spawn'
 	| 'sfx_multiplier_up'
 	| 'sfx_multiplier_update'
-	| 'sfx_multiplier_win'
-	| 'sfx_reel_stop_1'
-	| 'sfx_reel_stop_2'
-	| 'sfx_reel_stop_3'
-	| 'sfx_reel_stop_4'
-	| 'sfx_reel_stop_5'
-	| 'sfx_royals_landing'
-	| 'sfx_scatter_reveal'
-	| 'sfx_scatter_stop_1'
-	| 'sfx_scatter_stop_2'
-	| 'sfx_scatter_stop_3'
-	| 'sfx_scatter_stop_4'
-	| 'sfx_scatter_stop_5'
-	| 'sfx_scatter_win'
+	| 'sfx_win_merge'
 	| 'sfx_scatter_win_v2'
 	| 'sfx_superfreespin'
-	| 'sfx_symbols_landing'
-	| 'sfx_wild_explode'
-	| 'sfx_winlevel_end'
-	| 'sfx_winlevel_nice'
-	| 'sfx_winlevel_small'
-	| 'sfx_winlevel_standard'
-	| 'sfx_winlevel_substantial'
+	| 'jng_intro_fs'
 	| 'sfx_youwon_panel'
-	| 'tumble_win_1'
-	| 'tumble_win_2'
-	| 'tumble_win_3'
-	| 'tumble_win_4';
+	| 'sfx_winlevel_end'
+	| WinTickSoundName
+	| BigWinTierSoundName;
 
 export type SoundName = MusicName | SoundEffectName;
 

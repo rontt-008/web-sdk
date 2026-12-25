@@ -41,8 +41,8 @@
 		box-sizing: border-box;
 		width: 100%;
 		text-align: center;
-		max-height: 100px;
-		max-width: 480px;
+		max-height: max(100px, 6.25rem);
+		max-width: max(480px, 30rem);
 		border-radius: var(--ui-control-radius, 8px);
 		background: rgba(0, 0, 0, 0.2);
 		font-family: var(--ui-font-heading, inherit);

@@ -46,8 +46,8 @@
 	.error-text {
 		box-sizing: border-box;
 		width: 100%;
-		max-height: 100px;
-		max-width: 480px;
+		max-height: max(100px, 6.25rem);
+		max-width: max(480px, 30rem);
 		border-radius: var(--ui-control-radius, 8px);
 		border: 1px solid var(--ui-danger, red);
 		background: rgba(0, 0, 0, 0.2);

@@ -1,6 +1,40 @@
+// the premiums' skeletons (Symbol), on one atlas page (art-source/premiums-spine.py), loaded with the loading bar
+const premiumSpine = (skeleton: string) =>
+	({
+		type: 'spine',
+		src: {
+			atlas: new URL('../../assets/spines/premiums/premiums.atlas', import.meta.url).href,
+			skeleton,
+			scale: 1,
+		},
+	}) as const;
+
+// the unframed mushroom symbols' skeletons (the wild and the others: Symbol), on one atlas page
+// (art-source/mushrooms-spine.py)
+const mushroomSpine = (skeleton: string) =>
+	({
+		type: 'spine',
+		src: {
+			atlas: new URL('../../assets/spines/mushrooms/mushrooms.atlas', import.meta.url).href,
+			skeleton,
+			scale: 1,
+		},
+	}) as const;
+
+// the lows' stone letters' skeletons (Symbol), on one atlas page (art-source/mushrooms-spine.py -- letters)
+const letterSpine = (skeleton: string) =>
+	({
+		type: 'spine',
+		src: {
+			atlas: new URL('../../assets/spines/letters/letters.atlas', import.meta.url).href,
+			skeleton,
+			scale: 1,
+		},
+	}) as const;
+
 // Placeholders only: every Mining Mayhem spine, sprite and bitmap font of the sample is gone, and the game
 // draws its symbols, board and texts in code (constants' SYMBOL_LOOK, COLORS, textStyle). Left: the
-// audio sprite made by scripts/generate-sounds.mjs (simple synthesised blips, the music silent), the
+// audio sprites made by scripts/generate-sounds.mjs (the effects, and the music: an ElevenLabs song), the
 // buy bonus button's logo (the same red swoosh as the other games) and the menus' two fonts. Since
 // 2026-12-15 the background is the user's own: the autumn forest (below).
 export default {
@@ -22,7 +56,51 @@ export default {
 		src: new URL('../../assets/forest-hide.webp', import.meta.url).href,
 		preload: true,
 	},
-	// the low symbols: the user's stone letters, L1-L5 = A K Q J 10 (art-source/letter-symbols.py; Symbol)
+	// the premiums H1-H3: the user's framed mushrooms, each landing (`land`) and looping its idle (`idle`)
+	// (art-source/premiums-spine.py, constants PREMIUM_ART; Symbol, PremiumSpine). H4 and H5: below
+	premiumMascot: premiumSpine(
+		new URL('../../assets/spines/premiums/mascot.json', import.meta.url).href,
+	),
+	premiumChanterelle: premiumSpine(
+		new URL('../../assets/spines/premiums/chanterelle.json', import.meta.url).href,
+	),
+	premiumOyster: premiumSpine(
+		new URL('../../assets/spines/premiums/oyster.json', import.meta.url).href,
+	),
+	// the FS symbol (S, the scatter): the user's gold F and S on a stone circle, dropping (`land`) and bursting
+	// out like jelly when it starts free spins (`hit`); at rest its setup pose (art-source/fs-spine.py, constants
+	// SCATTER_ART; Symbol, PremiumSpine)
+	fsSymbol: {
+		type: 'spine',
+		src: {
+			atlas: new URL('../../assets/spines/fs/fs.atlas', import.meta.url).href,
+			skeleton: new URL('../../assets/spines/fs/fs.json', import.meta.url).href,
+			scale: 1,
+		},
+	},
+	// the unframed mushroom symbols, on one atlas page (art-source/mushrooms-spine.py; constants PREMIUM_ART;
+	// Symbol, PremiumSpine), each dropping (`land`), idling (`idle`) and popping away in a burst when it wins
+	// (`hit`, ends gone), as a premium's. The WILD (W): the user's gold WILD letters in front of a white mushroom
+	wildSymbol: mushroomSpine(
+		new URL('../../assets/spines/mushrooms/wild.json', import.meta.url).href,
+	),
+	// H4: two glowing blue mushrooms on a mossy log
+	blueLogSymbol: mushroomSpine(
+		new URL('../../assets/spines/mushrooms/blue_log.json', import.meta.url).href,
+	),
+	// H5: three orange mushrooms on a mossy skull
+	mossySkullSymbol: mushroomSpine(
+		new URL('../../assets/spines/mushrooms/mossy_skull.json', import.meta.url).href,
+	),
+	// the lows' stone letters, L1-L5 = A K Q J 10 (constants PREMIUM_ART; Symbol, PremiumSpine): each dropping
+	// (`land`) and, when it wins, crouching, springing, rocking and popping away in a burst (`hit`, ends gone); at
+	// rest its setup pose, the still
+	letterA: letterSpine(new URL('../../assets/spines/letters/a.json', import.meta.url).href),
+	letterK: letterSpine(new URL('../../assets/spines/letters/k.json', import.meta.url).href),
+	letterQ: letterSpine(new URL('../../assets/spines/letters/q.json', import.meta.url).href),
+	letterJ: letterSpine(new URL('../../assets/spines/letters/j.json', import.meta.url).href),
+	letter10: letterSpine(new URL('../../assets/spines/letters/10.json', import.meta.url).href),
+	// the letters' stills, the user's pictures (art-source/symbol-pictures.py), for the rules' pay table (GameInfo)
 	symbolL1: {
 		type: 'sprite',
 		src: new URL('../../assets/symbols/l1.webp', import.meta.url).href,
@@ -48,6 +126,24 @@ export default {
 		src: new URL('../../assets/symbols/l5.webp', import.meta.url).href,
 		preload: true,
 	},
+	// the free spins count's sign (FreeSpinCounter): the user's mossy wooden sign (art-source/fs-sign.py)
+	fsSign: {
+		type: 'sprite',
+		src: new URL('../../assets/fs-sign.webp', import.meta.url).href,
+	},
+	// the logo: the user's MUSHROOM MANIACS (IDLE/mushroom_maniacs_idle.blend) as Spine, its letters floating
+	// and its two big mushrooms swaying (art-source/logo-spine.py; LOGO_ART; not the folder's sprite sheets:
+	// Snow Blind's ran an iPhone 12 out of graphics memory). The start screen shows it (LoadingScreen), so
+	// it loads first; in the game it is at the top right on wide screens (Logo)
+	logo: {
+		type: 'spine',
+		src: {
+			atlas: new URL('../../assets/spines/logo/logo.atlas', import.meta.url).href,
+			skeleton: new URL('../../assets/spines/logo/logo.json', import.meta.url).href,
+			scale: 1,
+		},
+		preload: true,
+	},
 	// the game's lettering: the user's stone font, a picture per glyph (frames stoneFont/<glyph>), cut by
 	// art-source/stone-font.py; drawn by StoneText, the start screen's too
 	stoneFont: {
@@ -65,20 +161,14 @@ export default {
 		type: 'sprite',
 		src: new URL('../../assets/board-wood.webp', import.meta.url).href,
 	},
-	// the free spins counter's panel (FreeSpinCounter): the frame's sign made taller (art-source/fs-panel.py)
-	fsPanel: {
-		type: 'sprite',
-		src: new URL('../../assets/fs-panel.webp', import.meta.url).href,
-	},
-	// the mascot right of the board (Mascot): the user's grumpy smoking mushroom, IDLE/mushroom_mascot_idle.blend
-	// as Spine, its atlas shrunk by art-source/mascot-spine.py; only on wide screens, so loaded once the
-	// screen is one (Game)
+	// the mascot right of the board (Mascot): the user's grumpy smoking mushroom as Spine, his idle, big win
+	// and shocked reaction in one skeleton (mushroom_mascot_big_win.blend's export), its atlas shrunk by
+	// art-source/mascot-spine.py; only on wide screens, so loaded once the screen is one (Game)
 	mascot: {
 		type: 'spine',
 		src: {
-			atlas: new URL('../../assets/spines/mascot/mushroom_mascot_idle.atlas', import.meta.url).href,
-			skeleton: new URL('../../assets/spines/mascot/mushroom_mascot_idle.json', import.meta.url)
-				.href,
+			atlas: new URL('../../assets/spines/mascot/mushroom_mascot.atlas', import.meta.url).href,
+			skeleton: new URL('../../assets/spines/mascot/mushroom_mascot.json', import.meta.url).href,
 			scale: 1,
 		},
 		lazy: true,
@@ -86,6 +176,13 @@ export default {
 	sound: {
 		type: 'audio',
 		src: new URL('../../assets/audio/sounds.json', import.meta.url).href,
+		preload: true,
+	},
+	// the music (the song, bgm_main), in a sprite of its own: its audio is fetched once the effects' is in,
+	// so they are ready first (see EnableSound; Cold Snap's way)
+	music: {
+		type: 'audio',
+		src: new URL('../../assets/audio/music.json', import.meta.url).href,
 		preload: true,
 	},
 	buyBonusLogo: {

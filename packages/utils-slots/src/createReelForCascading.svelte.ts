@@ -83,7 +83,7 @@ export function createReelForCascading<TRawSymbol extends object, TSymbolState e
 	let paddingSize = 0;
 
 	const delaySpinByReelIndex = async () => {
-		await waitForTimeout(reelState.spinOptions().reelFallOutDelay * reelOptions.reelIndex);
+		await waitAtPace(reelState.spinOptions().reelFallOutDelay * reelOptions.reelIndex);
 	};
 
 	const preSpin = async ({
@@ -112,9 +112,9 @@ export function createReelForCascading<TRawSymbol extends object, TSymbolState e
 				reelState.spinOptions().symbolFallOutInterval *
 				(reelLengthInBoard - reelSymbol.symbolIndexOfBoard);
 
-			await waitForTimeout(delay);
+			await waitAtPace(delay);
 			reelSymbol.symbolState = 'spin' as TSymbolState;
-			await reelSymbol.symbolY.set(newSymbolY, {
+			await fallTo(reelSymbol, newSymbolY, {
 				duration,
 				easing: reelState.spinOptions().symbolFallOutEasing,
 			});
@@ -164,10 +164,71 @@ export function createReelForCascading<TRawSymbol extends object, TSymbolState e
 		};
 	};
 
+	// With dropPace: the time a part of the drop takes (ms at pace 1), run frame by frame at the pace of the moment.
+	// onframe gets how much of it has gone by, and how long the rest will take at this pace.
+	const runAtPace = (
+		time: number,
+		pace: () => number,
+		onframe?: (args: { gone: number; left: number }) => void,
+	) =>
+		new Promise<void>((resolve) => {
+			let gone = 0;
+			let last = performance.now();
+			const frame = (now: number) => {
+				const speed = pace();
+				gone = Math.min(time, gone + Math.max(0, now - last) * speed);
+				last = Math.max(last, now);
+				onframe?.({ gone, left: (time - gone) / speed });
+				if (gone < time) requestAnimationFrame(frame);
+				else resolve();
+			};
+			if (time > 0) requestAnimationFrame(frame);
+			else {
+				onframe?.({ gone: 0, left: 0 });
+				resolve();
+			}
+		});
+
+	const waitAtPace = (time: number) =>
+		reelOptions.dropPace ? runAtPace(time, reelOptions.dropPace) : waitForTimeout(time);
+
+	// A symbol's way down to `y`, `delay` from now. onfalling: with dropPace, each frame till it is there, how long that
+	// will still take (ms).
+	const fallTo = async (
+		reelSymbol: ReelSymbol,
+		y: number,
+		{
+			delay = 0,
+			duration,
+			easing,
+			onfalling,
+		}: {
+			delay?: number;
+			duration: number;
+			easing?: (t: number) => number;
+			onfalling?: (left: number) => void;
+		},
+	) => {
+		const pace = reelOptions.dropPace;
+		if (!pace) {
+			await reelSymbol.symbolY.set(y, { duration, delay, easing });
+			return;
+		}
+		const from = reelSymbol.symbolY.current;
+		await runAtPace(delay + duration, pace, ({ gone, left }) => {
+			const share = duration > 0 ? Math.max(0, gone - delay) / duration : 1;
+			reelSymbol.symbolY.set(share < 1 ? from + (y - from) * (easing?.(share) ?? share) : y, {
+				duration: 0,
+			});
+			if (left > 0) onfalling?.(left);
+		});
+	};
+
 	const fallIn = async () => {
 		const fallInDelayMultiplier = paddingSize / reelLength - 1;
-		const waitToStartFallingIn = async () =>
-			await waitForTimeout(reelState.spinOptions().reelFallInDelay * fallInDelayMultiplier);
+		const waitToStartFallingIn = async () => {
+			await waitAtPace(reelState.spinOptions().reelFallInDelay * fallInDelayMultiplier);
+		};
 
 		// Q: When to skip the waitToStartFallingIn?
 		// A: When stop button is clicked(isTurbo) and is noStop is false, or always once skip is called
@@ -182,15 +243,20 @@ export function createReelForCascading<TRawSymbol extends object, TSymbolState e
 		}
 
 		reelState.motion = 'fallingIn';
-		const landLead = reelOptions.landLead?.() ?? 0;
+		const landLead = () => reelOptions.landLead?.() ?? 0;
 
 		await moveAllSymbolsWith(async (reelSymbol) => {
 			const oldSymbolY = reelSymbol.symbolY.current;
 			const newSymbolY = getSymbolY(reelSymbol.symbolIndexOfBoard);
 			const distance = newSymbolY - oldSymbolY;
-			const delay =
-				reelState.spinOptions().symbolFallInInterval *
-				(reelLengthInBoard - reelSymbol.symbolIndexOfBoard);
+			// (one by one: the n-th board row from the bottom n intervals on, a padding row with its neighbour)
+			const intervals = reelState.spinOptions().symbolFallInOneByOne
+				? Math.min(
+						reelLengthInBoard - 1,
+						Math.max(0, reelLengthInBoard - 1 - reelSymbol.symbolIndexOfBoard),
+					)
+				: reelLengthInBoard - reelSymbol.symbolIndexOfBoard;
+			const delay = reelState.spinOptions().symbolFallInInterval * intervals;
 			const bounceDistance =
 				reelOptions.symbolHeight * reelState.spinOptions().symbolFallInBounceSizeMulti;
 			const bounceDuration = bounceDistance / reelState.spinOptions().symbolFallInBounceSpeed;
@@ -208,16 +274,20 @@ export function createReelForCascading<TRawSymbol extends object, TSymbolState e
 					symbolIndex: reelSymbol.symbolIndexOfBoard + 1,
 				});
 			};
-			if (landLead > 0) {
-				waitForTimeout(delay + Math.max(0, landDuration - landLead)).then(() => {
+			const lead = landLead();
+			if (lead > 0 && !reelOptions.dropPace) {
+				waitForTimeout(delay + Math.max(0, landDuration - lead)).then(() => {
 					if (!arrived) startLand();
 				});
 			}
 			const stopWatching = watchComingIntoView(reelSymbol);
-			await reelSymbol.symbolY.set(newSymbolY - bounceDistance, {
+			await fallTo(reelSymbol, newSymbolY - bounceDistance, {
 				duration: landDuration,
 				delay,
 				easing: reelState.spinOptions().symbolFallInEasing,
+				onfalling: (left) => {
+					if (!landStarted && left <= landLead()) startLand();
+				},
 			});
 			arrived = true;
 			stopWatching();
@@ -229,10 +299,7 @@ export function createReelForCascading<TRawSymbol extends object, TSymbolState e
 			if (reelSymbol.symbolIndexOfBoard === reelLengthInBoard - 1) {
 				onSpinFinishing();
 			}
-			await reelSymbol.symbolY.set(newSymbolY, {
-				duration: bounceDuration,
-				easing: backOut,
-			});
+			await fallTo(reelSymbol, newSymbolY, { duration: bounceDuration, easing: backOut });
 		});
 
 		reelState.motion = 'stopped';

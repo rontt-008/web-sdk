@@ -3,10 +3,24 @@
 	import { UI_FONT_FAMILY } from 'constants-shared/fonts';
 
 	import config from '../game/config';
-	import { SYMBOL_LOOK } from '../game/constants';
-	import { LOW_SYMBOLS, type LowSymbol } from '../game/lowSymbols';
+	import { SYMBOL_LOOK, PREMIUM_ART, SCATTER_ART } from '../game/constants';
+	import { SYMBOL_PICTURES, type PictureSymbol } from '../game/symbolPictures';
 	import assets from '../game/assets';
-	import { BONUS_COLORS } from '../game/betModes';
+	import {
+		BONUS_COLORS,
+		BONUS_SPINS,
+		BONUS_TITLES,
+		RETRIGGER_SPINS,
+		FEATURE_MULTIPLIERS,
+		MULTIPLIER_CAP,
+		MYSTERY_SHARES,
+		BOOST_MODE,
+		SUPER_BOOST_MODE,
+		FEATURE_SPIN_MODE,
+		BONUS_MODE,
+		SUPER_MODE,
+		MYSTERY_MODE,
+	} from '../game/betModes';
 	import type { SymbolName } from '../game/types';
 
 	// The game rules, opened straight from the menu key (uiTheme's hidePayTable, hideSettings and
@@ -16,9 +30,9 @@
 	// rules picture of 2026-12-16), tumbles, the multiplier, the wild, free spins, the bonus menu's modes,
 	// RTP, the controls of the Bet Panel keys and the disclaimer. Open, no cards, in the Bet Panel's
 	// colours: green headings and control names, the most of a symbol in the WIN amount's yellow, a mode's
-	// name in its card's colour. The rules as the PLACEHOLDER math has them (math-sdk games/new_game
-	// game_config.py); the bonus menu's modes are still the SDK's samples (betModes), so what they do here
-	// follows their sample texts until the game has its own.
+	// name in its card's colour. The rules as the math has them (math-sdk games/new_game game_config.py,
+	// 2026-12-18: the WILD a hit leaves, the multiplier doubling every hit and kept into free spins, three
+	// kinds of free spins, the six modes of the bonus menu: betModes).
 
 	// the words social mode uses instead of bet, buy, pay and cost (Stake Engine's restricted words; "Pay
 	// table" is one too, so the symbol wins' heading changes, guideline 77)
@@ -29,6 +43,8 @@
 				buyBonus: 'GET BONUS',
 				buyButton: 'PLAY',
 				buyIt: 'start it',
+				// (Engine's word for "bought")
+				bought: 'instantly triggered',
 				costs: 'is played for',
 				cost: 'Played for',
 				pays: 'wins',
@@ -39,6 +55,7 @@
 				buyBonus: 'BUY BONUS',
 				buyButton: 'BUY',
 				buyIt: 'buy it',
+				bought: 'bought',
 				costs: 'costs',
 				cost: 'Cost',
 				pays: 'pays',
@@ -48,8 +65,8 @@
 
 	type PayingSymbol = Exclude<SymbolName, 'S'>;
 
-	// best paying first: the high symbols, then the low ones
-	const HIGH: PayingSymbol[] = ['H1', 'H2', 'H3', 'H4'];
+	// best paying first: the WILD and the high symbols, then the low ones
+	const HIGH: PayingSymbol[] = ['W', 'H1', 'H2', 'H3', 'H4', 'H5'];
 	const LOW: PayingSymbol[] = ['L1', 'L2', 'L3', 'L4', 'L5'];
 
 	// [how many reels in a row, the win of each way as a multiple of the bet], the most first
@@ -58,33 +75,51 @@
 			.map((entry) => Object.entries(entry)[0] as [string, number])
 			.sort(([a], [b]) => Number(b) - Number(a));
 
-	// the math's free spins (game_config.py freespin_triggers): by how many scatters start them, and
-	// how many more spins scatters add during them
-	const FREE_SPINS: Record<number, number> = { 3: 10, 4: 12, 5: 15 };
-	const FREE_SPINS_ADDED: Record<number, number> = { 3: 5, 4: 8, 5: 10 };
-	// the multiplier's highest (game_config.py MULT_CAP)
-	const MULT_CAP = 1024;
+	// the math's free spins (game_config.py BONUS_KINDS): by how many FS start them, which they are and how
+	// many spins; and how many more spins FS add during them. More FS than the most in the table count as
+	// that many (game_executables fs_count, kind_for: 6 FS are a HIDDEN BONUS too, and add 8 spins during
+	// free spins), so the last is "5+" (Engine guideline 29)
+	const FREE_SPINS = [
+		{ fs: '3', title: BONUS_TITLES.normal, spins: BONUS_SPINS.normal },
+		{ fs: '4', title: BONUS_TITLES.super, spins: BONUS_SPINS.super },
+		{ fs: '5+', title: BONUS_TITLES.hidden, spins: BONUS_SPINS.hidden },
+	];
+	const FREE_SPINS_ADDED: Record<number, number> = RETRIGGER_SPINS;
 
 	const percent = (value: number) => `${(value * 100).toFixed(2)}%`;
+	const share = (value: number) => `${Math.round(value * 100)}%`;
 	const times = (value: number) => `${value.toLocaleString('en-US')}x`;
 	const css = (color: number) => `#${color.toString(16).padStart(6, '0')}`;
 	// "a, b and c"
 	const all = (items: string[]) =>
 		`${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
-	// "3 scatters add 5 spins, 4 add 8 and 5 add 10"
+	// "3 FS add 3 spins, 4 add 5 and 5 or more add 8"
+	const retriggerEntries = Object.entries(FREE_SPINS_ADDED);
 	const retriggers = all(
-		Object.entries(FREE_SPINS_ADDED).map(([count, spins], index) =>
-			index === 0 ? `${count} scatters add ${spins} spins` : `${count} add ${spins}`,
+		retriggerEntries.map(([count, spins], index) =>
+			index === 0
+				? `${count} FS add ${spins} spins`
+				: index === retriggerEntries.length - 1
+					? `${count} or more add ${spins}`
+					: `${count} add ${spins}`,
 		),
 	);
 
 	// the bonus menu's modes, as its cards show them: switched on (ACTIVATE) or bought (BUY)
 	const MODE_TEXT: Record<string, string> = {
-		ANTE: 'Free spins start twice as often.',
-		SUPERANTE: 'At least one scatter lands on every spin, and free spins start about 1 spin in 20.',
-		SUPERSPIN: "All of the game's features are boosted.",
-		BONUS: 'Straight to free spins: the round starts with a spin that lands 3 or more scatters.',
-		SUPER: 'Straight to free spins, with a better start than the BONUS.',
+		[BOOST_MODE]: 'Free spins of every kind start 3 times as often.',
+		[SUPER_BOOST_MODE]:
+			`At least one FS lands on every spin, and ${BONUS_TITLES.normal} and ${BONUS_TITLES.super} ` +
+			'start far more often.',
+		[FEATURE_SPIN_MODE]:
+			`Every spin hits at least once, and its multiplier starts at ${times(FEATURE_MULTIPLIERS[0])} to ` +
+			`${times(FEATURE_MULTIPLIERS[1])}: the low ones far more often than the high ones. No free spins.`,
+		[BONUS_MODE]: `Straight to ${BONUS_SPINS.normal} ${BONUS_TITLES.normal}: the round starts with a spin that lands 3 FS.`,
+		[SUPER_MODE]: `Straight to ${BONUS_SPINS.super} ${BONUS_TITLES.super}: the round starts with a spin that lands 4 FS.`,
+		[MYSTERY_MODE]:
+			`A spin with an FS on reels 1 and 2 that starts the ${BONUS_TITLES.hidden} ${share(MYSTERY_SHARES.hidden)} ` +
+			`of the time, ${BONUS_TITLES.super} ${share(MYSTERY_SHARES.superFreeSpins)}, ${BONUS_TITLES.normal} ` +
+			`${share(MYSTERY_SHARES.freeSpins)}, and no bonus ${share(MYSTERY_SHARES.none)}.`,
 	};
 	const modes = $derived(stateMetaDerived.betModeMetaList());
 	const activates = $derived(modes.filter((mode) => mode.type === 'activate'));
@@ -92,15 +127,19 @@
 	const switchedOn = $derived(all(activates.map((mode) => mode.text.title)));
 	const bought = $derived(all(buys.map((mode) => mode.text.title)));
 
-	// every way to play with its cost; one RTP and max win for the whole game until it has its own
-	// math per mode
+	// every way to play with its cost, RTP and max win (the math's: config.ts betModes, by the mode's key
+	// lowercased)
+	type MathMode = keyof typeof config.betModes;
 	const BASE = config.betModes.base;
 	const maxWin = Math.max(...Object.values(config.betModes).map((mode) => mode.max_win));
+	const mathMode = (key: string) => config.betModes[key.toLowerCase() as MathMode] ?? BASE;
 	const table = $derived([
-		{ name: 'Base game', cost: BASE.cost },
+		{ name: 'Base game', cost: BASE.cost, rtp: BASE.rtp, maxWin: BASE.max_win },
 		...[...activates, ...buys].map((mode) => ({
 			name: mode.text.title,
 			cost: mode.costMultiplier,
+			rtp: mathMode(mode.mode).rtp,
+			maxWin: mathMode(mode.mode).max_win,
 		})),
 	]);
 
@@ -145,13 +184,24 @@
 		cells.some(([r, y]) => r === reel && y === row);
 </script>
 
-<!-- a symbol as on the board: a low one's stone letter, the others' placeholder tile -->
+<!-- a symbol as on the board: a premium's framed mushroom (its first frame), the unframed ones (H4, H5, the wild)
+	and the FS symbol (their stills), a low one's stone letter (its still picture: the letters are skeletons on the
+	board too, PREMIUM_ART, but their stills are cropped to the letter), the others' placeholder tile -->
 {#snippet tile(name: SymbolName)}
 	{@const look = SYMBOL_LOOK[name]}
-	{@const low = LOW_SYMBOLS[name as LowSymbol]}
-	{#if low}
-		<div class="symbol letter">
-			<img src={assets[low.key].src} alt={name} />
+	{@const picture = SYMBOL_PICTURES[name as PictureSymbol]}
+	{@const premium = picture ? undefined : PREMIUM_ART[name]}
+	{#if premium}
+		<div class="symbol picture {premium.size ? 'cell' : 'premium'}">
+			<img src={premium.still} alt={name} />
+		</div>
+	{:else if name === 'S'}
+		<div class="symbol picture scatter">
+			<img src={SCATTER_ART.still} alt="FS" />
+		</div>
+	{:else if picture}
+		<div class="symbol picture {picture.fit}">
+			<img src={assets[picture.key].src} alt={name} />
 		</div>
 	{:else}
 		<div
@@ -189,7 +239,8 @@
 	<!-- the game in a few lines -->
 	<div class="lead">
 		<p>
-			NEW GAME is a {REELS}x{ROWS} game with {WAYS} ways to win, tumbles and a doubling multiplier.
+			MUSHROOM MANIACS is a {REELS}x{ROWS} game with {WAYS} ways to win, tumbles, a WILD after every
+			hit and a multiplier that doubles with every hit.
 		</p>
 		<p>Theoretical RTP {percent(BASE.rtp)}. Max win {times(maxWin)}.</p>
 	</div>
@@ -200,7 +251,7 @@
 			Wins of each way as a multiple of the {words.bet}, by how many reels in a row from the
 			leftmost the symbol is on.
 		</p>
-		<div class="symbols four">
+		<div class="symbols three">
 			{#each HIGH as symbol}
 				{@render symbolPays(symbol)}
 			{/each}
@@ -242,8 +293,10 @@
 	<section>
 		<h2>Tumbles</h2>
 		<p>
-			After a win the winning symbols disappear: the symbols above fall into their places and new
-			ones fall in from the top. Then the board {words.pays} again, until a tumble brings no win.
+			After a win the winning symbols disappear, WILDs among them, and a WILD appears in one of
+			their places, at random. Then the symbols left on each reel, WILDs too, fall into the empty
+			places below them, and new ones fall in from the top. A WILD stays on the board until it is
+			part of a win. Then the board {words.pays} again, until a tumble brings no win.
 		</p>
 	</section>
 
@@ -254,11 +307,14 @@
 			win is multiplied by it, and then it doubles: {@render multiplier(1)}, {@render multiplier(
 				2,
 			)},
-			{@render multiplier(4)}, {@render multiplier(8)} and on, up to {@render multiplier(MULT_CAP)}.
+			{@render multiplier(4)}, {@render multiplier(8)} and on, up to {@render multiplier(
+				MULTIPLIER_CAP,
+			)}.
 		</p>
 		<p>
-			In the base game it goes back to {@render multiplier(1)} at every spin. In free spins it starts
-			at {@render multiplier(1)} and keeps growing for the whole bonus.
+			In the base game it goes back to {@render multiplier(1)} at every spin. Free spins start at the
+			multiplier the spin that started them reached, and it keeps growing for the whole bonus: it never
+			goes back.
 		</p>
 	</section>
 
@@ -266,8 +322,9 @@
 		<h2>Wild</h2>
 		<div class="feature">{@render tile('W')}</div>
 		<p>
-			The wild lands on reels 2, 3 and 4 only and stands in for every symbol but the scatter. It
-			goes with the symbols it wins with.
+			The WILD stands in for every symbol but the FS, and WILDs on all 5 reels win on their own. A
+			WILD appears after every hit (see Tumbles), and now and then one lands on reels 2 to 5. It
+			disappears with the symbols it wins with.
 		</p>
 	</section>
 
@@ -275,19 +332,22 @@
 		<h2>Free spins</h2>
 		<div class="feature">{@render tile('S')}</div>
 		<p>
-			3 or more scatters anywhere on the board start free spins. Scatters win nothing themselves.
+			3 or more FS anywhere on the board, once the tumbles are done, start free spins. FS win
+			nothing themselves.
 		</p>
 		<div class="boxes three">
-			{#each Object.entries(FREE_SPINS) as [scatters, spins]}
+			{#each FREE_SPINS as kind}
 				<div class="box">
-					<span class="big">{scatters} scatters</span>
-					<span class="spins">{spins} free spins</span>
+					<span class="big">{kind.fs} FS</span>
+					<span class="kind">{kind.title}</span>
+					<span class="spins">{kind.spins} spins</span>
 				</div>
 			{/each}
 		</div>
 		<p>
-			During free spins, {retriggers}. The round's win is the base game spin's win plus every free
-			spin's.
+			They only differ in how many spins they give. The {BONUS_TITLES.hidden} can't be {words.bought}
+			on its own: it comes from spins, or from the MYSTERY BONUS. During free spins, {retriggers}. The
+			round's win is the base game spin's win plus every free spin's.
 		</p>
 	</section>
 
@@ -310,7 +370,7 @@
 			{/each}
 		</div>
 		<p class="sub">Started from the bonus menu, once, for the price below times the {words.bet}.</p>
-		<div class="boxes two">
+		<div class="boxes three">
 			{#each buys as mode}
 				<div class="box">
 					<span class="mode-head">
@@ -335,8 +395,8 @@
 						<tr>
 							<td>{row.name}</td>
 							<td>{times(row.cost)}</td>
-							<td>{percent(BASE.rtp)}</td>
-							<td>{times(maxWin)}</td>
+							<td>{percent(row.rtp)}</td>
+							<td>{times(row.maxWin)}</td>
 						</tr>
 					{/each}
 				</tbody>
@@ -363,15 +423,17 @@
 				<dt>{words.bet.toUpperCase()}</dt>
 				<dd>
 					The &minus; and + keys either side of the {words.bet} lower or raise it one level at a time,
-					and the slider under it sets it straight away. Press the {words.bet} to pick one from the menu.
+					and the slider under it sets it straight away. Press the {words.bet} to open its menu: pick a
+					level there (MAX is the highest), or step through them with the menu's &minus; and +, then
+					press CONFIRM.
 				</dd>
 			</div>
 			<div>
 				<dt>AUTOPLAY</dt>
 				<dd>
-					The circular arrow key opens the autoplay settings: choose the number of spins and, under
-					ADVANCED, a loss limit and a single win limit, then start. While autoplay runs, the key
-					shows the spins left; press it again to stop autoplay.
+					The circular arrow key opens the autoplay settings: choose the number of spins (&infin;: until
+					you stop it) and, under ADVANCED, a loss limit and a single win limit, then press START
+					AUTOPLAY. While autoplay runs, the key shows the spins left; press it again to stop autoplay.
 				</dd>
 			</div>
 			<div>
@@ -403,7 +465,9 @@
 					what it {words.costs}, then press CONFIRM to {words.buyIt}. {switchedOn} are switched on the
 					same way, with ACTIVATE and CONFIRM; while one is on, this key shows an X: press it to switch
 					it off. CANCEL, or the X at the top right of the window, goes back without changing anything.
-					The key is greyed out while a round plays.
+					Under the cards the bonus menu shows the balance and the {words.bet}: the slider and the +
+					and &minus; keys beside it change the {words.bet}, and every price with it. The key is greyed
+					out while a round plays.
 				</dd>
 			</div>
 			<div>
@@ -531,9 +595,9 @@
 		gap: 1.5rem 1.25rem;
 		width: 100%;
 
-		&.four {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
-			max-width: 40rem;
+		&.three {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			max-width: 32rem;
 		}
 
 		&.five {
@@ -549,7 +613,7 @@
 		gap: 0.9rem;
 	}
 
-	/* the placeholder tile, as on the board and in BonusArt */
+	/* the placeholder tile, as on the board */
 	.symbol {
 		box-sizing: border-box;
 		display: flex;
@@ -572,8 +636,8 @@
 			font-size: 0.85rem;
 		}
 
-		/* a stone letter: the picture alone */
-		&.letter {
+		/* the user's picture alone: a stone letter, a premium bigger (as on the board) */
+		&.picture {
 			border: none;
 			border-radius: 0;
 			box-shadow: none;
@@ -583,6 +647,24 @@
 				width: 92%;
 				height: 92%;
 				object-fit: contain;
+			}
+
+			&.high img {
+				width: 108%;
+				height: 108%;
+			}
+
+			/* a framed premium: as big as on the board (its frame nearly fills its picture) */
+			&.premium img {
+				width: 112%;
+				height: 112%;
+			}
+
+			/* the FS symbol and the unframed ones: as big as on the board (1 cell to the premiums' 1.075) */
+			&.scatter img,
+			&.cell img {
+				width: 104%;
+				height: 104%;
 			}
 		}
 	}
@@ -735,6 +817,12 @@
 		color: var(--text);
 	}
 
+	/* which free spins they are */
+	.kind {
+		font-weight: 700;
+		color: var(--heading);
+	}
+
 	.spins {
 		font-family: var(--ui-font-heading, inherit);
 		font-size: 1.35rem;
@@ -858,7 +946,7 @@
 	}
 
 	@media (max-width: 34rem) {
-		.symbols.four,
+		.symbols.three,
 		.symbols.five {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}

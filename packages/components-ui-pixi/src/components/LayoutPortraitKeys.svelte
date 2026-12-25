@@ -5,7 +5,6 @@
 
 	import { stateSound, stateUi } from 'state-shared';
 	import { FadeContainer } from 'components-pixi';
-	import { MainContainer } from 'components-layout';
 	import { Container, Graphics, Rectangle } from 'pixi-svelte';
 	import { waitForResolve } from 'utils-shared/wait';
 
@@ -18,6 +17,7 @@
 	import { getMenuButtons, getUiTheme } from '../theme';
 	import { PORTRAIT_PANEL_FOLD, UI_BASE_SIZE } from '../constants';
 	import { SLAB_LOOK, drawSlab, drawWell, getKeyColors } from '../keys';
+	import { getPortraitKeys, portraitKeysFold } from '../phoneKeys.svelte';
 
 	const props: LayoutUiProps = $props();
 	const context = getContext();
@@ -25,39 +25,45 @@
 	const menuButtons = $derived(getMenuButtons(props, theme));
 
 	// LayoutDesktopKeys' look (the user's Bet Panel design, 2026-12-15) for tall screens (a phone held
-	// upright), in LayoutPortraitBar's three rows and space, so games fit their board above it the same
-	// way (below PORTRAIT_UI_HEIGHT):
-	//   [ BALANCE      WIN     ( - BET + ) ]     a slab, the bet in a well with its slider
-	//     turbo       ( SPIN )      auto spin    keys
-	//   ( menu  music  sound )        (BUY)      a well of keys, the buy bonus key
-	// The design has no phone version: this is its parts, bigger for fingers. Sizes are in the standard
-	// layout (1080 wide), from its middle (x) and bottom (y); UNIT is the design's px in it, for the
-	// slab's and the wells' edges.
+	// upright; and the tablet layout's screens taller than wide, LayoutTabletKeys), in three rows:
+	//   [ BALANCE      WIN     ( - PLAY AMOUNT + ) ]     a slab, the bet in a well with its slider
+	//     turbo       ( SPIN )      auto spin            keys
+	//   ( menu  music  sound )        (BUY)              a well of keys, the buy bonus key
+	// The design has no phone version: this is its parts, bigger for fingers. Sizes are in PORTRAIT_KEYS'
+	// units (1080 across, drawn as wide as the screen: getPortraitKeys), from the middle (x) and the bottom
+	// (y) of the screen; UNIT is the design's px in them, for the slab's and the wells' edges. Tightened and
+	// its words made bigger on 2026-12-21 (the user: "make the ui here alot better for phone users"): the
+	// labels were 7 px on a phone, the bet's label squeezed into its row beside the amount.
 	const UNIT = 2.4;
 	const SIDE = 500;
-	const SLAB = { y: 590, height: 170, radius: 48, padding: 14 };
+	// (its top edge, y + height / 2, is PORTRAIT_KEYS.height)
+	const SLAB = { y: 565, height: 180, radius: 48, padding: 14 };
 	const WELL_RADIUS = 34;
 	const WELL_HEIGHT = SLAB.height - (SLAB_LOOK.border * UNIT + SLAB.padding) * 2;
-	// the bet's well at the slab's right end: its keys, the gap round them, the bet's row and its slider
-	// above and below the middle, and the slider's size (the design's times SLIDER_SCALE)
-	const BET_WELL = { width: 420, key: 92, gap: 16, rowLift: 28, sliderDrop: 30 };
+	// the bet's well at the slab's right end: its keys and the gap round them, the label over the amount
+	// above its middle (textY) and the slider under them (sliderY), the slider's size (the design's times
+	// SLIDER_SCALE)
+	const BET_WELL = { width: 430, key: 96, gap: 14, textY: -20, sliderY: 38 };
 	const SLIDER_SCALE = 2;
 	const BALANCE_WIDTH = 250;
 	// between the balance, the win and the bet's well
-	const GAP = 20;
+	const GAP = 18;
 	const TEXT = {
-		amounts: { label: 26, value: 54, gap: 12 },
-		bet: { label: 22, value: 40, gap: 0, row: true },
+		amounts: { label: 30, value: 58, gap: 8 },
+		bet: { label: 26, value: 46, gap: 2 },
 	};
 
-	const ROW_Y = 320;
-	const SPIN = 320;
+	const ROW_Y = 300;
+	const SPIN = 300;
 	const SIDE_KEY = { x: 345, size: 150 };
 
-	const BOTTOM_Y = 110;
-	const SOUND_WELL = { height: 150, key: 110, padding: 20, gap: 16 };
-	const BUY_BONUS = 160;
-	const MENU_ITEM_SPACING = 140;
+	const BOTTOM_Y = 100;
+	const SOUND_WELL = { height: 144, key: 108, padding: 18, gap: 14 };
+	const BUY_BONUS = 156;
+	const MENU_ITEM_SPACING = 136;
+	// the volume sliders over the music and sound keys, this much bigger for a finger (64 x 230 units
+	// otherwise: about 23 x 83 px on a phone)
+	const VOLUME_SLIDER_SCALE = 1.9;
 
 	const keys = theme?.keys;
 	const colors = getKeyColors(keys);
@@ -82,9 +88,10 @@
 	);
 	const buyBonusX = SIDE - BUY_BONUS * 0.5;
 
-	const standard = $derived(context.stateLayoutDerived.mainLayoutStandard());
-	const middle = $derived(standard.width * 0.5);
-	const bottom = $derived(standard.height);
+	// drawn as wide as the screen at its bottom (getPortraitKeys), so its middle and bottom are 0
+	const box = $derived(getPortraitKeys(context.stateLayoutDerived.canvasSizes()));
+	const middle = 0;
+	const bottom = 0;
 
 	// During FREE SPINS the keys slide down out of sight (the drawer folds) and the slab comes down
 	// closer to the bottom, its bet's well showing the free spin counter; the arrow key brings them
@@ -119,6 +126,10 @@
 	const slabY = $derived(
 		bottom - SLAB.y + (drawerTween.current / DRAWER_Y.fold) * PORTRAIT_PANEL_FOLD,
 	);
+	// (for the game's board, which comes down with the slab: getPortraitKeys)
+	$effect(() => {
+		portraitKeysFold.amount = drawerTween.current / DRAWER_Y.fold;
+	});
 
 	const drawSlabHere = (graphics: PIXI.Graphics) =>
 		drawSlab(graphics, {
@@ -154,7 +165,59 @@
 	{@render props.logo()}
 </Container>
 
-<MainContainer standard alignVertical="bottom">
+<Container x={box.x} y={box.y} scale={box.scale}>
+	<!-- balance, win and the bet on one slab, behind the volume sliders, which open up over it -->
+	<Container x={middle} y={slabY}>
+		<Graphics draw={drawSlabHere} />
+		<Container x={(betWell.left + betWell.right) * 0.5}>
+			<Graphics draw={drawBetWell} />
+		</Container>
+
+		<Container x={balanceLeft}>
+			{@render props.amountBalance({
+				plain: { width: BALANCE_WIDTH, align: 'left', keys: TEXT.amounts },
+			})}
+		</Container>
+
+		<Container x={(win.left + win.right) * 0.5}>
+			{@render props.amountWin({
+				plain: { width: win.right - win.left, align: 'center', keys: TEXT.amounts },
+			})}
+		</Container>
+
+		{#if stateUi.freeSpinCounterShow}
+			<Container x={(betWell.left + betWell.right) * 0.5}>
+				<LabelFreeSpinCounter
+					plain={{ width: BET_WELL.width - BET_WELL.gap * 2, align: 'center', keys: TEXT.amounts }}
+				/>
+			</Container>
+		{:else}
+			<Container x={decrease} scale={BET_WELL.key / buttonFace}>
+				{@render props.buttonDecrease({ anchor: 0.5, key: 'square' })}
+			</Container>
+
+			<Container x={betLeft + betWidth * 0.5} y={BET_WELL.textY}>
+				{@render props.amountBet({
+					plain: { width: betWidth, align: 'center', keys: TEXT.bet },
+				})}
+			</Container>
+
+			<Container x={betLeft} y={BET_WELL.sliderY} scale={SLIDER_SCALE}>
+				<UiBetSlider
+					x={0}
+					y={0}
+					width={betWidth / SLIDER_SCALE}
+					track={colors.slot}
+					fill={colors.accent}
+				/>
+			</Container>
+
+			<Container x={increase} scale={BET_WELL.key / buttonFace}>
+				{@render props.buttonIncrease({ anchor: 0.5, key: 'square', accent: true })}
+			</Container>
+		{/if}
+	</Container>
+
 	<!-- the keys, which slide away during FREE SPINS -->
 	<Container x={middle} y={drawerTween.current}>
 		<!-- out of the way of the menu's keys, which stack up over them, while the menu is open -->
@@ -186,7 +249,9 @@
 				x={soundKeys[1]}
 				y={bottom - BOTTOM_Y}
 				bind:value={stateSound.volumeValueMusic}
+				sound="music"
 				buttonSize={SOUND_WELL.key}
+			scale={VOLUME_SLIDER_SCALE}
 				gap={(SOUND_WELL.height - SOUND_WELL.key) * 0.5 + SOUND_WELL.gap}
 			>
 				<Container scale={SOUND_WELL.key / buttonFace}>
@@ -197,7 +262,9 @@
 				x={soundKeys[2]}
 				y={bottom - BOTTOM_Y}
 				bind:value={stateSound.volumeValueSoundEffect}
+				sound="effects"
 				buttonSize={SOUND_WELL.key}
+			scale={VOLUME_SLIDER_SCALE}
 				gap={(SOUND_WELL.height - SOUND_WELL.key) * 0.5 + SOUND_WELL.gap}
 			>
 				<Container scale={SOUND_WELL.key / buttonFace}>
@@ -214,58 +281,6 @@
 		{/if}
 	</Container>
 
-	<!-- balance, win and the bet on one slab -->
-	<Container x={middle} y={slabY}>
-		<Graphics draw={drawSlabHere} />
-		<Container x={(betWell.left + betWell.right) * 0.5}>
-			<Graphics draw={drawBetWell} />
-		</Container>
-
-		<Container x={balanceLeft}>
-			{@render props.amountBalance({
-				plain: { width: BALANCE_WIDTH, align: 'left', keys: TEXT.amounts },
-			})}
-		</Container>
-
-		<Container x={(win.left + win.right) * 0.5}>
-			{@render props.amountWin({
-				plain: { width: win.right - win.left, align: 'center', keys: TEXT.amounts },
-			})}
-		</Container>
-
-		{#if stateUi.freeSpinCounterShow}
-			<Container x={(betWell.left + betWell.right) * 0.5}>
-				<LabelFreeSpinCounter
-					plain={{ width: BET_WELL.width - BET_WELL.gap * 2, align: 'center', keys: TEXT.amounts }}
-				/>
-			</Container>
-		{:else}
-			<Container x={decrease} scale={BET_WELL.key / buttonFace}>
-				{@render props.buttonDecrease({ anchor: 0.5, key: 'square' })}
-			</Container>
-
-			<Container x={betLeft} y={-BET_WELL.rowLift}>
-				{@render props.amountBet({
-					plain: { width: betWidth, align: 'left', keys: TEXT.bet },
-				})}
-			</Container>
-
-			<Container x={betLeft} y={BET_WELL.sliderDrop} scale={SLIDER_SCALE}>
-				<UiBetSlider
-					x={0}
-					y={0}
-					width={betWidth / SLIDER_SCALE}
-					track={colors.slot}
-					fill={colors.accent}
-				/>
-			</Container>
-
-			<Container x={increase} scale={BET_WELL.key / buttonFace}>
-				{@render props.buttonIncrease({ anchor: 0.5, key: 'square', accent: true })}
-			</Container>
-		{/if}
-	</Container>
-
 	<!-- the arrow key that brings the keys back during FREE SPINS: in the buy bonus key's place, the
 	     same size, taking taps only while it shows -->
 	<FadeContainer persistent show={stateUi.drawerButtonShow} oncomplete={drawerButtonFadeComplete}>
@@ -278,7 +293,7 @@
 			<ButtonDrawer disabled={!stateUi.drawerButtonShow} anchor={0.5} key />
 		</Container>
 	</FadeContainer>
-</MainContainer>
+</Container>
 
 {#if stateUi.menuOpen}
 	<Rectangle
@@ -295,7 +310,7 @@
 	/>
 
 	<!-- the menu's keys stack up from the menu key, which turns into the close key -->
-	<MainContainer standard alignVertical="bottom">
+	<Container x={box.x} y={box.y} scale={box.scale}>
 		<Container x={middle + soundKeys[0]} y={bottom - BOTTOM_Y}>
 			{#each menuButtons as button, index}
 				<Container
@@ -309,5 +324,5 @@
 				{@render props.buttonMenuClose({ anchor: 0.5, key: 'square' })}
 			</Container>
 		</Container>
-	</MainContainer>
+	</Container>
 {/if}

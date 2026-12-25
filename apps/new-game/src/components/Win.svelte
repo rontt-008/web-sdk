@@ -9,83 +9,46 @@
 
 <script lang="ts">
 	import { Container } from 'pixi-svelte';
-	import { FadeContainer, WinCountUpProvider } from 'components-pixi';
-	import { waitForResolve, waitForTimeout } from 'utils-shared/wait';
-	import { bookEventAmountToCurrencyString } from 'utils-shared/amount';
-	import { CanvasSizeRectangle, MainContainer } from 'components-layout';
-	import { OnMount } from 'components-shared';
+	import { waitForResolve } from 'utils-shared/wait';
 
-	import PressToContinue from './PressToContinue.svelte';
-	import StoneText from './StoneText.svelte';
-	import { SYMBOL_SIZE } from '../game/constants';
+	import BigWin from './BigWin.svelte';
 	import { getContext } from '../game/context';
 
-	// A placeholder win: the amount counting up in plain gold text over the board; a big win dims the
-	// screen and names its level (BIG WIN ... MAX WIN) above it.
+	// A spin's big win once its tumbles are done (setWin; the max win, wincap): its own screen (BigWin).
+	// Snow Blind's (2026-12-18, the user: "take the win screens from snowblind and put here but tweak them
+	// so they are not snow themed"; it was the amount counting up in the stone lettering over the board, a
+	// big win's over a dimmed screen). A smaller win shows nothing here (its banner on the stone panel was
+	// taken out the same day: "remove this box that comes when u win"; setWin sends only big ones). Each its
+	// own (keyed by `round`), so one never carries over into the next. In a container of its own, so it stays
+	// where it is among the screen's layers.
 
 	const context = getContext();
 
 	let show = $state(false);
 	let amount = $state(0);
 	let winLevelData = $state<WinLevelData>();
+	let round = $state(0);
 	let oncomplete = $state(() => {});
 
 	context.eventEmitter.subscribeOnMount({
 		winShow: () => (show = true),
-		winHide: () => (show = false),
+		winHide: () => {
+			show = false;
+			winLevelData = undefined;
+		},
 		winUpdate: async (emitterEvent) => {
 			amount = emitterEvent.amount;
 			winLevelData = emitterEvent.winLevelData;
+			round++;
 			await waitForResolve((resolve) => (oncomplete = resolve));
 		},
 	});
 </script>
 
-<FadeContainer {show}>
-	{#if winLevelData}
-		{@const isBigWin = winLevelData.type === 'big'}
-		{@const duration = winLevelData.presentDuration}
-		{@const title = winLevelData.text}
-		<WinCountUpProvider {amount} {duration} oncomplete={() => {}}>
-			{#snippet children({ countUpAmount, startCountUp, finishCountUp, countUpCompleted })}
-				{#if isBigWin}
-					<CanvasSizeRectangle backgroundColor={0x000000} backgroundAlpha={0.6} />
-				{/if}
-
-				<OnMount
-					onmount={async () => {
-						await startCountUp();
-						await waitForTimeout(300);
-						oncomplete();
-					}}
-				/>
-
-				<MainContainer>
-					<Container
-						x={context.stateGameDerived.boardLayout().x}
-						y={context.stateGameDerived.boardLayout().y}
-					>
-						{#if isBigWin && title}
-							<StoneText
-								anchor={{ x: 0.5, y: 1 }}
-								y={-SYMBOL_SIZE * 0.55}
-								text={title}
-								size={SYMBOL_SIZE * 0.5}
-							/>
-						{/if}
-						<StoneText
-							text={bookEventAmountToCurrencyString(countUpAmount)}
-							size={SYMBOL_SIZE * (isBigWin ? 0.72 : 0.56)}
-							maxWidth={context.stateGameDerived.boardFrameLayout().width * 0.9}
-						/>
-					</Container>
-				</MainContainer>
-
-				<PressToContinue
-					hideText={!isBigWin}
-					onpress={() => (countUpCompleted ? oncomplete() : finishCountUp())}
-				/>
-			{/snippet}
-		</WinCountUpProvider>
+<Container>
+	{#if show && winLevelData}
+		{#key round}
+			<BigWin {amount} level={winLevelData.level} oncomplete={() => oncomplete()} />
+		{/key}
 	{/if}
-</FadeContainer>
+</Container>

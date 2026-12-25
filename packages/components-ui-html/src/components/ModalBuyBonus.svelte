@@ -16,11 +16,14 @@
 		hiddenBetModes?: string[];
 		// the cards in one sliding row (BonusContentWrap's slider)
 		slider?: boolean;
-		// always this many cards a row (BonusContentWrap's columns)
+		// always this many cards a row, or at most (BonusContentWrap's columns and maxColumns)
 		columns?: number;
-		// the default card's shape and the wide card's colours (BonusCards' layout and colors)
+		maxColumns?: number;
+		// the default card's shape and the wide card's colours and cover pictures (BonusCards' layout,
+		// colors and covers)
 		cardLayout?: 'tall' | 'wide';
 		colors?: Record<string, string>;
+		covers?: Record<string, string>;
 		// the balance and bet dock's layout (the theme's dock.layout)
 		dockLayout?: 'stacked' | 'wells';
 	};
@@ -49,6 +52,7 @@
 	<Popup zIndex={zIndex.modal} onclose={() => (stateModal.modal = null)}>
 		<BonusContentWrap cardCount={activateGroups.length + buyGroups.length} slider={props.slider}
 			columns={props.columns}
+			maxColumns={props.maxColumns}
 		>
 			{#snippet heading()}
 				<HeadingText>{i18nDerived.buyBonus()}</HeadingText>
@@ -66,6 +70,7 @@
 					bonusCard={props.bonusCard}
 					layout={props.cardLayout}
 					colors={props.colors}
+					covers={props.covers}
 				/>
 			{/snippet}
 
@@ -77,6 +82,7 @@
 					bonusCard={props.bonusCard}
 					layout={props.cardLayout}
 					colors={props.colors}
+					covers={props.covers}
 				/>
 			{/snippet}
 		</BonusContentWrap>

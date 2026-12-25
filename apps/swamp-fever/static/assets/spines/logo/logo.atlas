@@ -1,0 +1,31 @@
+logo.webp
+	size: 2048, 1024
+	filter: MipMapLinearLinear, Linear
+sign
+	bounds: 6, 6, 1203, 672
+letter_S
+	bounds: 1215, 6, 243, 344
+letter_W
+	bounds: 1203, 615, 286, 249
+letter_A
+	bounds: 1209, 356, 205, 253
+letter_M
+	bounds: 6, 684, 228, 248
+letter_P
+	bounds: 1464, 6, 229, 303
+letter_F
+	bounds: 1699, 6, 214, 283
+letter_E1
+	bounds: 1642, 574, 182, 250
+letter_V
+	bounds: 1830, 574, 189, 221
+letter_E2
+	bounds: 1458, 315, 178, 258
+letter_R
+	bounds: 1693, 295, 214, 273
+lotus
+	bounds: 879, 684, 193, 119
+slime_L
+	bounds: 585, 684, 288, 163
+slime_R
+	bounds: 240, 684, 339, 166

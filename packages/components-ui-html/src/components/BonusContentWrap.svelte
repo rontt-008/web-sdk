@@ -8,6 +8,10 @@
 		slider?: boolean;
 		// always this many cards a row (e.g. 3 for 3 over 3), instead of the count that fits them biggest
 		columns?: number;
+		// at most this many cards a row (e.g. 3: six cards are 3 over 3 on every wide screen, not all in one
+		// row), and fewer only where that makes them clearly bigger (CLEARLY_BIGGER): 2 a row on a phone held
+		// upright, not one thin column for cards a few px bigger
+		maxColumns?: number;
 		heading: Snippet;
 		dock: Snippet;
 		bonusCardsActivate: Snippet;
@@ -32,6 +36,8 @@
 	let sizes = $state({ card: { width: 0, height: 0 }, gap: 0, padding: 0 });
 	// how much bigger than their own size a slider's cards may grow on a big screen
 	const SLIDER_GROW = 1.5;
+	// with maxColumns: how many times bigger fewer cards a row must make them
+	const CLEARLY_BIGGER = 1.25;
 
 	const measure = () => {
 		if (!cards) return;
@@ -72,14 +78,15 @@
 		}
 
 		let best = { columns: count, scale: 0, width: 0, height: 0 };
-		const most = props.columns ? Math.min(count, Math.max(1, props.columns)) : count;
+		const most = Math.min(count, Math.max(1, props.columns ?? props.maxColumns ?? count));
 		const fewest = props.columns ? most : 1;
 		for (let columns = most; columns >= fewest; columns--) {
 			const rows = Math.ceil(count / columns);
 			const width = columns * card.width + (columns - 1) * gap + 2 * padding;
 			const height = rows * card.height + (rows - 1) * gap + 2 * padding;
 			const scale = Math.min(1, areaWidth / width, areaHeight / height);
-			if (scale > best.scale + 0.001) best = { columns, scale, width, height };
+			const enough = best.scale * (props.maxColumns ? CLEARLY_BIGGER : 1) + 0.001;
+			if (scale > enough) best = { columns, scale, width, height };
 		}
 		return best;
 	});
