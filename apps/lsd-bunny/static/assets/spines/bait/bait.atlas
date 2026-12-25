@@ -1,0 +1,21 @@
+bait.webp
+	size: 1024, 1024
+	filter: MipMapLinearLinear, Linear
+spiral
+	bounds: 4, 4, 706, 706
+shade
+	bounds: 714, 4, 165, 655
+side
+	bounds: 883, 4, 38, 468
+spill
+	bounds: 925, 4, 30, 468
+floor
+	bounds: 4, 714, 88, 240
+aura
+	bounds: 96, 714, 180, 180
+puff_1
+	bounds: 280, 714, 60, 52
+puff_2
+	bounds: 344, 714, 68, 49
+puff_3
+	bounds: 416, 714, 52, 41

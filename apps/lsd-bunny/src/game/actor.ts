@@ -8,7 +8,7 @@ import type { Bet } from './typesBookEvent';
 import { stateXstateDerived } from './stateXstate';
 import { playBet } from './utils';
 import { stateGame, stateGameDerived } from './stateGame.svelte';
-import { PADDING_REELS, withRows } from './constants';
+import { PADDING_REELS, revealedBoard } from './constants';
 
 // The game's round flow (the SDK's state machines): a round left unfinished is played again from the
 // start; one that was finished shows its last board, its reels at its heights.
@@ -21,11 +21,8 @@ const primaryMachines = createPrimaryMachines<Bet>({
 		);
 
 		if (lastRevealEvent) {
-			const rows = lastRevealEvent.board.map((reel) => reel.length - 2);
-			stateGame.rows = rows;
-			stateGameDerived.enhancedBoard.settle(
-				lastRevealEvent.board.map((reel, r) => withRows(reel, rows[r])),
-			);
+			stateGame.rows = lastRevealEvent.board.map((reel) => reel.length - 2);
+			stateGameDerived.enhancedBoard.settle(revealedBoard(lastRevealEvent));
 		}
 	},
 	onNewGameStart: async () => {

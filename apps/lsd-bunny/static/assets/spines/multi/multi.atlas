@@ -1,0 +1,109 @@
+multi.webp
+	size: 1024, 1288
+	filter: MipMapLinearLinear, Linear
+rays_x500
+	bounds: 4, 4, 225, 236
+ball_x2
+	bounds: 233, 4, 234, 234
+ball_x3
+	bounds: 471, 4, 234, 234
+ball_x5
+	bounds: 709, 4, 234, 234
+ball_x10
+	bounds: 4, 244, 234, 234
+ball_x15
+	bounds: 242, 244, 234, 234
+ball_x50
+	bounds: 480, 244, 234, 234
+ball_x100
+	bounds: 718, 244, 234, 234
+ball_x250
+	bounds: 4, 482, 234, 234
+ball_x500
+	bounds: 242, 482, 234, 234
+ball_x1000
+	bounds: 480, 482, 234, 234
+skin_x1000
+	bounds: 718, 482, 234, 234
+rays_x1000
+	bounds: 4, 720, 225, 229
+swirl_x1000
+	bounds: 233, 720, 198, 190
+number_x3
+	bounds: 435, 720, 182, 139
+number_x5
+	bounds: 621, 720, 180, 138
+number_x2
+	bounds: 805, 720, 185, 136
+number_x10
+	bounds: 4, 953, 197, 111
+number_x15
+	bounds: 205, 953, 190, 110
+number_x50
+	bounds: 399, 953, 205, 105
+number_x100
+	bounds: 608, 953, 201, 83
+number_x250
+	bounds: 813, 953, 200, 80
+number_x500
+	bounds: 4, 1068, 200, 79
+star_1_x1000
+	bounds: 208, 1068, 67, 68
+number_x1000
+	bounds: 279, 1068, 199, 68
+star_2_x1000
+	bounds: 482, 1068, 65, 67
+gloss_x3
+	bounds: 551, 1068, 80, 64
+drop_purple
+	bounds: 635, 1068, 64, 64
+drop_pink
+	bounds: 703, 1068, 64, 64
+drop_red
+	bounds: 771, 1068, 64, 64
+drop_orange
+	bounds: 839, 1068, 64, 64
+drop_yellow
+	bounds: 907, 1068, 64, 64
+drop_x1000_1
+	bounds: 4, 1151, 64, 64
+drop_x1000_2
+	bounds: 72, 1151, 64, 64
+drop_x1000_3
+	bounds: 140, 1151, 64, 64
+drop_x1000_4
+	bounds: 208, 1151, 64, 64
+drop_x1000_5
+	bounds: 276, 1151, 64, 64
+drop_x1000_6
+	bounds: 344, 1151, 64, 64
+drop_x1000_7
+	bounds: 412, 1151, 64, 64
+drop_x1000_8
+	bounds: 480, 1151, 64, 64
+drop_x1000_9
+	bounds: 548, 1151, 64, 64
+drop_x1000_10
+	bounds: 616, 1151, 64, 64
+drop_ember
+	bounds: 684, 1151, 64, 64
+gloss_x2
+	bounds: 752, 1151, 79, 63
+gloss_x5
+	bounds: 835, 1151, 78, 63
+gloss_x10
+	bounds: 917, 1151, 77, 63
+gloss_x15
+	bounds: 4, 1219, 78, 63
+gloss_x50
+	bounds: 86, 1219, 76, 61
+gloss_x250
+	bounds: 166, 1219, 76, 60
+gloss_x100
+	bounds: 246, 1219, 77, 58
+gloss_x500
+	bounds: 327, 1219, 71, 57
+gloss_x1000
+	bounds: 402, 1219, 75, 53
+lip
+	bounds: 481, 1219, 24, 8

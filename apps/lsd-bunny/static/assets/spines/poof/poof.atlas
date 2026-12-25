@@ -1,0 +1,19 @@
+poof.webp
+	size: 1024, 512
+	filter: MipMapLinearLinear, Linear
+d_white
+	bounds: 4, 4, 356, 276
+d_ink
+	bounds: 364, 4, 356, 276
+a_white
+	bounds: 724, 4, 200, 174
+a_ink
+	bounds: 4, 284, 200, 174
+b_white
+	bounds: 208, 284, 224, 168
+b_ink
+	bounds: 436, 284, 224, 168
+c_white
+	bounds: 664, 284, 164, 136
+c_ink
+	bounds: 832, 284, 164, 136

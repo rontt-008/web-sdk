@@ -1,0 +1,53 @@
+cloud-bunny.webp
+	size: 1400, 1164
+	filter: MipMapLinearLinear, Linear
+head
+	bounds: 4, 4, 490, 484
+cloud
+	bounds: 498, 4, 785, 351
+body
+	bounds: 4, 492, 233, 319
+flap_R
+	bounds: 241, 492, 185, 301
+leg
+	bounds: 430, 492, 201, 246
+flap_L
+	bounds: 635, 492, 258, 239
+halo
+	bounds: 897, 492, 192, 192
+bloom
+	bounds: 1093, 492, 192, 192
+arm
+	bounds: 4, 815, 210, 190
+jaw
+	bounds: 218, 815, 276, 185
+far_arm
+	bounds: 498, 815, 140, 159
+tail
+	bounds: 642, 815, 185, 158
+rim_R
+	bounds: 831, 815, 153, 153
+eye_L
+	bounds: 988, 815, 152, 152
+eye_L_lit
+	bounds: 1144, 815, 152, 152
+eye_R
+	bounds: 4, 1009, 150, 150
+eye_R_lit
+	bounds: 158, 1009, 150, 150
+tongue
+	bounds: 312, 1009, 97, 148
+rim_L
+	bounds: 413, 1009, 139, 139
+far_paw
+	bounds: 556, 1009, 133, 93
+puff_1
+	bounds: 693, 1009, 106, 92
+teeth
+	bounds: 803, 1009, 75, 70
+puff_2
+	bounds: 882, 1009, 62, 61
+stalk
+	bounds: 948, 1009, 144, 44
+socket
+	bounds: 1096, 1009, 32, 32

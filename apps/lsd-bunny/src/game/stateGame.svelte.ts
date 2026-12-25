@@ -2,7 +2,7 @@ import _ from 'lodash';
 
 import { createEnhanceBoard, createReelForSpinning } from 'utils-slots';
 
-import type { GameType, RawSymbol, SymbolState } from './types';
+import type { GameType, Position, RawSymbol, SymbolState } from './types';
 import { stateLayoutDerived } from './stateLayout';
 import {
 	SPIN_ROWS,
@@ -10,6 +10,7 @@ import {
 	BOARD_FIT,
 	FRAME,
 	BUNNY,
+	LOGO,
 	BACKGROUND,
 	INITIAL_BOARD,
 	INITIAL_ROWS,
@@ -18,6 +19,9 @@ import {
 	SPIN_OPTIONS_DEFAULT,
 	SPIN_OPTIONS_FAST,
 	INITIAL_SYMBOL_STATE,
+	REEL_WIDTH,
+	SYMBOL_FILL,
+	getSymbolX,
 	rowHeight,
 	symbolHeight,
 } from './constants';
@@ -53,6 +57,14 @@ export const stateGame = $state({
 	// how many symbols each reel shows (the last board's): the ways, and where its symbols are
 	rows: [...INITIAL_ROWS],
 });
+
+// a symbol's middle on the board, and how big it is there (board units)
+export const cellMiddle = ({ reel, row }: Position) => ({
+	x: getSymbolX(reel),
+	y: (row - 0.5) * rowHeight(stateGame.rows[reel]),
+});
+export const cellSize = ({ reel }: Position) =>
+	Math.min(REEL_WIDTH, rowHeight(stateGame.rows[reel])) * SYMBOL_FILL;
 
 // Where the board goes (BoardContainer): its frame's picture (FRAME) as big as fits in the screen type's
 // BOARD_FIT, at its `x` and centred in that band; x, y is the frame's middle. Everything on it is drawn in
@@ -109,10 +121,27 @@ const bunnyLayout = () => {
 		frameHeight / BUNNY.height,
 	);
 	return {
-		x: (frameRight + screenRight) / 2 + (BUNNY.left + BUNNY.width / 2 - BUNNY.shift * BUNNY.width) * scale,
+		x:
+			(frameRight + screenRight) / 2 +
+			(BUNNY.left + BUNNY.width / 2 - BUNNY.shift * BUNNY.width) * scale,
 		y: frameBottom - BUNNY.below * scale,
 		scale,
 		shown: BUNNY.width * scale >= BUNNY.minWidth,
+	};
+};
+
+// the logo on the wall left of the board (see LOGO): x, y = its middle
+const logoLayout = () => {
+	const board = boardLayout();
+	const main = stateLayoutDerived.mainLayout();
+	const canvas = stateLayoutDerived.canvasSizes();
+	const screenLeft = main.width / 2 - canvas.width / 2 / main.scale;
+	const frameLeft = board.x - (FRAME.width / 2) * board.scale + LOGO.margin;
+	return {
+		x: (screenLeft + frameLeft) / 2,
+		y: board.y + LOGO.y * FRAME.height * board.scale,
+		scale: Math.min((frameLeft - screenLeft) * LOGO.fill, LOGO.most) / LOGO.width,
+		shown: stateLayoutDerived.layoutType() === 'desktop',
 	};
 };
 
@@ -123,5 +152,6 @@ export const stateGameDerived = {
 	boardLayout,
 	backgroundLayout,
 	bunnyLayout,
+	logoLayout,
 	enhancedBoard,
 };

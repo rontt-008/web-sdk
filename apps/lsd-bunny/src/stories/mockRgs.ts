@@ -1,45 +1,116 @@
 // Stands in for Stake Engine's RGS in Storybook, so the game can be played (the PLAY stories), as Crystal
 // Hollows' mockRgs does: it keeps a balance, takes each bet at its mode's cost and answers with a round
-// from the story books, LSD Bunny's own math's (data/base_books, data/bonus_books, written by
+// from the story books, LSD Bunny's own math's (data/<mode>_books for each bet mode, written by
 // math-sdk/games/lsd_bunny/export_story_books.py: a few hundred rounds drawn by their lookup table weights,
 // each carrying its share as `weight`, so pickByWeight gives losses, wins, free spins and max wins as often
-// as the real game does). Requests to the RGS endpoints are answered here; everything else goes through to
-// the network.
+// as the real game does; data/scatter_books: base spins that start the free spins with 4, 5 or 6 FS, too rare to
+// wait for; data/carrot_books: base spins a carrot comes in). Requests to the RGS endpoints are answered here;
+// everything else goes through to the network.
 import { API_AMOUNT_MULTIPLIER } from 'constants-shared/bet';
 
 import config from '../game/config';
 import baseBooks from './data/base_books';
+import boostBooks from './data/boost_books';
+import superBoostBooks from './data/super_boost_books';
+import featureBooks from './data/feature_books';
 import bonusBooks from './data/bonus_books';
+import bonus4Books from './data/bonus4_books';
+import mysteryBooks from './data/mystery_books';
 import baseTopBooks from './data/base_books_top';
+import boostTopBooks from './data/boost_books_top';
+import superBoostTopBooks from './data/super_boost_books_top';
+import featureTopBooks from './data/feature_books_top';
 import bonusTopBooks from './data/bonus_books_top';
+import bonus4TopBooks from './data/bonus4_books_top';
+import mysteryTopBooks from './data/mystery_books_top';
+import scatterBooks from './data/scatter_books';
+import carrotBooks from './data/carrot_books';
 import { pickByWeight } from './pickByWeight';
 
 type BetModeName = keyof typeof config.betModes;
-type Book = { weight?: number; payoutMultiplier: number; events: { type: string }[] };
+type Book = {
+	weight?: number;
+	payoutMultiplier: number;
+	events: { type: string; positions?: unknown[] }[];
+};
 
 const triggersFreeSpins = (book: Book) =>
 	book.events.some((event) => event.type === 'freeSpinTrigger');
+// free spins started by this many FS
+const startedBy = (scatters: number) => (book: Book) =>
+	book.events.some(
+		({ type, positions }) => type === 'freeSpinTrigger' && positions?.length === scatters,
+	);
 // a win that tumbles (not only a tumble filling the places of collected multipliers)
 const tumbles = (book: Book) =>
 	book.events.some((event) => event.type === 'winInfo') &&
 	book.events.some((event) => event.type === 'tumbleBoard');
 const multiplies = (book: Book) => book.events.some((event) => event.type === 'applyMultiplier');
+const hasCarrot = (book: Book) => book.events.some((event) => event.type === 'bunnyBite');
 
-const base = baseBooks as Book[];
-const bonus = bonusBooks as Book[];
+const BOOKS: Record<BetModeName, Book[]> = {
+	base: baseBooks as Book[],
+	boost: boostBooks as Book[],
+	super_boost: superBoostBooks as Book[],
+	feature: featureBooks as Book[],
+	bonus: bonusBooks as Book[],
+	bonus4: bonus4Books as Book[],
+	mystery: mysteryBooks as Book[],
+};
+const TOP_BOOKS: Record<BetModeName, Book[]> = {
+	base: baseTopBooks as Book[],
+	boost: boostTopBooks as Book[],
+	super_boost: superBoostTopBooks as Book[],
+	feature: featureTopBooks as Book[],
+	bonus: bonusTopBooks as Book[],
+	bonus4: bonus4TopBooks as Book[],
+	mystery: mysteryTopBooks as Book[],
+};
 
-// which rounds it answers with: any of the books at the real odds; only top wins (500x the bet and up,
-// data/<mode>_books_top, all as likely, spread up to the max win); only base spins that start the free
-// spins; only base spins that tumble; only rounds whose win multipliers multiply. The bonus buy always
-// plays a bonus book.
-export type MockRounds = 'real odds' | 'top wins' | 'free spins' | 'tumbles' | 'multipliers';
+// The rounds that start the free spins with this many FS. A spin with 4 or more is too rare to be among its
+// mode's: those come from scatterBooks. A buy plays its own rounds: the mystery's with as many FS, the others any; so
+// does the feature spin, for its wild reels.
+const withScatters = (scatters: number) => (mode: BetModeName) => {
+	const own = BOOKS[mode].filter(startedBy(scatters));
+	if (config.betModes[mode].buyBonus || mode === 'feature') return own.length ? own : BOOKS[mode];
+	return scatters > 3 ? (scatterBooks as Book[]).filter(startedBy(scatters)) : own;
+};
 
-const ROUNDS: Record<MockRounds, Record<BetModeName, Book[]>> = {
-	'real odds': { base, bonus },
-	'top wins': { base: baseTopBooks as Book[], bonus: bonusTopBooks as Book[] },
-	'free spins': { base: base.filter(triggersFreeSpins), bonus },
-	tumbles: { base: base.filter(tumbles), bonus },
-	multipliers: { base: base.filter(multiplies), bonus: bonus.filter(multiplies) },
+// Rounds with a carrot, its reel eaten and all wilds: the base game's come from carrotBooks (not in the free spins),
+// the other modes' are their own, any if none has one.
+const withCarrots = (mode: BetModeName) => {
+	if (mode === 'base') return carrotBooks as Book[];
+	const own = BOOKS[mode].filter(hasCarrot);
+	return own.length ? own : BOOKS[mode];
+};
+
+// which of the bet mode's rounds it answers with: any of them at the real odds; only top wins (500x the
+// bet and up, data/<mode>_books_top, all as likely, spread up to the max win); only those that start the
+// free spins; only those that tumble; only those whose win multipliers multiply; only those a carrot comes in
+// (withCarrots); or only those that start the free spins with 3, 4, 5 or 6 FS (withScatters)
+export type MockRounds =
+	| 'real odds'
+	| 'top wins'
+	| 'free spins'
+	| 'tumbles'
+	| 'multipliers'
+	| 'carrots'
+	| '3 scatters'
+	| '4 scatters'
+	| '5 scatters'
+	| '6 scatters';
+
+const ROUNDS: Record<MockRounds, (mode: BetModeName) => Book[]> = {
+	'real odds': (mode) => BOOKS[mode],
+	'top wins': (mode) => TOP_BOOKS[mode],
+	'free spins': (mode) => BOOKS[mode].filter(triggersFreeSpins),
+	tumbles: (mode) => BOOKS[mode].filter(tumbles),
+	multipliers: (mode) => BOOKS[mode].filter(multiplies),
+	carrots: withCarrots,
+	'3 scatters': withScatters(3),
+	'4 scatters': withScatters(4),
+	'5 scatters': withScatters(5),
+	'6 scatters': withScatters(6),
 };
 
 // bet sizes offered, in dollars (the bet menu shows a handful of them)
@@ -103,8 +174,8 @@ const HANDLERS: Record<string, (rgs: Rgs, body: Record<string, any>) => object> 
 		if (!(name in config.betModes)) {
 			return { error: 'ERR_VAL', message: `Unknown bet mode: ${mode}` };
 		}
-		const books = ROUNDS[rgs.rounds][name];
-		if (!books?.length) {
+		const books = ROUNDS[rgs.rounds](name);
+		if (!books.length) {
 			return { error: 'ERR_VAL', message: `No rounds for bet mode ${mode} in the story data` };
 		}
 		const cost = Math.round(amount * config.betModes[name].cost);

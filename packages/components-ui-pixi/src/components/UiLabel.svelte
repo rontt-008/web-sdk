@@ -133,18 +133,14 @@
 			: undefined,
 	);
 	const keysLabelWidth = $derived(keysLabelStyle ? textWidth(props.label, keysLabelStyle) : 0);
-	const keysLabelScale = $derived(
-		props.plain ? Math.min(1, props.plain.width / Math.max(1, keysLabelWidth)) : 1,
-	);
-	const keysValueScale = $derived(
-		props.plain && keysValueStyle
-			? Math.min(
-					1,
-					(props.plain.keys?.row
-						? props.plain.width - keysLabelWidth - KEYS_ROW_GAP
-						: props.plain.width) / Math.max(1, textWidth(props.value, keysValueStyle)),
-				)
-			: 1,
+	const keysValueWidth = $derived(keysValueStyle ? textWidth(props.value, keysValueStyle) : 0);
+	const keysFit = (width: number, room = props.plain?.width) =>
+		room === undefined ? 1 : Math.min(1, room / Math.max(1, width));
+	const keysLabelScale = $derived(keysFit(keysLabelWidth));
+	const keysValueScale = $derived(keysFit(keysValueWidth));
+	// in a row the two shrink together, so a long label (a bet mode's name) leaves the value readable
+	const keysRowScale = $derived(
+		keysFit(keysLabelWidth + keysValueWidth, props.plain && props.plain.width - KEYS_ROW_GAP),
 	);
 </script>
 
@@ -156,14 +152,15 @@
 			<Text
 				anchor={{ x: 0, y: 0.5 }}
 				x={-props.plain.width * anchorX}
-				y={(keysText.value - keysText.label) * KEYS_BASELINE}
+				y={(keysText.value - keysText.label) * KEYS_BASELINE * keysRowScale}
+				scale={keysRowScale}
 				text={props.label}
 				style={keysLabelStyle}
 			/>
 			<Text
 				anchor={{ x: 1, y: 0.5 }}
 				x={props.plain.width * (1 - anchorX)}
-				scale={keysValueScale}
+				scale={keysRowScale}
 				text={props.value}
 				style={keysValueStyle}
 			/>

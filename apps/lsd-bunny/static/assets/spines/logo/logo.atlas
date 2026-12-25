@@ -1,0 +1,33 @@
+logo.webp
+	size: 2048, 1024
+	filter: MipMapLinearLinear, Linear
+smoke
+	bounds: 4, 4, 966, 589
+D
+	bounds: 974, 4, 277, 288
+mush_R
+	bounds: 1255, 4, 224, 285
+S
+	bounds: 1483, 4, 253, 284
+L
+	bounds: 1740, 4, 224, 265
+B
+	bounds: 4, 597, 217, 237
+mush_L
+	bounds: 225, 597, 281, 233
+N2
+	bounds: 510, 597, 189, 227
+Y
+	bounds: 703, 597, 186, 226
+N
+	bounds: 893, 597, 184, 216
+U
+	bounds: 1081, 597, 184, 209
+leaf_R
+	bounds: 1269, 597, 184, 192
+leaf_L
+	bounds: 1457, 597, 135, 159
+mushlet_L
+	bounds: 1596, 597, 155, 144
+mushlet_R
+	bounds: 1755, 597, 126, 129

@@ -1,0 +1,13 @@
+teeth.webp
+	size: 924, 1260
+	filter: MipMapLinearLinear, Linear
+chin
+	bounds: 4, 4, 456, 732
+snout
+	bounds: 464, 4, 456, 576
+teeth_up
+	bounds: 4, 740, 372, 516
+teeth_low
+	bounds: 380, 740, 372, 342
+mouth
+	bounds: 756, 740, 84, 156

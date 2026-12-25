@@ -14,3 +14,13 @@ export const startFxClock = () => {
 	};
 	requestAnimationFrame(tick);
 };
+
+// resolves on the first frame that `done` is so
+export const until = (done: () => boolean) =>
+	new Promise<void>((resolve) => {
+		const check = () => {
+			if (done()) resolve();
+			else requestAnimationFrame(check);
+		};
+		check();
+	});

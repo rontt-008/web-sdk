@@ -8,19 +8,18 @@
 </script>
 
 <script lang="ts">
-	import { onDestroy } from 'svelte';
+	import { onDestroy, onMount } from 'svelte';
 	import { StoryPixiApp } from 'components-storybook';
-	import { Container, Rectangle, Text } from 'pixi-svelte';
+	import { Container, Rectangle } from 'pixi-svelte';
 
 	import SymbolRig from '../components/SymbolRig.svelte';
-	import BoardFxLayer from '../components/BoardFxLayer.svelte';
-	import MultiplierSymbol from '../components/MultiplierSymbol.svelte';
-	import { EFFECT_TIME, type BoardEffect } from '../game/boardPlay.svelte';
+	import MultiplierRig from '../components/MultiplierRig.svelte';
+	import GameText from '../components/GameText.svelte';
 	import assets from '../game/assets';
-	import { BALLOON, FONT_FAMILY, SYMBOL_ART } from '../game/constants';
+	import { BALLOON, MULTI_ART, SYMBOL_ART } from '../game/constants';
 	import type { PictureSymbol } from '../game/types';
 
-	// The symbols' skeletons (art-source/symbols-spine.py). "all symbols": each idling, and every
+	// The symbols' skeletons (art-source/symbols-spine.py, the FS's fs-spine.py). "all symbols": each idling, and every
 	// EVERY ms all of them land, then (EVERY later) hit, in turn. "frames": each animation held still at
 	// these times, a row a symbol, to look at.
 	const SYMBOLS = Object.keys(SYMBOL_ART) as PictureSymbol[];
@@ -42,27 +41,26 @@
 		{ animation: 'hit', time: 0.62 },
 	];
 	const TWEAK = [0.05, 0.12, 0.2, 0.33, 0.5, 0.8];
+	const SCATTER = [0.15, 0.36, 0.6, 0.9, 1.25, 1.4];
 
-	// for "effects": each kind of effect held still at these points of it (0 to 1), a row a kind, and a
-	// multiplier inflating as it pops (as balloonPose has it)
-	const NOW = 100000;
-	const MOMENTS = [0.05, 0.15, 0.3, 0.5, 0.75];
-	const KINDS: BoardEffect['kind'][] = ['balloon'];
-	const EFFECTS: BoardEffect[] = KINDS.flatMap((kind, row) =>
-		MOMENTS.map((t, col) => ({
-			id: row * 10 + col,
-			kind,
-			x: 200 + col * 210,
-			y: 150 + row * 210,
-			size: 100,
-			start: NOW - t * EFFECT_TIME[kind],
-			seed: 0.37 + col * 0.11,
-		})),
-	);
-	const INFLATE = [0, 0.3, 0.6, 0.85, 0.99].map((t) => {
-		const grow = 1 + (BALLOON.swell - 1) * t * t * t;
-		const wobble = 0.08 * t * Math.sin(Math.PI * 6 * t);
-		return { x: grow * (1 + wobble), y: grow * (1 - wobble) };
+	// for "effects": multipliers popping, held still at these times (ms into the whole of it), a row a balloon
+	const POPPING = [5, 50, 1000];
+	const MOMENTS = [0, 85, 180, 290, 310, 330, 350, 420];
+	// for "multipliers": they land, and pop POP_AT ms after that, every POP_EVERY ms
+	const BALLOONS = Object.keys(MULTI_ART).map(Number);
+	const POP_EVERY = 4400;
+	const POP_AT = 3000;
+	let round = $state(0);
+	let since = $state(-POP_AT);
+	onMount(() => {
+		let frame = 0;
+		const step = (now: number) => {
+			round = Math.floor(now / POP_EVERY);
+			since = (now % POP_EVERY) - POP_AT;
+			frame = requestAnimationFrame(step);
+		};
+		frame = requestAnimationFrame(step);
+		return () => cancelAnimationFrame(frame);
 	});
 	const ROOM = 0x2a1f3d;
 </script>
@@ -77,12 +75,7 @@
 					<SymbolRig {name} size={SIZE} {lands} {hits} />
 				</Container>
 			{/each}
-			<Text
-				x={20}
-				y={680}
-				text={beat % 2 ? 'land' : 'hit'}
-				style={{ fontFamily: FONT_FAMILY, fontSize: 28, fill: 0xffffff }}
-			/>
+			<GameText anchor={0} x={20} y={680} text={beat % 2 ? 'land' : 'hit'} size={30} />
 		</StoryPixiApp>
 	{/snippet}
 </Story>
@@ -91,7 +84,7 @@
 <Story name="frames">
 	{#snippet template()}
 		<StoryPixiApp {assets}>
-			<Rectangle width={1280} height={1400} backgroundColor={ROOM} />
+			<Rectangle width={1280} height={1500} backgroundColor={ROOM} />
 			{#each SYMBOLS as name, row (name)}
 				{#each FRAMES as at, col (col)}
 					<Container x={80 + col * 110} y={70 + row * 118}>
@@ -120,17 +113,58 @@
 	{/snippet}
 </Story>
 
-<!-- the board's effects held still (BoardFxLayer): a row a kind (a multiplier's balloon bursting),
-	 a column a moment (MOMENTS); and below, a multiplier inflating before it bursts -->
+<!-- the free spins symbol: its hit held still at these times (s), big, and landing and hitting in turn (right) -->
+<Story name="free spins symbol">
+	{#snippet template()}
+		<StoryPixiApp {assets}>
+			<Rectangle width={1280} height={720} backgroundColor={ROOM} />
+			{#each SCATTER as time, i (i)}
+				<Container x={150 + (i % 3) * 290} y={190 + Math.floor(i / 3) * 340}>
+					<SymbolRig name="S" size={210} at={{ animation: 'hit', time }} />
+				</Container>
+			{/each}
+			<Container x={1075} y={360}>
+				<SymbolRig name="S" size={260} {lands} {hits} />
+			</Container>
+		</StoryPixiApp>
+	{/snippet}
+</Story>
+
+<!-- the multiplier balloons: each landing, idling and popping, over and over -->
+<Story name="multipliers">
+	{#snippet template()}
+		<StoryPixiApp {assets}>
+			<Rectangle width={1280} height={720} backgroundColor={ROOM} />
+			{#each BALLOONS as value, i (value)}
+				<Container x={140 + (i % 5) * 250} y={190 + Math.floor(i / 5) * 330}>
+					{#if since < BALLOON.swell}
+						{#key round}
+							<MultiplierRig {value} size={150} landing popping={since < 0 ? null : since} />
+						{/key}
+					{:else if since < BALLOON.swell + BALLOON.burst}
+						<MultiplierRig {value} size={150} burst={since - BALLOON.swell} />
+					{/if}
+				</Container>
+			{/each}
+		</StoryPixiApp>
+	{/snippet}
+</Story>
+
+<!-- multipliers popping (MultiplierRig), held still: a row a balloon (POPPING), a column a moment (MOMENTS) -->
 <Story name="effects">
 	{#snippet template()}
 		<StoryPixiApp {assets}>
 			<Rectangle width={1280} height={720} backgroundColor={ROOM} />
-			<BoardFxLayer effects={EFFECTS} now={NOW} />
-			{#each INFLATE as scale, i (i)}
-				<Container x={200 + i * 210} y={450} {scale}>
-					<MultiplierSymbol size={100} value={[2, 5, 25, 100, 1000][i]} />
-				</Container>
+			{#each POPPING as value, row (value)}
+				{#each MOMENTS as time, col (time)}
+					<Container x={90 + col * 157} y={120 + row * 235}>
+						{#if time < BALLOON.swell}
+							<MultiplierRig {value} size={74} popping={time} />
+						{:else}
+							<MultiplierRig {value} size={74} burst={time - BALLOON.swell} />
+						{/if}
+					</Container>
+				{/each}
 			{/each}
 		</StoryPixiApp>
 	{/snippet}

@@ -2,14 +2,15 @@
 Hollows' symbols do: idle at rest, a squash as they land, a hit as they win. Made from the game's own pictures of them
 (static/assets/symbols/*.webp, cut by board-art.py), so a skeleton at rest is exactly its picture and the game can
 show the picture while the reels spin and the skeleton once they stop. Writes static/assets/spines/symbols/<name>.json
-(one skeleton each), symbols.atlas and symbols.webp.
+(one skeleton each), symbols.atlas and symbols.webp. (The free spins symbol, S, is made from parts of its own:
+fs-spine.py.)
 
 The rig (places in the picture's px, y down; Spine's units are its px too, y up, from the picture's middle):
 - One weighted grid mesh of the picture (GRID px cells). Its lower part follows `base` (the middle of its bottom
   edge), its upper part `top` (TOP of the way up), blended in between, so it squashes onto its base and bends like
   jelly. Parts of some pictures have bones of their own (PARTS: the mushroom's caps, the syringe's plunger and drop,
-  the bag's seal, the free spins symbol's middle, the wild's head, ears, tongue and drool), their points on them by
-  soft masks (polygons or circles, softened by `feather` px).
+  the bag's seal, the wild's head, ears, tongue and drool, the carrot's leaves, words and smoke), their points on them
+  by soft masks (polygons or circles, softened by `feather` px).
 - The wild's spiral eyes spin, as the bunny's do (bunny-spine.py, whose eye helpers this uses): what shows of each
   eye's spiral is a clipping polygon on the head, and inside it a new spiral in the drawing's two colours turns.
 
@@ -56,7 +57,7 @@ SPIRAL_VIVID = 1.25    # their two colours that much further from grey than the 
 
 # the pictures (their files' names) and which of the game's symbols each is
 SYMBOLS = {"blotter": "H1", "mushroom": "H2", "syringe": "H3", "bag": "H4", "a": "L1", "k": "L2", "q": "L3",
-           "j": "L4", "10": "L5", "fs": "S", "wild": "W"}
+           "j": "L4", "10": "L5", "wild": "W", "carrot": "C"}
 
 # How each moves (fractions of its height and degrees). idle: `breath` (how much it squashes and stretches, once a
 # loop, `breaths` times), `sway` (the whole, from its base), `bend` (its top, a little later), `bob` (px up and down);
@@ -72,8 +73,8 @@ MOTION = {
     "q": dict(sway=1.6, bend=2.2, breaths=2, lean=1.2),
     "j": dict(sway=1.2, bend=3.2, lean=-1.1),
     "10": dict(sway=1.3, bend=2.8, breaths=2),
-    "fs": dict(breath=0.015, sway=0.6, bend=1.0, hop=0.07),
     "wild": dict(breath=0.012, sway=0.5, bend=0.8, hop=0.06, swell=0.05),
+    "carrot": dict(breath=0.02, sway=1.6, bend=2.6, hop=0.12, lean=1.3, swell=0.1),
 }
 
 # Parts with bones of their own: name -> parent bone, pivot (px), region (a polygon, or ("circle", x, y, r)), how
@@ -103,8 +104,18 @@ PARTS = {
         "seal": dict(parent="top", at=(178, 90), feather=10, region=[
             (15, 40), (80, 28), (250, 12), (337, 26), (337, 112), (180, 118), (20, 138)]),
     },
-    "fs": {
-        "core": dict(parent="base", at=(183, 205), feather=12, region=("circle", 183, 205, 112)),
+    "carrot": {
+        "smoke_L": dict(parent="base", at=(100, 230), feather=11, region=[
+            (0, 30), (120, 30), (195, 40), (190, 84), (150, 118), (112, 152), (86, 184), (84, 250), (76, 380), (0, 380)]),
+        "smoke_R": dict(parent="base", at=(300, 260), feather=11, region=[
+            (322, 145), (396, 145), (396, 270), (345, 350), (262, 330), (258, 372), (180, 398), (134, 384), (186, 336),
+            (262, 284), (310, 220)]),
+        "words": dict(parent="top", at=(197, 230), feather=9, region=[
+            (84, 158), (200, 140), (290, 133), (304, 140), (300, 174), (276, 218), (267, 232), (270, 306), (202, 326),
+            (102, 314), (102, 254), (90, 251)]),
+        "leaves": dict(parent="top", at=(278, 101), feather=9, region=[
+            (188, -10), (402, -10), (402, 152), (338, 150), (322, 120), (292, 113), (268, 100), (248, 88), (226, 72),
+            (188, 58)]),
     },
     "wild": {
         "head": dict(parent="top", at=(180, 238), feather=8, fur=True, region=[
@@ -314,10 +325,13 @@ def extra_idle(name, axis):
             b = breath(t, 1, 0)
             return {"top": {"scale": (1 + 0.025 * b, 1 + 0.012 * b)}, "seal": {"rotate": osc(2.4, t, 2)}}
         return pose
-    if name == "fs":
+    if name == "carrot":
         def pose(t):
             b = breath(t, 2)
-            return {"core": {"scale": (1 + 0.045 * b, 1 + 0.045 * b), "rotate": osc(2.5, t, 1)}}
+            return {"leaves": {"rotate": osc(4.5, t, 1, -0.7) + osc(1.6, t, 3, 0.4)},
+                    "words": {"scale": (1 + 0.035 * b, 1 + 0.035 * b)},
+                    "smoke_L": {"translate": (osc(3.0, t, 1, 0.8), osc(4.0, t, 1, 2.1)), "rotate": osc(1.6, t, 1, 0.3)},
+                    "smoke_R": {"translate": (osc(-3.0, t, 1, 0.2), osc(4.0, t, 1, 3.6)), "rotate": osc(-1.6, t, 1, 1.4)}}
         return pose
     if name == "wild":
         def pose(t):
@@ -343,8 +357,8 @@ def extra_land(name):
         return lambda t: {"drop": {"scale": (1 - 0.6 * land_pose(t), 1 + 3 * land_pose(t))}}
     if name == "bag":
         return lagged("seal", 0.06, 1.2)
-    if name == "fs":
-        return lagged("core", 0.04, 1.4)
+    if name == "carrot":
+        return lambda t: merge(lagged("words", 0.05, 0.9)(t), {"leaves": {"rotate": 70 * land_pose(max(0.0, t - 0.05))}})
     if name == "wild":
         return lambda t: merge(lagged("head", 0.04, 1.2)(t),
                                {"ear_L": {"rotate": 60 * land_pose(max(0.0, t - 0.06))},
@@ -371,11 +385,11 @@ def extra_hit(name, axis):
             puff = 1 + 0.06 * keyed(HIT_SWELL, u)
             return {"top": {"scale": (puff, puff)}, "seal": {"rotate": 10 * settle(u, 0.1, 3, 2.0)}}
         return pose
-    if name == "fs":
+    if name == "carrot":
         def pose(t):
             u = t / HIT
-            s = keyed([(0, 1), (0.15, 0.9), (0.36, 1.25), (0.56, 1.1), (0.65, 0.94), (0.8, 1.05), (1, 1)], u)
-            return {"core": {"scale": (s, s), "rotate": 12 * settle(u, 0.2, 2, 2.5)}}
+            s = keyed([(0, 1), (0.12, 0.94), (0.34, 1.16), (0.56, 1.06), (0.64, 0.95), (0.8, 1.03), (1, 1)], u)
+            return {"words": {"scale": (s, s)}, "leaves": {"rotate": 16 * settle(u, 0.1, 3, 2.2)}}
         return pose
     return lambda t: {}
 

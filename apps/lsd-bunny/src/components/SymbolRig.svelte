@@ -5,7 +5,7 @@
 	import type { PictureSymbol } from '../game/types';
 	import SymbolRigMotion from './SymbolRigMotion.svelte';
 
-	// A symbol's skeleton (constants SYMBOL_RIG, art-source/symbols-spine.py), centred on 0, 0 and as big as
+	// A symbol's skeleton (constants SYMBOL_RIG, art-source/symbols-spine.py, fs-spine.py), centred on 0, 0 and as big as
 	// its picture is drawn (its longer side `size`, board units); what it plays: SymbolRigMotion
 	type Props = {
 		name: PictureSymbol;
@@ -13,6 +13,7 @@
 		landing?: boolean;
 		lands?: number;
 		hits?: number;
+		teasing?: boolean;
 		speed?: number;
 		at?: { animation: 'idle' | 'land' | 'hit'; time: number };
 	};
@@ -26,6 +27,7 @@
 		landing={props.landing}
 		lands={props.lands}
 		hits={props.hits}
+		teasing={props.teasing}
 		speed={props.speed}
 		at={props.at}
 	/>

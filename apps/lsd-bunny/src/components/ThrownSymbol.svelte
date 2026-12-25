@@ -7,7 +7,7 @@
 	import Symbol from './Symbol.svelte';
 
 	// The bunny's throw over the board (boardPlay playThrow), in MainContainer's units: the symbol flying
-	// from its fist to the cell it hits, and the ring bursting where it lands.
+	// from its fist to the cell it hits, and the ring bursting where it lands. In front of the bunny.
 	const flying = $derived(flightPose());
 
 	const drawBurst = (graphics: PIXI.Graphics) => {
@@ -21,9 +21,11 @@
 	};
 </script>
 
-<Graphics draw={drawBurst} />
-{#if flying}
-	<Container x={flying.x} y={flying.y} rotation={flying.rotation}>
-		<Symbol name={flying.symbol} size={flying.size} />
-	</Container>
-{/if}
+<Container zIndex={1.5}>
+	<Graphics draw={drawBurst} />
+	{#if flying}
+		<Container x={flying.x} y={flying.y} rotation={flying.rotation}>
+			<Symbol name={flying.symbol} size={flying.size} />
+		</Container>
+	{/if}
+</Container>

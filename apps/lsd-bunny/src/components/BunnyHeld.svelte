@@ -20,7 +20,9 @@
 	const holder = new PIXI.Container();
 	const upright = new PIXI.Container();
 	holder.addChild(upright);
-	upright.onRender = () => (upright.rotation = -holder.rotation);
+	upright.onRender = () => {
+		upright.rotation = -holder.rotation;
+	};
 	spine.addSlotObject(props.at, holder, { followAttachmentTimeline: true });
 	onDestroy(() => {
 		spine.removeSlotObject(holder);

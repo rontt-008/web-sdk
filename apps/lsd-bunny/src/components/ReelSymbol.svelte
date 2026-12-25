@@ -3,9 +3,10 @@
 
 	import { getContext } from '../game/context';
 	import {
-		BALLOON,
 		BOARD_SIZES,
+		REEL_HEIGHT,
 		REEL_WIDTH,
+		SPIN_ROWS,
 		SYMBOL_FILL,
 		SYMBOL_MOTION,
 		getSymbolX,
@@ -13,23 +14,29 @@
 	} from '../game/constants';
 	import {
 		balloonPose,
-		dropFalling,
-		dropOffset,
+		fallPose,
+		hasWon,
 		hitOf,
+		isDropping,
 		turnRotation,
 		turnScale,
 		turnedName,
+		wildReelPose,
 		winScale,
 	} from '../game/boardPlay.svelte';
-	import { fxClock } from '../game/fxClock.svelte';
+	import { bait, baitFalling, baitOffset } from '../game/bait.svelte';
 	import type { ReelSymbol } from '../game/stateGame.svelte';
 	import Symbol from './Symbol.svelte';
+	import WildReel from './WildReel.svelte';
 
 	// A symbol on a reel, at its own height (constants symbolHeight): its picture while the reel brings it
 	// in, its skeleton once the reel stops (Symbol: landing as the reel hits and as it drops into place in a
-	// tumble, idling, hitting when it wins: hitOf), dropping in a tumble (dropOffset), popping in a win
-	// (winScale) and turning into the symbol the bunny threw (turnScale, turnRotation, turnedName). A
-	// multiplier bobs on its own and pops like a balloon as it is collected (balloonPose).
+	// tumble, idling, hitting when it wins: hitOf), falling in a tumble (fallPose) or in the bait
+	// (baitOffset; an FS that is down shakes while it goes on), over the violet the rest go when it wins (hasWon),
+	// popping after that (winScale) and turning into the symbol the bunny threw (turnScale, turnRotation,
+	// turnedName). A multiplier swells as it is collected, and is gone once it pops (balloonPose). Of a whole
+	// reel of wilds (RawSymbol part) the top one is the reel's picture (WildReel), hanging down from its place over the
+	// others', which are nothing: so it goes with the reel as the next spin takes that away.
 	type Props = {
 		reelIndex: number;
 		reelSymbol: ReelSymbol;
@@ -41,10 +48,15 @@
 	const reelState = $derived(context.stateGame.board[props.reelIndex].reelState);
 	const index = $derived(props.reelSymbol.symbolIndex);
 	const height = $derived(symbolHeight(props.reelSymbol.rawSymbol));
-	const y = $derived(props.reelSymbol.symbolY() + dropOffset(props.reelIndex, index));
+	const fall = $derived(fallPose(props.reelIndex, index));
+	const y = $derived(props.reelSymbol.symbolY() + fall.y + baitOffset(props.reelIndex, index));
 	// only a symbol that is (partly) on the reels' rows is drawn (not the ones waiting just past them, which
 	// the window, wider than the rows, would show under the clouds' edge); the mask clips the rest
-	const inWindow = $derived(y + height / 2 > 0 && y - height / 2 < BOARD_SIZES.height);
+	const part = $derived(props.reelSymbol.rawSymbol.part);
+	const tall = $derived(part === undefined ? height : REEL_HEIGHT);
+	const top = $derived(y - height / 2);
+	const inWindow = $derived(top + tall > 0 && top < BOARD_SIZES.height);
+	const whole = $derived(part === 0 ? wildReelPose(props.reelIndex) : null);
 	const size = $derived(Math.min(REEL_WIDTH, height) * SYMBOL_FILL);
 	const scale = $derived(winScale(props.reelIndex, index) * turnScale(props.reelIndex, index));
 	const rotation = $derived(turnRotation(props.reelIndex, index));
@@ -57,14 +69,18 @@
 		return !rested;
 	});
 
-	// it lands each time it stops falling in a tumble's drop
+	// it lands each time it stops falling, in a tumble or the bait
+	const isFalling = $derived(
+		isDropping(props.reelIndex, index) || baitFalling(props.reelIndex, index),
+	);
 	let lands = $state(0);
 	let falling = false;
 	$effect(() => {
-		const now = dropFalling(props.reelIndex, index);
+		const now = isFalling;
 		if (falling && !now) lands += 1;
 		falling = now;
 	});
+	const teasing = $derived(name === 'S' && bait.since !== null && !isFalling);
 
 	// its idle's pace: its own, from its place (so the board doesn't breathe as one)
 	const speed = $derived.by(() => {
@@ -73,32 +89,44 @@
 		return slow + (fast - slow) * hash;
 	});
 
-	// a multiplier: bobbing (each at its own phase) and popping like a balloon
+	// a multiplier being collected
 	const balloon = $derived(name === 'M' ? balloonPose(props.reelIndex, index) : null);
-	const bob = $derived.by(() => {
-		if (name !== 'M' || still) return { y: 0, rotation: 0 };
-		const phase = props.reelIndex * 1.7 + index * 2.3;
-		const t = (2 * Math.PI * fxClock.now) / BALLOON.bobTime + phase;
-		return {
-			y: Math.sin(t) * BALLOON.bob * size,
-			rotation: (Math.sin(t * 0.5 + phase) * BALLOON.wobble * Math.PI) / 180,
-		};
-	});
 </script>
 
-{#if inWindow && scale > 0.01 && !balloon?.gone}
-	<Container x={getSymbolX(props.reelIndex)} {y} {scale} {rotation}>
-		<Container y={bob.y} rotation={bob.rotation} scale={{ x: balloon?.x ?? 1, y: balloon?.y ?? 1 }}>
-			<Symbol
-				{name}
-				{size}
-				multiplier={props.reelSymbol.rawSymbol.multiplier}
-				{still}
-				landing={reelState.motion === 'bouncing'}
-				{lands}
+{#if part !== undefined}
+	{#if whole && inWindow}
+		<Container
+			x={getSymbolX(props.reelIndex)}
+			y={top + tall / 2}
+			scale={whole.scale}
+			alpha={whole.alpha}
+			zIndex={hasWon(props.reelIndex, index) ? 2 : 0}
+		>
+			<WildReel
+				ways={props.reelSymbol.rawSymbol.rows ?? SPIN_ROWS}
 				hits={hitOf(props.reelIndex, index)}
-				{speed}
 			/>
 		</Container>
+	{/if}
+{:else if inWindow && !props.reelSymbol.rawSymbol.blank && scale > 0.01 && !balloon?.gone}
+	<Container
+		x={getSymbolX(props.reelIndex)}
+		{y}
+		scale={{ x: scale * (1 - fall.stretch / 2), y: scale * (1 + fall.stretch) }}
+		{rotation}
+		zIndex={balloon ? 3 : hasWon(props.reelIndex, index) ? 2 : 0}
+	>
+		<Symbol
+			{name}
+			{size}
+			multiplier={props.reelSymbol.rawSymbol.multiplier}
+			{still}
+			landing={reelState.motion === 'bouncing'}
+			{lands}
+			hits={hitOf(props.reelIndex, index)}
+			{teasing}
+			{speed}
+			popping={balloon?.time}
+		/>
 	</Container>
 {/if}

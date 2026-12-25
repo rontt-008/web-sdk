@@ -1,16 +1,21 @@
 <script lang="ts">
+	import { untrack } from 'svelte';
+
 	import { getContextSpine } from 'pixi-svelte';
 
+	import { baitTime } from '../game/bait.svelte';
 	import { SYMBOL_MOTION } from '../game/constants';
 
 	// What a symbol's skeleton plays (SymbolRig): `land` first if it is `landing`, else straight into its
 	// `idle` (looping at `speed`); `land` again each time `lands` goes up, `hit` each time `hits` goes up,
-	// each blending in from what plays (SYMBOL_MOTION.mix) and back into the idle as it ends. `at` holds
-	// one of its animations still at that time (s) instead, to look at.
+	// each blending in from what plays (SYMBOL_MOTION.mix) and back into the idle as it ends. While it is
+	// `teasing` (an FS in the bait) its `tease` loops over that, on the beat of the bait's light.
+	// `at` holds one of its animations still at that time (s) instead, to look at.
 	type Props = {
 		landing?: boolean;
 		lands?: number;
 		hits?: number;
+		teasing?: boolean;
 		speed?: number;
 		at?: { animation: 'idle' | 'land' | 'hit'; time: number };
 	};
@@ -27,6 +32,14 @@
 	const play = (animation: 'land' | 'hit') => {
 		track.setAnimation(0, animation, false).mixDuration = SYMBOL_MOTION.mix;
 		idleAfter();
+	};
+	// the tease has a track of its own over that one (it only turns the parts), so what lands lands on under it
+	const tease = (on: boolean) => {
+		track.setEmptyAnimation(1, on ? 0 : SYMBOL_MOTION.teaseMix);
+		if (!on) return;
+		const entry = track.addAnimation(1, 'tease', true, 0);
+		entry.mixDuration = SYMBOL_MOTION.teaseMix;
+		entry.trackTime = baitTime();
 	};
 
 	if (props.at) {
@@ -55,5 +68,12 @@
 		const more = now > hits;
 		hits = now;
 		if (more && !props.at) play('hit');
+	});
+	let teased = false;
+	$effect(() => {
+		const now = !!props.teasing;
+		if (now === teased) return;
+		teased = now;
+		untrack(() => tease(now));
 	});
 </script>

@@ -1,19 +1,18 @@
 import {
 	UI_THEME_CLEAN,
-	LayoutDesktopPanel,
-	LayoutPortraitBar,
-	LayoutLandscapeBar,
+	LayoutDesktopKeys,
+	LayoutPortraitKeys,
+	LayoutLandscapeKeys,
 	type UiTheme,
 } from 'components-ui-pixi';
 import { UI_HTML_THEME_CLEAN, type UiHtmlTheme } from 'components-ui-html';
-import { LOADING_BAR_THEME_CLEAN, type LoadingBarTheme } from 'components-pixi';
+import { UI_FONT_FAMILY } from 'constants-shared/fonts';
 
-// The same UI as Crystal Hollows (apps/crystal-hollows, copied from its uiTheme), RuneFall
-// (apps/my-cluster-game) and Lazy Evening (apps/my-game): chunky and charcoal, near-black outlines,
-// hard drop shadows under the buttons, panels and text, a faint highlight along their tops; on wide
-// screens a panel right across the bottom with the win and the bet in recessed wells and a big spin
-// disc. The menus are black. Only the buy bonus button is left out for now (hideBuyBonusOn): the game
-// has no bonus to buy yet.
+// The user's Bet Panel design (their claude.ai canvas, as it was on 2026-12-23): its "Game control bar" on
+// every screen, raised keys in dark slots on a slate slab (keys below), and its buy cards, confirm dialog
+// and bet panel for the menus (uiHtmlTheme). Built from the shared key layouts New Game uses
+// (apps/new-game uiTheme), in the canvas's current colours: blue where New Game is green. The rest of
+// uiTheme (charcoal buttons, outlines) is for what the key layouts don't draw as keys (the replay's).
 
 const OUTLINE = 0x0a0a0c;
 const PANEL = 0x232227;
@@ -28,19 +27,6 @@ const BLACK = 0x000000;
 const BUTTON_OUTLINE = 6.8;
 const SPIN_OUTLINE = 5;
 const BUY_BONUS_OUTLINE = 4.1;
-
-// the loading screen's bar in the same colours: a charcoal track in a near-black outline, filling cream
-export const loadingBarTheme: LoadingBarTheme = {
-	...LOADING_BAR_THEME_CLEAN,
-	outline: OUTLINE,
-	outlineWidth: 4,
-	track: PANEL,
-	trackAlpha: 1,
-	fill: CREAM,
-	fillShade: 0xd9d3c6,
-	shadowAlpha: 0,
-	percent: undefined,
-};
 
 export const uiTheme: UiTheme = {
 	...UI_THEME_CLEAN,
@@ -82,28 +68,45 @@ export const uiTheme: UiTheme = {
 		betLevel: { track: 0x2d2c33, fill: CREAM },
 		win: 0xffd34d,
 	},
-	// on wide and almost square screens, the chunky panel right across the bottom; on phones held
-	// upright a panel of the amounts over the spin row and a pill of menu and sound; held sideways
-	// (and the miniplayer) a bar right across the bottom and the spin buttons in a column on the right.
-	// In the bonus they show the free spins' count in the bet's place (FreeSpinCounter keeps stateUi's
-	// counter)
+	// the design's keys everywhere: on wide and almost square screens its control bar, on phones the
+	// shared versions of it for upright and sideways
 	layouts: {
-		desktop: LayoutDesktopPanel,
-		tablet: LayoutDesktopPanel,
-		portrait: LayoutPortraitBar,
-		landscape: LayoutLandscapeBar,
+		desktop: LayoutDesktopKeys,
+		tablet: LayoutDesktopKeys,
+		portrait: LayoutPortraitKeys,
+		landscape: LayoutLandscapeKeys,
 	},
-	// no buy bonus button yet: the game has no bonus to buy. Once it has, drop this and the button comes
-	// back at the bar's left end in the colours below (Crystal Hollows' button also has its red bonus
-	// logo: copy its buy-bonus-logo pictures and add `sprite: 'buyBonusLogo'` and
-	// `spriteOutline: { key: 'buyBonusLogoOutline', color: BLACK }`)
-	hideBuyBonusOn: ['desktop', 'tablet', 'landscape', 'portrait'],
+	// the buy bonus button where it isn't a key (the replay); while a boost or the feature spin is on, an X that switches it off
+	// (as a key, a grey one)
 	buyBonus: {
 		fill: 0x2c2b31,
 		fillHovered: 0x37363d,
 		fillPressed: PANEL,
 		icon: 0xd3140c,
 		ring: { color: OUTLINE, width: BUY_BONUS_OUTLINE },
+		offWhileOn: { fill: BUTTON, fillHovered: 0x403f47, fillPressed: 0x2a2930, icon: WHITE },
+	},
+	// the control bar's keys, slab and text, as the design: grey keys and blue ones (+, spin, buy bonus,
+	// auto spin running) in near-black slots, turbo yellow while it is on, near-black wells, Lilita One
+	// (loaded in assets). The design has no win: it is in the turbo's yellow
+	keys: {
+		slot: 0x0a0c0f,
+		drop: BLACK,
+		face: 0x3a4154,
+		icon: WHITE,
+		iconOff: 0x8b95a8,
+		accent: 0x2d9cff,
+		accentIcon: 0x0a0c0f,
+		turbo: 0xffc93c,
+		buyBonusArt: 'buyKeyArt',
+		panel: 0x1b1f2a,
+		edge: 0x2c3242,
+		lip: 0x05070a,
+		well: 0x12151c,
+		font: { family: 'Lilita One', weight: '400' },
+		label: 0x7c86a0,
+		value: WHITE,
+		win: 0xffc93c,
 	},
 	// mute music and mute sounds buttons beside the menu button, instead of the menu's sound switch
 	muteButtons: true,
@@ -116,25 +119,87 @@ export const uiTheme: UiTheme = {
 	hidePayTable: true,
 };
 
-// the menus (buy bonus, bet, auto play, rules, pay table) in the same black as the UI
-const MENU_BLACK = 'rgba(0, 0, 0, 0.88)';
+// The menus as the same design: chunky slate slabs with a hard dark drop, recessed wells, Lilita One for
+// titles, amounts and buttons, Inter for the words. The game shows sharp behind them, dimmed; the buy
+// menu's cards are the wide ones (Game's bonusCardLayout 'wide'), and its balance and bet panel takes the
+// UI bar's place (it fades out: Game).
+const SLAB = '#1B1F2A';
+const WELL = '#12151C';
+const EDGE = '#2C3242';
+const DARK = '#0A0C0F';
+const BLUE = '#2D9CFF';
+const YELLOW = '#FFD60A';
+const MENU_LABEL = '#7C86A0';
+const SLAB_BORDER = `0.1875rem solid ${EDGE}`;
+const SLAB_SHADOW = '0 0.3125rem 0 #05070A, inset 0 -0.25rem 0 rgba(0, 0, 0, 0.3)';
 
 export const uiHtmlTheme: UiHtmlTheme = {
 	...UI_HTML_THEME_CLEAN,
-	backdrop: 'rgba(0, 0, 0, 0.65)',
-	// the rules (the only solid panel) in the same black too: the game has no rules cards of its own yet
-	// (Crystal Hollows' GameInfo draws its own, so its solid panel is see-through)
+	font: {
+		body: `'Inter', ${UI_FONT_FAMILY}`,
+		heading: "'Lilita One', system-ui, sans-serif",
+		headingWeight: 400,
+		headingTransform: 'uppercase',
+	},
+	text: { ...UI_HTML_THEME_CLEAN.text, muted: MENU_LABEL },
+	backdrop: 'rgba(0, 0, 0, 0.5)',
+	backdropBlur: '0px',
 	panel: {
 		...UI_HTML_THEME_CLEAN.panel,
-		background: MENU_BLACK,
-		solidBackground: MENU_BLACK,
+		background: SLAB,
+		border: SLAB_BORDER,
+		radius: '1.125rem',
+		shadow: SLAB_SHADOW,
+		// the rules (the only solid panel) lie straight on the darkened, blurred game
+		solidBackground: 'transparent',
+		solidBorder: 'none',
+		solidShadow: 'none',
+		solidBorderImage: 'none',
+		solidBackdrop: 'rgba(0, 0, 0, 0.65)',
+		solidBackdropBlur: '30px',
 	},
-	card: { ...UI_HTML_THEME_CLEAN.card, background: MENU_BLACK },
-	dock: { ...UI_HTML_THEME_CLEAN.dock, background: 'rgba(0, 0, 0, 0.8)' },
+	card: {
+		...UI_HTML_THEME_CLEAN.card,
+		background: SLAB,
+		border: SLAB_BORDER,
+		radius: '1.125rem',
+		shadow: SLAB_SHADOW,
+		text: '#A3ACBE',
+	},
+	meter: { filled: BLUE, empty: '#3A4154' },
+	dock: {
+		...UI_HTML_THEME_CLEAN.dock,
+		layout: 'wells',
+		panel: SLAB,
+		background: WELL,
+		label: MENU_LABEL,
+		wells: { edge: EDGE, outline: DARK, fill: BLUE, up: BLUE, down: '#3A4154' },
+	},
+	// option buttons, round +/- and the close button: the minus key's grey
 	control: {
 		...UI_HTML_THEME_CLEAN.control,
-		background: '#1c1c1c',
-		backgroundHovered: '#2a2a2a',
-		selectedText: '#000000',
+		background: '#2A2F3B',
+		backgroundHovered: '#3A4154',
+		border: `0.125rem solid ${DARK}`,
+		selectedBackground: BLUE,
+		selectedText: DARK,
 	},
+	// buying yellow (the design's Free Spins card, BUY), switching a boost on blue (its Super Boost card,
+	// ACTIVATE); dark letters on both
+	accent: {
+		...UI_HTML_THEME_CLEAN.accent,
+		background: YELLOW,
+		backgroundHovered: '#FFE04D',
+		color: BLUE,
+		text: DARK,
+	},
+	activate: {
+		...UI_HTML_THEME_CLEAN.activate,
+		background: BLUE,
+		backgroundHovered: '#57B1FF',
+		color: BLUE,
+		text: DARK,
+	},
+	// the confirm dialog's CANCEL
+	danger: '#F25555',
 };

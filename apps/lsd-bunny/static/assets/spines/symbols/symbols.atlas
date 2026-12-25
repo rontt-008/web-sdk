@@ -19,11 +19,11 @@ j
 	bounds: 300, 335, 236, 327
 10
 	bounds: 540, 335, 335, 313
-fs
-	bounds: 879, 335, 305, 332
 wild
-	bounds: 1188, 335, 297, 338
+	bounds: 879, 335, 297, 338
 wild_eye_L
-	bounds: 1489, 335, 51, 51
+	bounds: 1180, 335, 51, 51
 wild_eye_R
-	bounds: 1544, 335, 62, 62
+	bounds: 1235, 335, 62, 62
+carrot
+	bounds: 1301, 335, 334, 338

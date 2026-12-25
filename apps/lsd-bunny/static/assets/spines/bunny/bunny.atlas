@@ -1,11 +1,51 @@
 bunny.webp
-	size: 1024, 1024
+	size: 1024, 1372
 	filter: MipMapLinearLinear, Linear
-bunny
-	bounds: 4, 4, 568, 922
-eye_L
-	bounds: 576, 4, 146, 146
-eye_R
-	bounds: 726, 4, 142, 142
+body
+	bounds: 4, 4, 476, 502
+head
+	bounds: 484, 4, 422, 472
+flap_R
+	bounds: 4, 510, 179, 310
+flap_L
+	bounds: 187, 510, 263, 251
+raised
+	bounds: 454, 510, 215, 227
+raised_L
+	bounds: 673, 510, 215, 227
+arm_L
+	bounds: 4, 824, 149, 212
 arm
-	bounds: 872, 4, 137, 191
+	bounds: 157, 824, 146, 208
+halo
+	bounds: 307, 824, 192, 192
+bloom
+	bounds: 503, 824, 192, 192
+jaw
+	bounds: 699, 824, 264, 173
+fist
+	bounds: 4, 1040, 98, 173
+fist_L
+	bounds: 106, 1040, 98, 173
+rim_R
+	bounds: 208, 1040, 166, 166
+rim_L
+	bounds: 378, 1040, 158, 158
+eye_L
+	bounds: 540, 1040, 154, 154
+eye_L_lit
+	bounds: 698, 1040, 154, 154
+eye_R
+	bounds: 856, 1040, 150, 150
+eye_R_lit
+	bounds: 4, 1217, 150, 150
+tongue
+	bounds: 158, 1217, 89, 140
+teeth
+	bounds: 251, 1217, 74, 71
+floor
+	bounds: 329, 1217, 156, 44
+stalk
+	bounds: 489, 1217, 144, 44
+socket
+	bounds: 637, 1217, 32, 32

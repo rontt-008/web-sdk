@@ -1,0 +1,43 @@
+fs.webp
+	size: 1024, 964
+	filter: MipMapLinearLinear, Linear
+swirl
+	bounds: 4, 4, 391, 391
+shadow
+	bounds: 399, 4, 300, 276
+S
+	bounds: 703, 4, 179, 247
+S_bright
+	bounds: 4, 399, 179, 247
+lit
+	bounds: 187, 399, 244, 244
+aura
+	bounds: 435, 399, 234, 242
+F
+	bounds: 673, 399, 155, 242
+F_bright
+	bounds: 832, 399, 155, 242
+depth
+	bounds: 4, 650, 195, 195
+stone_10
+	bounds: 203, 650, 144, 154
+stone_8
+	bounds: 351, 650, 114, 139
+bloom
+	bounds: 469, 650, 118, 118
+stone_4
+	bounds: 591, 650, 81, 115
+stone_1
+	bounds: 676, 650, 153, 111
+stone_5
+	bounds: 833, 650, 127, 110
+stone_3
+	bounds: 4, 849, 89, 109
+stone_2
+	bounds: 97, 849, 156, 104
+stone_7
+	bounds: 257, 849, 125, 86
+stone_9
+	bounds: 386, 849, 65, 82
+stone_6
+	bounds: 455, 849, 101, 72

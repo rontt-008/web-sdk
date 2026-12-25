@@ -3,6 +3,7 @@
 
 	import { Container } from 'pixi-svelte';
 
+	import { boardDipY } from '../game/boardDip.svelte';
 	import { getContext } from '../game/context';
 
 	type Props = {
@@ -15,8 +16,13 @@
 	const layout = $derived(context.stateGameDerived.boardLayout());
 </script>
 
-<!-- the board's place and scale on screen (stateGame boardLayout); what is inside is in board units, from
-	 its top left corner -->
-<Container x={layout.x} y={layout.y} pivot={layout.pivot} scale={layout.scale}>
+<!-- the board's place and scale on screen (stateGame boardLayout), a little lower for a moment as a spin
+	 starts (boardDip); what is inside is in board units, from its top left corner -->
+<Container
+	x={layout.x}
+	y={layout.y + boardDipY() * layout.scale}
+	pivot={layout.pivot}
+	scale={layout.scale}
+>
 	{@render props.children()}
 </Container>

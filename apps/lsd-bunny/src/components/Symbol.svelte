@@ -8,8 +8,9 @@
 
 	// A symbol, centred on 0, 0, its longer side `size` (board units): its picture (constants SYMBOL_ART)
 	// while `still` (spinning on its reel, thrown, held), else its skeleton (SymbolRig: idling, landing as it
-	// mounts if `landing` and as `lands` goes up, hitting as `hits` goes up; `speed`: its idle's pace). A
-	// multiplier (M) is drawn instead, with its `multiplier` on it (MultiplierSymbol).
+	// mounts if `landing` and as `lands` goes up, hitting as `hits` goes up, an FS shaking while it is
+	// `teasing`; `speed`: its idle's pace). A
+	// multiplier (M) is its balloon instead, with its `multiplier` in it (MultiplierSymbol; `popping`: ms into its pop).
 	type Props = {
 		name: SymbolName;
 		size: number;
@@ -18,7 +19,9 @@
 		landing?: boolean;
 		lands?: number;
 		hits?: number;
+		teasing?: boolean;
 		speed?: number;
+		popping?: number | null;
 	};
 
 	const props: Props = $props();
@@ -28,7 +31,15 @@
 </script>
 
 {#if props.name === 'M'}
-	<MultiplierSymbol size={props.size} value={props.multiplier ?? 2} />
+	<MultiplierSymbol
+		size={props.size}
+		value={props.multiplier ?? 2}
+		still={props.still}
+		landing={props.landing}
+		lands={props.lands}
+		speed={props.speed}
+		popping={props.popping}
+	/>
 {:else if art && (props.still ?? true)}
 	<Sprite key={art.key} anchor={0.5} {scale} />
 {:else}
@@ -39,6 +50,7 @@
 			landing={props.landing}
 			lands={props.lands}
 			hits={props.hits}
+			teasing={props.teasing}
 			speed={props.speed}
 		/>
 	{/key}
